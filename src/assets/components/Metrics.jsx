@@ -1,0 +1,169 @@
+import React, {useEffect, useRef} from "react";
+import {
+  BarChart,
+  Bar,
+  ResponsiveContainer,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid,
+  Legend,
+} from "recharts";
+import gsap from "gsap";
+import {ScrollTrigger} from "gsap/ScrollTrigger";
+import {useInView} from "react-intersection-observer";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const chartConfigs = [
+  {
+    data: [
+      {name: "Monthly Organic Visitors", before: 500, after: 2140},
+      {name: "Leads Generated/Month", before: 5, after: 64},
+      {name: "First Page Keywords", before: 8, after: 142},
+      {name: "Search Visibility Score", before: 25, after: 85},
+    ],
+    context: "SEO",
+  },
+  {
+    data: [
+      {name: "Conversion Rate (%)", before: 1.8, after: 4.5},
+      {name: "Sales/Month", before: 9, after: 96},
+      {name: "Page Speed Score (0-100)", before: 35, after: 92},
+      {name: "Mobile Traffic (%)", before: 35, after: 68},
+    ],
+    context: "Performance",
+  },
+  {
+    data: [
+      {name: "Potential Customers Reached (%)", before: 65, after: 98},
+      {name: "Legal Compliance Score", before: 45, after: 95},
+      {name: "User Satisfaction Score", before: 52, after: 94},
+      {name: "Repeat Visitors (%)", before: 22, after: 61},
+    ],
+    context: "Accessibility",
+  },
+];
+
+const chartScreenStyles =
+  "w-screen h-screen shrink-0 flex items-center justify-center slide flex-col";
+const chartBarStyles =
+  "w-[1250px] h-[820px] flex flex-wrap flex-shrink-0 justify-between content-between pt-10";
+
+const MetricChart = ({data, context}) => (
+  <div className='h-96 basis-1/4 min-w-[600px] relative'>
+    <ResponsiveContainer width='100%' height={380}>
+      <BarChart data={data} margin={{top: 10, right: 20, bottom: 10, left: 0}}>
+        <CartesianGrid strokeDasharray='3 3' />
+        <XAxis dataKey='name' tick={{fill: "#fffafa"}} />
+        <YAxis />
+        <Tooltip
+          cursor={{fill: "#ffffff10"}}
+          contentStyle={{
+            backgroundColor: "#111",
+            border: "none",
+            color: "#fffafa",
+          }}
+          formatter={(value, name) => [
+            value,
+            name === "before" ? `Before ${context}` : `After ${context}`,
+          ]}
+        />
+        <Legend
+          formatter={(value) =>
+            value === "before" ? `Before ${context}` : `After ${context}`
+          }
+        />
+        <Bar dataKey='before' fill='#fffafa' />
+        <Bar dataKey='after' fill='#fffafa75' />
+      </BarChart>
+    </ResponsiveContainer>
+  </div>
+);
+
+const ChartSection = ({chartData, context}) => (
+  <div className={chartScreenStyles}>
+    <h1 className='text-5xl soft-text-h1 leading-normal tracking-wide text-center'>
+      {context} Optimization
+    </h1>
+
+    <FadeInParagraph>
+      <div className={chartBarStyles}>
+        {chartData.map((dataItem, i) => (
+          <MetricChart key={i} data={[dataItem]} context={context} />
+        ))}
+      </div>
+    </FadeInParagraph>
+  </div>
+);
+
+const FadeInParagraph = ({children}) => {
+  const {ref, inView} = useInView({
+    triggerOnce: true, // Only animate once
+    threshold: 0.5, // Trigger when 10% of element is visible
+  });
+
+  return (
+    <span
+      ref={ref}
+      className={`fade-in ${inView ? "visible" : ""}`}
+      style={{display: "block", marginRight: "5rem"}}>
+      {children}
+    </span>
+  );
+};
+
+const Metrics = () => {
+  const triggerRef = useRef(null);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const totalScroll = sectionRef.current.scrollWidth - window.innerWidth;
+
+    const hScroll = gsap.fromTo(
+      sectionRef.current,
+      {x: 0},
+      {
+        x: -totalScroll,
+        ease: "none",
+        duration: 1,
+        scrollTrigger: {
+          trigger: triggerRef.current,
+          start: "top top",
+          end: `+=${totalScroll}`,
+          scrub: 0.6,
+          pin: true,
+          pinSpacing: true,
+        },
+      }
+    );
+    return () => {
+      hScroll.kill();
+    };
+  }, []);
+
+  return (
+    <section id='metrics' className='text-[#fffafa] font-bodoni flex flex-col '>
+      <h2 className='text-5xl text-center soft-text-h1 leading-normal tracking-wide mb-20'>
+        <FadeInParagraph>
+          Why SEO, Accessibility, and Performance <br /> Define the Growth of
+          Modern Brands.
+        </FadeInParagraph>
+      </h2>
+
+      <div ref={triggerRef}>
+        <div className='flex flex-nowrap' ref={sectionRef}>
+          {chartConfigs.map((config, index) => (
+            <ChartSection
+              key={index}
+              chartData={config.data}
+              context={config.context}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Metrics;

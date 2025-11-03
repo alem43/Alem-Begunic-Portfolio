@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* LTC Bodoni */
+@font-face {
+  font-family: "LTC Bodoni";
+  src: url("/fonts/LTC-Bodoni-175-W01-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* MPLUS1 - Multiple Weights */
+@font-face {
+  font-family: "M PLUS 1";
+  src: url("/fonts/MPLUS1-ExtraLight.woff2") format("woff2");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "M PLUS 1";
+  src: url("/fonts/MPLUS1-Thin.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "M PLUS 1";
+  src: url("/fonts/MPLUS1-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "M PLUS 1";
+  src: url("/fonts/MPLUS1-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "M PLUS 1";
+  src: url("/fonts/MPLUS1-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "M PLUS 1";
+  src: url("/fonts/MPLUS1-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "M PLUS 1";
+  src: url("/fonts/MPLUS1-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "M PLUS 1";
+  src: url("/fonts/MPLUS1-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "M PLUS 1";
+  src: url("/fonts/MPLUS1-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  scrollbar-color: #fffafaad #121212;
+  overflow-x: hidden;
+  /* cursor: none; */
+}
+
+.light-mode {
+  --background-color: #fffafa;
+  --text-color: #121212;
+}
+
+.dark-mode {
+  --background-color: #121212;
+  --text-color: #fffafa;
+}
+
+body {
+  background-color: #121212;
+}
+
+.soft-text-h1 {
+  filter: blur(0.55px);
+}
+
+.soft-text-p {
+  filter: blur(0.5px);
+}
+
+.underline-animation {
+  position: relative;
+  display: inline-block;
+}
+
+.underline-animation:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  width: 100%;
+  height: 1px;
+  transition: transform 0.25s ease;
+}
+
+.underline-animation:hover::after {
+  transform: scaleX(1);
+}
+
+.underline-animation:not(:hover)::after {
+  transform-origin: right;
+}
+
+.slide {
+  will-change: transform;
+}
+
+.bi {
+  width: 80px;
+  height: 80px;
+}
+
+.docs-demo-html {
+  width: 100%;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #ff4d4d;
+  position: relative;
+}
+
+.label {
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.log.row {
+  font-family: monospace;
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
