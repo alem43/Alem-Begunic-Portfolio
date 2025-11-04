@@ -31,7 +31,13 @@ function App() {
   useEffect(() => {
     const timer = setTimeout(() => setShowContent(true), 5500);
     return () => clearTimeout(timer);
+    const saved = localStorage.getItem("theme");
+    if (saved === "dark") document.documentElement.classList.add("dark");
   }, []);
+
+  const isDark =
+    typeof document !== "undefined" &&
+    document.documentElement.classList.contains("dark");
 
   return (
     <SmoothScroll>
@@ -40,7 +46,8 @@ function App() {
         style={{
           opacity: showContent ? 1 : 0,
           transition: "opacity 1s ease",
-        }}>
+        }}
+        className='dark:bg-[#121212] bg-[#dadada]'>
         <Navbar />
         <main>
           <Hero />

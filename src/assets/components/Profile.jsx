@@ -21,8 +21,8 @@ const Profile = () => {
   return (
     <section
       id='profile'
-      className='flex mt-10 text-[#fffafa] font-bodoni w-full h-[750px] justify-center items-center pt-48 relative'>
-      <h1 className='text-[6.75rem] tracking-wide soft-text-h1 absolute -left-[12%] top-1/2 rotate-90 flex'>
+      className='flex mt-10 dark:text-[#fffafa] text-[#121212] font-bodoni w-full h-[750px] justify-center items-center pt-48 relative'>
+      <h1 className='text-[6.75rem] tracking-wide soft-text-h1 absolute -left-[12%] top-1/2 rotate-90 flex '>
         PROFILE
       </h1>
 

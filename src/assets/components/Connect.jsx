@@ -20,14 +20,17 @@ const FadeInParagraph = ({children}) => {
 };
 
 const Connect = () => {
+  const isDark =
+    typeof document !== "undefined" &&
+    document.documentElement.classList.contains("dark");
   return (
     <section
       id='connect'
-      className=' flex mx-auto text-[#fffafa] font-bodoni w-full justify-center items-center pt-48 relative flex-col'>
-      <h2 className='text-[6.75rem] tracking-wide soft-text-h1 absolute -left-[15%] top-1/2 rotate-90 flex'>
+      className=' flex mx-auto dark:text-[#fffafa] text-[#121212] font-bodoni w-full justify-center items-center pt-48 relative flex-col'>
+      <h2 className='text-[6.75rem] tracking-wide soft-text-h1 absolute -left-[15%] top-1/2 rotate-90 flex '>
         CONNECT
       </h2>
-      <h3 className='text-2xl leading-loose soft-text-p'>
+      <h3 className='text-2xl leading-loose soft-text-p text-[#5B0000]'>
         <FadeInParagraph>
           Contact me on Upwork to discuss your website needs.
         </FadeInParagraph>
@@ -47,19 +50,23 @@ const Connect = () => {
             <img
               src={instagram}
               alt='instagram'
-              className='invert w-7 cursor-pointer'
+              className={`${
+                isDark === "dark" ? "invert" : "invert-0"
+              } w-7 cursor-pointer`}
             />
           </a>
           <a href='https://github.com/alem43' target='_blank'>
             <img
               src={github}
               alt='github'
-              className='invert w-7 cursor-pointer'
+              className={`${
+                isDark === "dark" ? "invert" : "invert-0"
+              } w-7 cursor-pointer`}
             />
           </a>
         </div>
       </FadeInParagraph>
-      <span className='text-center tracking-wide text-sm soft-text-p mt-64 mb-10'>
+      <span className='text-center tracking-wide text-sm soft-text-p mt-64 text-[#5B0000]'>
         <FadeInParagraph>
           ©2025 Alem Begunić All rights reserved
         </FadeInParagraph>

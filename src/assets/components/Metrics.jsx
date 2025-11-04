@@ -1,4 +1,4 @@
-import React, {useEffect, useRef} from "react";
+import React, {useEffect, useRef, useState} from "react";
 import {
   BarChart,
   Bar,
@@ -12,6 +12,7 @@ import {
 import gsap from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
 import {useInView} from "react-intersection-observer";
+import DarkLightButton from "./DarkLightButton"; // import your button
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -54,15 +55,19 @@ const MetricChart = ({data, context}) => (
   <div className='h-96 basis-1/4 min-w-[600px] relative'>
     <ResponsiveContainer width='100%' height={380}>
       <BarChart data={data} margin={{top: 10, right: 20, bottom: 10, left: 0}}>
-        <CartesianGrid strokeDasharray='3 3' />
-        <XAxis dataKey='name' tick={{fill: "#fffafa"}} />
-        <YAxis />
+        <CartesianGrid strokeDasharray='3 3' stroke='var(--chart-grid)' />
+        <XAxis
+          dataKey='name'
+          stroke='var(--chart-axis)'
+          tick={{fill: "var(--chart-axis)"}}
+        />
+        <YAxis stroke='var(--chart-axis)' />
         <Tooltip
-          cursor={{fill: "#ffffff10"}}
+          cursor={{fill: "var(--chart-cursor)"}}
           contentStyle={{
-            backgroundColor: "#111",
+            backgroundColor: "var(--chart-tooltip-bg)",
             border: "none",
-            color: "#fffafa",
+            color: "var(--chart-tooltip-text)",
           }}
           formatter={(value, name) => [
             value,
@@ -74,8 +79,8 @@ const MetricChart = ({data, context}) => (
             value === "before" ? `Before ${context}` : `After ${context}`
           }
         />
-        <Bar dataKey='before' fill='#fffafa' />
-        <Bar dataKey='after' fill='#fffafa75' />
+        <Bar dataKey='before' fill='var(--chart-bar)' />
+        <Bar dataKey='after' fill='var(--chart-bar-secondary)' />
       </BarChart>
     </ResponsiveContainer>
   </div>
@@ -83,10 +88,9 @@ const MetricChart = ({data, context}) => (
 
 const ChartSection = ({chartData, context}) => (
   <div className={chartScreenStyles}>
-    <h1 className='text-5xl soft-text-h1 leading-normal tracking-wide text-center'>
+    <h1 className='text-5xl soft-text-h1 leading-normal tracking-wide text-center text-[#121212] dark:text-[#fffafa]'>
       {context} Optimization
     </h1>
-
     <FadeInParagraph>
       <div className={chartBarStyles}>
         {chartData.map((dataItem, i) => (
@@ -99,8 +103,8 @@ const ChartSection = ({chartData, context}) => (
 
 const FadeInParagraph = ({children}) => {
   const {ref, inView} = useInView({
-    triggerOnce: true, // Only animate once
-    threshold: 0.5, // Trigger when 10% of element is visible
+    triggerOnce: true,
+    threshold: 0.5,
   });
 
   return (
@@ -118,8 +122,8 @@ const Metrics = () => {
   const sectionRef = useRef(null);
 
   useEffect(() => {
+    // Horizontal scroll setup
     const totalScroll = sectionRef.current.scrollWidth - window.innerWidth;
-
     const hScroll = gsap.fromTo(
       sectionRef.current,
       {x: 0},
@@ -137,20 +141,79 @@ const Metrics = () => {
         },
       }
     );
-    return () => {
-      hScroll.kill();
+    return () => hScroll.kill();
+  }, []);
+
+  useEffect(() => {
+    // Update chart CSS variables whenever dark mode changes
+    const updateChartColors = () => {
+      const isDark = document.documentElement.classList.contains("dark");
+
+      if (isDark) {
+        document.documentElement.style.setProperty("--chart-bar", "#fffafa");
+        document.documentElement.style.setProperty("--chart-grid", "#fffafa");
+        document.documentElement.style.setProperty(
+          "--chart-bar-secondary",
+          "#5b0000"
+        );
+        document.documentElement.style.setProperty("--chart-axis", "#fffafa");
+        document.documentElement.style.setProperty(
+          "--chart-tooltip-bg",
+          "#111"
+        );
+        document.documentElement.style.setProperty(
+          "--chart-tooltip-text",
+          "#fffafa"
+        );
+        document.documentElement.style.setProperty(
+          "--chart-cursor",
+          "#ffffff10"
+        );
+      } else {
+        document.documentElement.style.setProperty("--chart-bar", "#1d1d1d");
+        document.documentElement.style.setProperty(
+          "--chart-bar-secondary",
+          "#5B0000"
+        );
+        document.documentElement.style.setProperty("--chart-axis", "#121212");
+        document.documentElement.style.setProperty("--chart-grid", "#12121275");
+        document.documentElement.style.setProperty(
+          "--chart-tooltip-bg",
+          "#fffafa"
+        );
+        document.documentElement.style.setProperty(
+          "--chart-tooltip-text",
+          "#121212"
+        );
+        document.documentElement.style.setProperty(
+          "--chart-cursor",
+          "#12121210"
+        );
+      }
     };
+
+    updateChartColors();
+
+    const observer = new MutationObserver(updateChartColors);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <section id='metrics' className='text-[#fffafa] font-bodoni flex flex-col '>
-      <h2 className='text-5xl text-center soft-text-h1 leading-normal tracking-wide mb-20'>
+    <section id='metrics' className='font-bodoni flex flex-col'>
+      <div className='hidden'>
+        <DarkLightButton />
+      </div>
+      <h2 className='text-5xl text-center soft-text-h1 leading-normal tracking-wide mb-20 text-[#121212] dark:text-[#fffafa]'>
         <FadeInParagraph>
           Why SEO, Accessibility, and Performance <br /> Define the Growth of
           Modern Brands.
         </FadeInParagraph>
       </h2>
-
       <div ref={triggerRef}>
         <div className='flex flex-nowrap' ref={sectionRef}>
           {chartConfigs.map((config, index) => (

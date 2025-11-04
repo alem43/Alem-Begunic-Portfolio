@@ -81,21 +81,12 @@ html {
   scroll-behavior: smooth;
   scrollbar-color: #fffafaad #121212;
   overflow-x: hidden;
-  /* cursor: none; */
 }
 
-.light-mode {
-  --background-color: #fffafa;
-  --text-color: #121212;
-}
-
-.dark-mode {
-  --background-color: #121212;
-  --text-color: #fffafa;
-}
-
-body {
-  background-color: #121212;
+body,
+body * {
+  transition: color 0.5s ease-in-out, background-color 0.5s ease-in-out,
+    border-color 0.5s ease-in-out;
 }
 
 .soft-text-h1 {

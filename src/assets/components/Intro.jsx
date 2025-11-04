@@ -1,17 +1,14 @@
 import React, {useEffect, useState} from "react";
 
 const Intro = () => {
-  const [visible, setVisible] = useState(true); // controls DOM presence
-  const [fade, setFade] = useState(false); // controls opacity
+  const [visible, setVisible] = useState(true);
+  const [fade, setFade] = useState(false);
 
   useEffect(() => {
-    // Start fade-in immediately
     setFade(true);
 
-    // After 5s, start fade-out
     const timer = setTimeout(() => {
       setFade(false);
-      // Remove from DOM after fade-out duration (0.5s)
       setTimeout(() => setVisible(false), 500);
     }, 5000);
 
@@ -26,7 +23,7 @@ const Intro = () => {
         ...styles.container,
         opacity: fade ? 1 : 0,
       }}
-      className='text-4xl tracking-widest leading-relaxed font-bodoni'>
+      className='text-4xl tracking-widest leading-relaxed font-bodoni dark:text-[#121212] text-[#fffafa] dark:bg-[#fffafa] bg-[#121212] cursor-none'>
       ALEM BEGUNIĆ PORTFOLIO
     </div>
   );
@@ -39,8 +36,6 @@ const styles = {
     left: 0,
     width: "100%",
     height: "100vh",
-    backgroundColor: "#fffafa",
-    color: "#121212",
     fontFamily: "'Bodoni Moda', serif",
     display: "flex",
     justifyContent: "center",
