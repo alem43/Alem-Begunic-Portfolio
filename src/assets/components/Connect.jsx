@@ -6,7 +6,7 @@ import github from "../images/github.svg";
 const FadeInParagraph = ({children}) => {
   const {ref, inView} = useInView({
     triggerOnce: true,
-    threshold: 0.8,
+    threshold: 0.6,
   });
 
   return (
