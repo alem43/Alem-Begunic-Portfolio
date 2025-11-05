@@ -1,7 +1,10 @@
 import React from "react";
 import {Link} from "react-scroll";
 import DarkLightButton from "./DarkLightButton";
-import logo from "../images/logo.svg";
+
+const isDark =
+  typeof document !== "undefined" &&
+  document.documentElement.classList.contains("dark");
 
 const Navbar = () => {
   return (
@@ -23,9 +26,7 @@ const Navbar = () => {
             Collection
           </Link>
         </div>
-
-        <img src={logo} alt='logo' className='w-10' />
-
+        <DarkLightButton />
         <div className='w-64 flex justify-between '>
           <Link
             to='metrics'
@@ -34,7 +35,7 @@ const Navbar = () => {
             className='underline-animation cursor-pointer'>
             Metrics
           </Link>
-          <DarkLightButton />
+
           <Link
             to='connect'
             smooth={false}

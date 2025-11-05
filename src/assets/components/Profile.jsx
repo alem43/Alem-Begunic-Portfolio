@@ -3,8 +3,8 @@ import {useInView} from "react-intersection-observer";
 
 const FadeInParagraph = ({children}) => {
   const {ref, inView} = useInView({
-    triggerOnce: false, // Only animate once
-    threshold: 0.1, // Trigger when 10% of element is visible
+    triggerOnce: false,
+    threshold: 0.1,
   });
 
   return (

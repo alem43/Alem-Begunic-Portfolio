@@ -12,7 +12,7 @@ import {
 import gsap from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
 import {useInView} from "react-intersection-observer";
-import DarkLightButton from "./DarkLightButton"; // import your button
+import DarkLightButton from "./DarkLightButton";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -122,7 +122,6 @@ const Metrics = () => {
   const sectionRef = useRef(null);
 
   useEffect(() => {
-    // Horizontal scroll setup
     const totalScroll = sectionRef.current.scrollWidth - window.innerWidth;
     const hScroll = gsap.fromTo(
       sectionRef.current,
@@ -145,7 +144,6 @@ const Metrics = () => {
   }, []);
 
   useEffect(() => {
-    // Update chart CSS variables whenever dark mode changes
     const updateChartColors = () => {
       const isDark = document.documentElement.classList.contains("dark");
 
@@ -154,7 +152,7 @@ const Metrics = () => {
         document.documentElement.style.setProperty("--chart-grid", "#fffafa");
         document.documentElement.style.setProperty(
           "--chart-bar-secondary",
-          "#5b0000"
+          "#4F4F4F"
         );
         document.documentElement.style.setProperty("--chart-axis", "#fffafa");
         document.documentElement.style.setProperty(
@@ -173,7 +171,7 @@ const Metrics = () => {
         document.documentElement.style.setProperty("--chart-bar", "#1d1d1d");
         document.documentElement.style.setProperty(
           "--chart-bar-secondary",
-          "#5B0000"
+          "#4F4F4F"
         );
         document.documentElement.style.setProperty("--chart-axis", "#121212");
         document.documentElement.style.setProperty("--chart-grid", "#12121275");

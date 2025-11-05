@@ -30,7 +30,7 @@ const Connect = () => {
       <h2 className='text-[6.75rem] tracking-wide soft-text-h1 absolute -left-[15%] top-1/2 rotate-90 flex '>
         CONNECT
       </h2>
-      <h3 className='text-2xl leading-loose soft-text-p text-[#5B0000]'>
+      <h3 className='text-2xl leading-loose soft-text-p '>
         <FadeInParagraph>
           Contact me on Upwork to discuss your website needs.
         </FadeInParagraph>
@@ -66,10 +66,8 @@ const Connect = () => {
           </a>
         </div>
       </FadeInParagraph>
-      <span className='text-center tracking-wide text-sm soft-text-p mt-64 text-[#5B0000]'>
-        <FadeInParagraph>
-          ©2025 Alem Begunić All rights reserved
-        </FadeInParagraph>
+      <span className='text-center tracking-wide text-sm soft-text-p mt-48 '>
+        ©2025 Alem Begunić All rights reserved
       </span>
     </section>
   );

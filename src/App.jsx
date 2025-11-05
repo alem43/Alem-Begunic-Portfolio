@@ -47,7 +47,7 @@ function App() {
           opacity: showContent ? 1 : 0,
           transition: "opacity 1s ease",
         }}
-        className='dark:bg-[#121212] bg-[#dadada]'>
+        className='dark:bg-[#121212] bg-[#e5e5e5]'>
         <Navbar />
         <main>
           <Hero />

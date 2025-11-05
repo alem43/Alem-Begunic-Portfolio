@@ -9,7 +9,7 @@ export default function SmoothScroll({children}) {
     const smoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
       content: "#smooth-content",
-      smooth: 1, // adjust scroll ease
+      smooth: 1,
       effects: true,
     });
 

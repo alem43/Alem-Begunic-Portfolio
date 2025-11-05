@@ -6,7 +6,7 @@ const Hero = () => {
       <h1 className='mb-8 text-[144px] leading-normal tracking-wide soft-text-h1'>
         Alem Begunić
       </h1>
-      <h2 className='text-3xl leading-relaxed soft-text-p text-[#5B0000]'>
+      <h2 className='text-3xl leading-relaxed soft-text-p'>
         Performance / SEO / Accessability Specialized Developer
       </h2>
     </section>

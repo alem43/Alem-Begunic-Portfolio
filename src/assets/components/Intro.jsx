@@ -20,30 +20,13 @@ const Intro = () => {
   return (
     <div
       style={{
-        ...styles.container,
+        transition: "opacity 0.5s ease",
         opacity: fade ? 1 : 0,
       }}
-      className='text-4xl tracking-widest leading-relaxed font-bodoni dark:text-[#121212] text-[#fffafa] dark:bg-[#fffafa] bg-[#121212] cursor-none'>
+      className='fixed top-0 left-0 w-full h-screen font-bodoni flex justify-center items-center z-[999] text-5xl tracking-widest leading-relaxed dark:text-[#121212] text-[#fffafa] dark:bg-[#fffafa] bg-[#121212]'>
       ALEM BEGUNIĆ PORTFOLIO
     </div>
   );
-};
-
-const styles = {
-  container: {
-    position: "fixed",
-    top: 0,
-    left: 0,
-    width: "100%",
-    height: "100vh",
-    fontFamily: "'Bodoni Moda', serif",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    fontSize: "3rem",
-    zIndex: 9999,
-    transition: "opacity 0.5s ease",
-  },
 };
 
 export default Intro;
