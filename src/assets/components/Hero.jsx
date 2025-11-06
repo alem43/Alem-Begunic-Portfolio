@@ -2,13 +2,15 @@ import React from "react";
 
 const Hero = () => {
   return (
-    <section className='dark:text-[#fffafa] text-[#121212] font-bodoni flex flex-col w-[55%] mx-auto text-center pt-36 h-[29rem] justify-between cursor-default'>
-      <h1 className='mb-8 text-[144px] leading-normal tracking-wide soft-text-h1'>
-        Alem Begunić
-      </h1>
-      <h2 className='text-3xl leading-relaxed soft-text-p'>
-        Performance / SEO / Accessability Specialized Developer
-      </h2>
+    <section className=' pt-36 h-[25rem] cursor-default'>
+      <div className='h-[15.5rem] flex flex-col text-center justify-between dark:text-[#fffafa] text-[#121212] font-bodoni'>
+        <h1 className='text-[7.5rem] leading-normal tracking-wide soft-text-h1'>
+          Alem Begunić
+        </h1>
+        <h2 className='text-xl leading-relaxed soft-text-p'>
+          Performance / SEO / Accessability Specialized Developer
+        </h2>
+      </div>
     </section>
   );
 };

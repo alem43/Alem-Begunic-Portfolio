@@ -26,33 +26,33 @@ const Connect = () => {
   return (
     <section
       id='connect'
-      className=' flex mx-auto dark:text-[#fffafa] text-[#121212] font-bodoni w-full justify-center items-center pt-48 relative flex-col'>
-      <h2 className='text-[6.75rem] tracking-wide soft-text-h1 absolute -left-[15%] top-1/2 rotate-90 flex '>
+      className=' flex mx-auto dark:text-[#fffafa] text-[#121212] font-bodoni w-full justify-center items-center pt-72 relative flex-col cursor-default'>
+      <h2 className='text-[6.75rem] tracking-wide soft-text-h1 absolute -left-[15%] top-1/2 rotate-90 flex'>
         CONNECT
       </h2>
-      <h3 className='text-2xl leading-loose soft-text-p '>
+      <h3 className='text-xl leading-loose soft-text-p '>
         <FadeInParagraph>
           Contact me on Upwork to discuss your website needs.
         </FadeInParagraph>
       </h3>
       <a
         href='https://www.upwork.com/freelancers/~01abb632abe0959be4'
-        className='text-9xl leading-normal tracking-wide soft-text-h1 cursor-pointer underline-animation my-20'
+        className='text-8xl leading-normal tracking-wide soft-text-h1 cursor-pointer underline-animation-end my-20'
         target='_blank'>
         <FadeInParagraph>Let's start your project</FadeInParagraph>
       </a>
-      <h4 className='leading-loose soft-text-p text-xl'>
+      <h4 className='leading-loose soft-text-p text-lg'>
         <FadeInParagraph>Get in touch</FadeInParagraph>
       </h4>
       <FadeInParagraph>
-        <div className='flex w-32 justify-between mt-12'>
+        <div className='flex w-32 justify-between my-16'>
           <a href='https://www.instagram.com/alem.b06/' target='_blank'>
             <img
               src={instagram}
               alt='instagram'
               className={`${
-                isDark === "dark" ? "invert" : "invert-0"
-              } w-7 cursor-pointer`}
+                isDark ? "invert" : "invert-0"
+              } w-7 cursor-pointer hover:scale-110 hover:invert-[50%] active:scale-90 transition-all duration-200`}
             />
           </a>
           <a href='https://github.com/alem43' target='_blank'>
@@ -60,13 +60,13 @@ const Connect = () => {
               src={github}
               alt='github'
               className={`${
-                isDark === "dark" ? "invert" : "invert-0"
-              } w-7 cursor-pointer`}
+                isDark ? "invert" : "invert-0"
+              } w-7 cursor-pointer hover:scale-110 hover:invert-[50%] active:scale-90 transition-all duration-200`}
             />
           </a>
         </div>
       </FadeInParagraph>
-      <span className='text-center tracking-wide text-sm soft-text-p mt-48 '>
+      <span className='text-center tracking-wide text-sm soft-text-p mt-48'>
         ©2025 Alem Begunić All rights reserved
       </span>
     </section>

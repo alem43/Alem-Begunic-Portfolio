@@ -26,7 +26,7 @@ const Profile = () => {
         PROFILE
       </h1>
 
-      <p className='text-2xl soft-text-p text-left leading-loose w-[800px]'>
+      <p className='text-xl soft-text-p text-left leading-normal w-[800px]'>
         <FadeInParagraph>
           Optimizing websites for speed and reach so your business can <br />
         </FadeInParagraph>
@@ -41,14 +41,16 @@ const Profile = () => {
         </FadeInParagraph>
         <FadeInParagraph>
           I build digital experiences where performance and precision define
-          every interaction, and milliseconds matter.
+          every interaction, and
           <br />
         </FadeInParagraph>
+        <FadeInParagraph>milliseconds matter.</FadeInParagraph>
         <FadeInParagraph>
           I specialize in creating websites that load fast, rank high, and reach
-          everyone with flawless execution at every layer.
+          everyone with flawless
           <br />
         </FadeInParagraph>
+        <FadeInParagraph>execution at every layer.</FadeInParagraph>
         <FadeInParagraph>
           Reliable, efficient, and built to perform.
         </FadeInParagraph>

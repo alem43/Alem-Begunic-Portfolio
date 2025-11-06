@@ -97,12 +97,14 @@ body * {
   filter: blur(0.5px);
 }
 
-.underline-animation {
+.underline-animation,
+.underline-animation-end {
   position: relative;
   display: inline-block;
 }
 
-.underline-animation:after {
+.underline-animation:after,
+.underline-animation-end:after {
   content: "";
   position: absolute;
   bottom: 0;
@@ -115,11 +117,18 @@ body * {
   transition: transform 0.25s ease;
 }
 
-.underline-animation:hover::after {
+.underline-animation-end:after {
+  bottom: 17.5px;
+  transition: transform 0.35s ease;
+}
+
+.underline-animation:hover::after,
+.underline-animation-end:hover::after {
   transform: scaleX(1);
 }
 
-.underline-animation:not(:hover)::after {
+.underline-animation:not(:hover)::after,
+.underline-animation-end:not(:hover)::after {
   transform-origin: right;
 }
 

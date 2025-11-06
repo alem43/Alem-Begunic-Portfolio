@@ -29,10 +29,17 @@ function App() {
   const [showContent, setShowContent] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setShowContent(true), 5500);
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark" || !savedTheme) {
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+
+    const timer = setTimeout(() => setShowContent(true), 4750);
     return () => clearTimeout(timer);
-    const saved = localStorage.getItem("theme");
-    if (saved === "dark") document.documentElement.classList.add("dark");
   }, []);
 
   const isDark =

@@ -5,24 +5,30 @@ import mntnThumbnail from "../images/mntn_thumbnail.webp";
 import mntnScores from "../images/mntn_scores.webp";
 
 const Collection = () => {
+  const linkDivStyles = "flex flex-col h-[425px] justify-between text-center";
+  const imageStyles =
+    "bg-cover bg-center bg-no-repeat h-[300px] w-[538px] relative overflow-hidden group rounded";
+  const scoreStyles =
+    "absolute bottom-0 left-0 w-[650px]  object-cover transform translate-y-full group-hover:translate-y-1 transition-transform duration-500";
+
   return (
     <section
       id='collection'
-      className=' max-w-[1440px] flex mx-auto justify-between mb-80 pt-80 h-[750px] items-center dark:text-[#fffafa] text-[#121212]'>
-      <div className='flex flex-col h-[475px] justify-between text-center'>
+      className=' max-w-[1280px] flex mx-auto justify-between mb-60 pt-52 h-[600px] items-center dark:text-[#fffafa] text-[#121212]'>
+      <div className={linkDivStyles}>
         <div
-          className='bg-cover bg-center bg-no-repeat h-[362px] w-[650px] relative overflow-hidden group rounded '
+          className={imageStyles}
           style={{
             backgroundImage: `url(${furniroThumbnail})`,
           }}>
           <img
             src={furniroScores}
             alt='furniro_scores'
-            className='absolute bottom-0 left-0 w-[650px]  object-cover transform translate-y-full group-hover:translate-y-1 transition-transform duration-500 '
+            className={scoreStyles}
           />
         </div>
         <a
-          className='font-bodoni text-4xl soft-text-p underline-animation'
+          className='font-bodoni text-3xl soft-text-p '
           href='https://furniro2-eight.vercel.app/'
           target='_blank'>
           <span className='underline-animation'>
@@ -30,20 +36,16 @@ const Collection = () => {
           </span>
         </a>
       </div>
-      <div className='flex flex-col h-[475px] justify-between text-center'>
+      <div className={linkDivStyles}>
         <div
-          className='bg-cover bg-center bg-no-repeat h-[362px] w-[650px] relative overflow-hidden group rounded '
+          className={imageStyles}
           style={{
             backgroundImage: `url(${mntnThumbnail})`,
           }}>
-          <img
-            src={mntnScores}
-            alt='mntn'
-            className='absolute bottom-0 left-0 w-[650px]  object-cover transform translate-y-full group-hover:translate-y-1 transition-transform duration-500'
-          />
+          <img src={mntnScores} alt='mntn' className={scoreStyles} />
         </div>
         <a
-          className='font-bodoni text-4xl soft-text-p '
+          className='font-bodoni text-3xl soft-text-p'
           href='https://mntn-woad-three.vercel.app/'
           target='_blank'>
           <span className='underline-animation'>

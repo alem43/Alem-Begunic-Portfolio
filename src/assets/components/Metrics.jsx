@@ -47,9 +47,9 @@ const chartConfigs = [
 ];
 
 const chartScreenStyles =
-  "w-screen h-screen shrink-0 flex items-center justify-center slide flex-col";
+  "w-[85vw] h-screen shrink-0 flex items-center justify-center slide flex-col";
 const chartBarStyles =
-  "w-[1250px] h-[820px] flex flex-wrap flex-shrink-0 justify-between content-between pt-10";
+  "w-[1200px] h-[787px] flex flex-wrap flex-shrink-0 justify-between content-between pt-10";
 
 const MetricChart = ({data, context}) => (
   <div className='h-96 basis-1/4 min-w-[600px] relative'>
@@ -88,7 +88,7 @@ const MetricChart = ({data, context}) => (
 
 const ChartSection = ({chartData, context}) => (
   <div className={chartScreenStyles}>
-    <h1 className='text-5xl soft-text-h1 leading-normal tracking-wide text-center text-[#121212] dark:text-[#fffafa]'>
+    <h1 className='text-3xl soft-text-h1 leading-normal tracking-wide text-center text-[#121212] dark:text-[#fffafa]'>
       {context} Optimization
     </h1>
     <FadeInParagraph>
@@ -133,7 +133,7 @@ const Metrics = () => {
         scrollTrigger: {
           trigger: triggerRef.current,
           start: "top top",
-          end: `+=${totalScroll}`,
+          end: `+=${totalScroll} + 300px`,
           scrub: 0.6,
           pin: true,
           pinSpacing: true,
@@ -206,7 +206,7 @@ const Metrics = () => {
       <div className='hidden'>
         <DarkLightButton />
       </div>
-      <h2 className='text-5xl text-center soft-text-h1 leading-normal tracking-wide mb-20 text-[#121212] dark:text-[#fffafa]'>
+      <h2 className='text-4xl text-center soft-text-h1 leading-normal tracking-wide mb-20 text-[#121212] dark:text-[#fffafa]'>
         <FadeInParagraph>
           Why SEO, Accessibility, and Performance <br /> Define the Growth of
           Modern Brands.
