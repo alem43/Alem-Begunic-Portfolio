@@ -8,6 +8,7 @@ import Metrics from "./assets/components/Metrics";
 import Connect from "./assets/components/Connect";
 import SmoothScroll from "./assets/components/SmoothScroll";
 import Intro from "./assets/components/Intro";
+import Background from "./assets/components/Background";
 
 const FadeInParagraph = ({children}) => {
   const {ref, inView} = useInView({
@@ -49,23 +50,16 @@ function App() {
   return (
     <SmoothScroll>
       <Intro />
-      <div
-        style={{
-          opacity: showContent ? 1 : 0,
-          transition: "opacity 1s ease",
-        }}
-        className='dark:bg-[#121212] bg-[#e5e5e5]'>
+      <Background />
+      <div className='dark:bg-[#121212] bg-[#e5e5e5]'>
         <Navbar />
         <main>
           <Hero />
-
           <Profile />
           <FadeInParagraph>
             <Collection />
           </FadeInParagraph>
-
           <Metrics />
-
           <Connect />
         </main>
       </div>
