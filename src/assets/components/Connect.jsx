@@ -3,19 +3,20 @@ import {useInView} from "react-intersection-observer";
 import instagram from "../images/instagram.svg";
 import github from "../images/github.svg";
 
-const FadeInParagraph = ({children}) => {
+const FadeIn = ({children}) => {
   const {ref, inView} = useInView({
     triggerOnce: true,
     threshold: 0.6,
   });
 
   return (
-    <span
+    <div
       ref={ref}
-      className={`fade-in ${inView ? "visible" : ""}`}
-      style={{display: "block", marginBottom: "0.5rem"}}>
+      className={`transition-opacity transition-transform duration-700 ease-out ${
+        inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+      }`}>
       {children}
-    </span>
+    </div>
   );
 };
 
@@ -23,30 +24,33 @@ const Connect = () => {
   const isDark =
     typeof document !== "undefined" &&
     document.documentElement.classList.contains("dark");
+
   return (
     <section
       id='connect'
-      className=' flex mx-auto dark:text-[#fffafa] text-[#121212] font-bodoni w-full justify-center items-center pt-72 relative flex-col cursor-default'>
+      className='flex mx-auto dark:text-[#fffafa] text-[#121212] font-bodoni w-full justify-center items-center pt-72 relative flex-col cursor-default'>
       <h2 className='text-[6.75rem] tracking-wide soft-text-h1 absolute -left-[15%] top-1/2 rotate-90 flex'>
         CONNECT
       </h2>
-      <h3 className='text-xl leading-loose soft-text-p '>
-        <FadeInParagraph>
-          Contact me on Upwork to discuss your website needs.
-        </FadeInParagraph>
+      <h3 className='text-xl leading-loose soft-text-p'>
+        <FadeIn>Contact me on Upwork to discuss your website needs.</FadeIn>
       </h3>
       <a
         href='https://www.upwork.com/freelancers/~01abb632abe0959be4'
         className='text-8xl leading-normal tracking-wide soft-text-h1 cursor-pointer underline-animation-end my-20'
-        target='_blank'>
-        <FadeInParagraph>Let's start your project</FadeInParagraph>
+        target='_blank'
+        rel='noopener noreferrer'>
+        <FadeIn>Let's start your project</FadeIn>
       </a>
       <h4 className='leading-loose soft-text-p text-lg'>
-        <FadeInParagraph>Get in touch</FadeInParagraph>
+        <FadeIn>Get in touch</FadeIn>
       </h4>
-      <FadeInParagraph>
+      <FadeIn>
         <div className='flex w-32 justify-between my-16'>
-          <a href='https://www.instagram.com/alem.b06/' target='_blank'>
+          <a
+            href='https://www.instagram.com/alem.b06/'
+            target='_blank'
+            rel='noopener noreferrer'>
             <img
               src={instagram}
               alt='instagram'
@@ -55,7 +59,10 @@ const Connect = () => {
               } w-7 cursor-pointer hover:scale-110 hover:invert-[50%] active:scale-90 transition-all duration-200`}
             />
           </a>
-          <a href='https://github.com/alem43' target='_blank'>
+          <a
+            href='https://github.com/alem43'
+            target='_blank'
+            rel='noopener noreferrer'>
             <img
               src={github}
               alt='github'
@@ -65,7 +72,7 @@ const Connect = () => {
             />
           </a>
         </div>
-      </FadeInParagraph>
+      </FadeIn>
       <span className='text-center tracking-wide text-sm soft-text-p mt-48'>
         ©2025 Alem Begunić All rights reserved
       </span>

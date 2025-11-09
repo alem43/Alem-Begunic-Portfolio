@@ -6,29 +6,31 @@ import mntnScores from "../images/mntn_scores.webp";
 
 const Collection = () => {
   const linkDivStyles = "flex flex-col h-[425px] justify-between text-center";
-  const imageStyles =
-    "bg-cover bg-center bg-no-repeat h-[300px] w-[538px] relative overflow-hidden group rounded";
+  const imageWrapperStyles =
+    "relative h-[300px] w-[538px] overflow-hidden group rounded";
+  const thumbnailStyles = "w-full h-full object-cover";
   const scoreStyles =
-    "absolute bottom-0 left-0 w-[650px]  object-cover transform translate-y-full group-hover:translate-y-1 transition-transform duration-500";
+    "absolute bottom-0 left-0 w-full object-cover transform translate-y-full group-hover:translate-y-1 transition-transform duration-500";
 
   return (
     <section
       id='collection'
-      className=' max-w-[1280px] flex mx-auto justify-between mb-60 pt-52 h-[600px] items-center dark:text-[#fffafa] text-[#121212]'>
+      className='max-w-[1280px] flex mx-auto justify-between mb-60 pt-52 h-[600px] items-center dark:text-[#fffafa] text-[#121212]'>
       <div className={linkDivStyles}>
-        <div
-          className={imageStyles}
-          style={{
-            backgroundImage: `url(${furniroThumbnail})`,
-          }}>
+        <div className={imageWrapperStyles}>
+          <img
+            src={furniroThumbnail}
+            alt='Furniro Thumbnail'
+            className={thumbnailStyles}
+          />
           <img
             src={furniroScores}
-            alt='furniro_scores'
+            alt='Furniro Scores'
             className={scoreStyles}
           />
         </div>
         <a
-          className='font-bodoni text-3xl soft-text-p '
+          className='font-bodoni text-3xl soft-text-p'
           href='https://furniro2-eight.vercel.app/'
           target='_blank'>
           <span className='underline-animation'>
@@ -37,12 +39,13 @@ const Collection = () => {
         </a>
       </div>
       <div className={linkDivStyles}>
-        <div
-          className={imageStyles}
-          style={{
-            backgroundImage: `url(${mntnThumbnail})`,
-          }}>
-          <img src={mntnScores} alt='mntn' className={scoreStyles} />
+        <div className={imageWrapperStyles}>
+          <img
+            src={mntnThumbnail}
+            alt='MNTN Thumbnail'
+            className={thumbnailStyles}
+          />
+          <img src={mntnScores} alt='MNTN Scores' className={scoreStyles} />
         </div>
         <a
           className='font-bodoni text-3xl soft-text-p'

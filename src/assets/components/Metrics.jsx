@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from "react";
+import React, {useEffect, useRef} from "react";
 import {
   BarChart,
   Bar,
@@ -102,11 +102,7 @@ const ChartSection = ({chartData, context}) => (
 );
 
 const FadeInParagraph = ({children}) => {
-  const {ref, inView} = useInView({
-    triggerOnce: true,
-    threshold: 0.5,
-  });
-
+  const {ref, inView} = useInView({triggerOnce: true, threshold: 0.5});
   return (
     <span
       ref={ref}
@@ -122,72 +118,59 @@ const Metrics = () => {
   const sectionRef = useRef(null);
 
   useEffect(() => {
-    const totalScroll = sectionRef.current.scrollWidth - window.innerWidth;
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const totalScroll = section.scrollWidth - window.innerWidth;
+
     const hScroll = gsap.fromTo(
-      sectionRef.current,
+      section,
       {x: 0},
       {
         x: -totalScroll,
         ease: "none",
-        duration: 1,
         scrollTrigger: {
           trigger: triggerRef.current,
           start: "top top",
-          end: `+=${totalScroll} + 300px`,
+          end: `+=${totalScroll + 300}`,
           scrub: 0.6,
           pin: true,
           pinSpacing: true,
         },
       }
     );
+
     return () => hScroll.kill();
   }, []);
 
   useEffect(() => {
     const updateChartColors = () => {
       const isDark = document.documentElement.classList.contains("dark");
+      const root = document.documentElement;
 
-      if (isDark) {
-        document.documentElement.style.setProperty("--chart-bar", "#fffafa");
-        document.documentElement.style.setProperty("--chart-grid", "#fffafa");
-        document.documentElement.style.setProperty(
-          "--chart-bar-secondary",
-          "#4F4F4F"
-        );
-        document.documentElement.style.setProperty("--chart-axis", "#fffafa");
-        document.documentElement.style.setProperty(
-          "--chart-tooltip-bg",
-          "#111"
-        );
-        document.documentElement.style.setProperty(
-          "--chart-tooltip-text",
-          "#fffafa"
-        );
-        document.documentElement.style.setProperty(
-          "--chart-cursor",
-          "#ffffff10"
-        );
-      } else {
-        document.documentElement.style.setProperty("--chart-bar", "#1d1d1d");
-        document.documentElement.style.setProperty(
-          "--chart-bar-secondary",
-          "#4F4F4F"
-        );
-        document.documentElement.style.setProperty("--chart-axis", "#121212");
-        document.documentElement.style.setProperty("--chart-grid", "#12121275");
-        document.documentElement.style.setProperty(
-          "--chart-tooltip-bg",
-          "#fffafa"
-        );
-        document.documentElement.style.setProperty(
-          "--chart-tooltip-text",
-          "#121212"
-        );
-        document.documentElement.style.setProperty(
-          "--chart-cursor",
-          "#12121210"
-        );
-      }
+      const colors = isDark
+        ? {
+            "--chart-bar": "#fffafa",
+            "--chart-grid": "#fffafa",
+            "--chart-bar-secondary": "#4F4F4F",
+            "--chart-axis": "#fffafa",
+            "--chart-tooltip-bg": "#111",
+            "--chart-tooltip-text": "#fffafa",
+            "--chart-cursor": "#ffffff10",
+          }
+        : {
+            "--chart-bar": "#1d1d1d",
+            "--chart-grid": "#12121275",
+            "--chart-bar-secondary": "#4F4F4F",
+            "--chart-axis": "#121212",
+            "--chart-tooltip-bg": "#fffafa",
+            "--chart-tooltip-text": "#121212",
+            "--chart-cursor": "#12121210",
+          };
+
+      Object.entries(colors).forEach(([key, value]) =>
+        root.style.setProperty(key, value)
+      );
     };
 
     updateChartColors();
@@ -197,7 +180,6 @@ const Metrics = () => {
       attributes: true,
       attributeFilter: ["class"],
     });
-
     return () => observer.disconnect();
   }, []);
 

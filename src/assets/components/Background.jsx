@@ -5,8 +5,8 @@ const Background = () => {
   return (
     <img
       src={backgroundImage}
-      alt='bg'
-      className='bg-cover bg-center absolute w-screen h-screen inset-0 bg-black transition-opacity duration-[3000ms] ease-in-out'
+      alt='Background'
+      className='absolute top-0 left-0 w-full h-screen object-cover transition-opacity duration-[3000ms] ease-in-out'
     />
   );
 };
