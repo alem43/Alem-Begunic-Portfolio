@@ -26,9 +26,7 @@ const Connect = () => {
     document.documentElement.classList.contains("dark");
 
   return (
-    <section
-      id='connect'
-      className='flex mx-auto dark:text-[#fffafa] text-[#121212] font-bodoni w-full justify-center items-center pt-72 relative flex-col cursor-default'>
+    <section className='flex mx-auto dark:text-[#fffafa] text-[#121212] font-bodoni w-full justify-center items-center pt-72 relative flex-col cursor-default'>
       <h2 className='text-[6.75rem] tracking-wide soft-text-h1 absolute -left-[15%] top-1/2 rotate-90 flex'>
         CONNECT
       </h2>
@@ -37,7 +35,7 @@ const Connect = () => {
       </h3>
       <a
         href='https://www.upwork.com/freelancers/~01abb632abe0959be4'
-        className='text-8xl leading-normal tracking-wide soft-text-h1 cursor-pointer underline-animation-end my-20'
+        className='text-8xl leading-normal tracking-wide soft-text-h1 cursor-pointer underline-animation-end my-20 '
         target='_blank'
         rel='noopener noreferrer'>
         <FadeIn>Let's start your project</FadeIn>
@@ -73,7 +71,9 @@ const Connect = () => {
           </a>
         </div>
       </FadeIn>
-      <span className='text-center tracking-wide text-sm soft-text-p mt-48'>
+      <span
+        id='connect'
+        className='text-center tracking-wide text-sm soft-text-p mt-32 '>
         ©2025 Alem Begunić All rights reserved
       </span>
     </section>

@@ -15,7 +15,7 @@ const Collection = () => {
   return (
     <section
       id='collection'
-      className='max-w-[1280px] flex mx-auto justify-between mb-60 pt-52 h-[600px] items-center dark:text-[#fffafa] text-[#121212]'>
+      className='dark:card-dark card max-w-[1440px] flex mx-auto justify-between my-40 px-20 h-[600px] items-center dark:text-[#fffafa] text-[#121212] relative dark:bg-[#121212] bg-[#e5e5e5] rounded-3xl'>
       <div className={linkDivStyles}>
         <div className={imageWrapperStyles}>
           <img

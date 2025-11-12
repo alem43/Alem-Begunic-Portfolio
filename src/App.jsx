@@ -27,9 +27,15 @@ const FadeInParagraph = ({children}) => {
 };
 
 function App() {
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    return document.documentElement.classList.contains("dark");
+  });
+
   const [showContent, setShowContent] = useState(false);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
     const savedTheme = localStorage.getItem("theme");
 
     if (savedTheme === "dark" || !savedTheme) {
@@ -39,18 +45,50 @@ function App() {
       document.documentElement.classList.remove("dark");
     }
 
+    setIsDarkMode(document.documentElement.classList.contains("dark"));
+
     const timer = setTimeout(() => setShowContent(true), 4750);
     return () => clearTimeout(timer);
   }, []);
 
-  const isDark =
-    typeof document !== "undefined" &&
-    document.documentElement.classList.contains("dark");
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const update = () => {
+      setIsDarkMode(document.documentElement.classList.contains("dark"));
+    };
+
+    const observer = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        if (m.type === "attributes" && m.attributeName === "class") {
+          update();
+          break;
+        }
+      }
+    });
+
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    const onStorage = (e) => {
+      if (e.key === "theme") update();
+    };
+    window.addEventListener("storage", onStorage);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("storage", onStorage);
+    };
+  }, []);
 
   return (
     <SmoothScroll>
       <Intro />
-      <Background />
+
+      {isDarkMode && <Background />}
+
       <div className='dark:bg-[#121212] bg-[#e5e5e5]'>
         <Navbar />
         <main>

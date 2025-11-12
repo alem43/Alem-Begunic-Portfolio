@@ -117,3 +117,74 @@ body * {
   opacity: 1;
   transform: translateY(0);
 }
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.card::after,
+.card::before {
+  content: "";
+  position: absolute;
+  height: 100.6%;
+  width: 100.3%;
+  background-image: conic-gradient(
+    from var(--angle),
+    #121212,
+    #aaaaaa,
+    #121212,
+    #aaaaaa,
+    #121212
+  );
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: -10;
+  border-radius: 24px;
+  animation: 5s spin linear infinite;
+}
+
+.card-dark::after,
+.card-dark::before {
+  content: "";
+  position: absolute;
+  height: 100.6%;
+  width: 100.3%;
+  background-image: conic-gradient(
+    from var(--angle),
+    #fffafa,
+    #444444,
+    #444444,
+    #fffafa,
+    #444444,
+    #444444,
+    #fffafa
+  );
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: -10;
+  border-radius: 24px;
+  animation: 5s spin linear infinite;
+}
+
+@keyframes spin {
+  form {
+    --angle: 0deg;
+  }
+  to {
+    --angle: 360deg;
+  }
+}
+
+.card::before {
+  filter: blur(1.5rem);
+  opacity: 0.75;
+}
+
+.card-dark::before {
+  filter: blur(1.5rem);
+  opacity: 1;
+}
