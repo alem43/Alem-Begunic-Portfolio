@@ -2,6 +2,7 @@ import React from "react";
 import {useInView} from "react-intersection-observer";
 import instagram from "../images/instagram.svg";
 import github from "../images/github.svg";
+import Line from "../images/line.png";
 
 const FadeIn = ({children}) => {
   const {ref, inView} = useInView({
@@ -26,12 +27,32 @@ const Connect = () => {
     document.documentElement.classList.contains("dark");
 
   return (
-    <section className='flex mx-auto dark:text-[#fffafa] text-[#121212] font-bodoni w-full justify-center items-center pt-72 relative flex-col cursor-default'>
+    <section className='flex mx-auto dark:text-[#fffafa] text-[#121212] font-bodoni w-full justify-center items-center pt-48 relative flex-col cursor-default'>
       <h2 className='text-[6.75rem] tracking-wide soft-text-h1 absolute -left-[15%] top-1/2 rotate-90 flex'>
         CONNECT
       </h2>
       <h3 className='text-xl leading-loose soft-text-p'>
-        <FadeIn>Contact me on Upwork to discuss your website needs.</FadeIn>
+        <FadeIn>
+          <div className='flex justify-between items-center max-w-[1100px] mx-auto'>
+            <img
+              src={Line}
+              alt='line'
+              className={`transition-all duration-300 w-48  ${
+                isDark ? "invert-[100]" : "invert-0"
+              }`}
+            />
+            <span className='italic'>
+              Contact me on Upwork to discuss your website needs.
+            </span>
+            <img
+              src={Line}
+              alt='line'
+              className={`transition-all duration-300 w-48  ${
+                isDark ? "invert-[100]" : "invert-0"
+              }`}
+            />
+          </div>
+        </FadeIn>
       </h3>
       <a
         href='https://www.upwork.com/freelancers/~01abb632abe0959be4'

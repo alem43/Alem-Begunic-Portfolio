@@ -9,6 +9,7 @@ import Connect from "./assets/components/Connect";
 import SmoothScroll from "./assets/components/SmoothScroll";
 import Intro from "./assets/components/Intro";
 import Background from "./assets/components/Background";
+import SnowBackground from "./assets/components/SnowBackground";
 
 const FadeInParagraph = ({children}) => {
   const {ref, inView} = useInView({
@@ -86,10 +87,9 @@ function App() {
   return (
     <SmoothScroll>
       <Intro />
-
+      {<SnowBackground isDarkMode={isDarkMode} />}
       {isDarkMode && <Background />}
-
-      <div className='dark:bg-[#121212] bg-[#e5e5e5]'>
+      <div className='dark:bg-[#121212] bg-[#c3c3c3]'>
         <Navbar />
         <main>
           <Hero />

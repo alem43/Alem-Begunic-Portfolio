@@ -188,3 +188,21 @@ body * {
   filter: blur(1.5rem);
   opacity: 1;
 }
+
+@keyframes fall {
+  100% {
+    transform: translateY(1000px) rotateX(var(--rotateX))
+      rotateY(var(--rotateY));
+    opacity: 0;
+  }
+}
+
+/* .line::before {
+  content: url("./assets/images/line.png");
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background-color: currentColor;
+  width: 100px;
+  height: 1px;
+} */

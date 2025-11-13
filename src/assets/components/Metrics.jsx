@@ -13,6 +13,7 @@ import gsap from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
 import {useInView} from "react-intersection-observer";
 import DarkLightButton from "./DarkLightButton";
+import Line from "../images/line.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -183,6 +184,10 @@ const Metrics = () => {
     return () => observer.disconnect();
   }, []);
 
+  const isDark =
+    typeof document !== "undefined" &&
+    document.documentElement.classList.contains("dark");
+
   return (
     <section id='metrics' className='font-bodoni flex flex-col'>
       <div className='hidden'>
@@ -190,8 +195,26 @@ const Metrics = () => {
       </div>
       <h2 className='text-4xl text-center soft-text-h1 leading-normal tracking-wide mb-20 text-[#121212] dark:text-[#fffafa]'>
         <FadeInParagraph>
-          Why SEO, Accessibility, and Performance <br /> Define the Growth of
-          Modern Brands.
+          <div className='flex justify-between items-center max-w-[1100px] mx-auto'>
+            <img
+              src={Line}
+              alt='line'
+              className={`transition-all duration-300 w-48  ${
+                isDark ? "invert-[100]" : "invert-0"
+              }`}
+            />
+            <span className='italic'>
+              Why SEO, Accessibility, and Performance <br /> Define the Growth
+              of Modern Brands.
+            </span>
+            <img
+              src={Line}
+              alt='line'
+              className={`transition-all duration-300 w-48  ${
+                isDark ? "invert-[100]" : "invert-0"
+              }`}
+            />
+          </div>
         </FadeInParagraph>
       </h2>
       <div ref={triggerRef}>
