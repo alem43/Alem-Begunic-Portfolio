@@ -167,7 +167,7 @@ body * {
   translate: -50% -50%;
   z-index: -10;
   border-radius: 24px;
-  animation: 5s spin linear infinite;
+  animation: 10s spin linear infinite;
 }
 
 @keyframes spin {
@@ -180,12 +180,12 @@ body * {
 }
 
 .card::before {
-  filter: blur(1.5rem);
+  filter: blur(0.8rem);
   opacity: 0.75;
 }
 
 .card-dark::before {
-  filter: blur(1.5rem);
+  filter: blur(0.8rem);
   opacity: 1;
 }
 
@@ -197,12 +197,6 @@ body * {
   }
 }
 
-/* .line::before {
-  content: url("./assets/images/line.png");
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  background-color: currentColor;
-  width: 100px;
-  height: 1px;
-} */
+.invert-font {
+  mix-blend-mode: difference;
+}

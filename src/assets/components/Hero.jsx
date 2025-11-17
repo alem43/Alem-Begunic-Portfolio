@@ -6,16 +6,16 @@ const Hero = () => {
     typeof document !== "undefined" &&
     document.documentElement.classList.contains("dark");
   return (
-    <section className=' pt-32 h-[25rem] cursor-default'>
-      <div className='h-[17rem] flex flex-col text-center justify-between dark:text-[#fffafa] text-[#121212] font-bodoni '>
-        <h1 className='text-9xl leading-normal tracking-wide soft-text-h1'>
+    <section className='flex justify-center items-center h-[75vh] cursor-default -pt-20'>
+      <div className='h-60 flex flex-col text-center justify-between dark:text-[#fffafa] text-[#121212] font-bodoni '>
+        <h1 className='text-[175px] leading-normal tracking-wide soft-text-h1 invert-font'>
           Alem Begunić
         </h1>
-        <h2 className='text-2xl leading-relaxed soft-text-p flex justify-between items-center max-w-[1000px] mx-auto'>
+        <h2 className='text-3xl leading-relaxed soft-text-p flex justify-between items-center  mx-auto'>
           <img
             src={Line}
             alt='line'
-            className={`transition-all duration-300 w-36 ${
+            className={`transition-all duration-300 w-96 h-40 ${
               isDark ? "invert-[100]" : "invert-0"
             }`}
           />
@@ -25,7 +25,7 @@ const Hero = () => {
           <img
             src={Line}
             alt='line'
-            className={`transition-all duration-300 w-36 ${
+            className={`transition-all duration-300 w-96 h-40 ${
               isDark ? "invert-[100]" : "invert-0"
             }`}
           />

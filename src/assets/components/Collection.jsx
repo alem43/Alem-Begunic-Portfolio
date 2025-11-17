@@ -10,7 +10,7 @@ const Collection = () => {
     "relative h-[300px] w-[538px] overflow-hidden group rounded";
   const thumbnailStyles = "w-full h-full object-cover";
   const scoreStyles =
-    "absolute bottom-0 left-0 w-full object-cover transform translate-y-full group-hover:translate-y-1 transition-transform duration-500";
+    "absolute bottom-0 left-0 w-full object-cover transform translate-y-full group-hover:translate-y-1 transition-transform duration-500 will-change-transform";
 
   return (
     <section
@@ -22,35 +22,46 @@ const Collection = () => {
             src={furniroThumbnail}
             alt='Furniro Thumbnail'
             className={thumbnailStyles}
+            loading='lazy'
           />
           <img
             src={furniroScores}
             alt='Furniro Scores'
             className={scoreStyles}
+            loading='lazy'
           />
         </div>
         <a
           className='font-bodoni text-3xl soft-text-p'
           href='https://furniro2-eight.vercel.app/'
-          target='_blank'>
+          target='_blank'
+          rel='noopener noreferrer'>
           <span className='underline-animation'>
             Furniro - Furniture eCommerce Website
           </span>
         </a>
       </div>
+
       <div className={linkDivStyles}>
         <div className={imageWrapperStyles}>
           <img
             src={mntnThumbnail}
             alt='MNTN Thumbnail'
             className={thumbnailStyles}
+            loading='lazy'
           />
-          <img src={mntnScores} alt='MNTN Scores' className={scoreStyles} />
+          <img
+            src={mntnScores}
+            alt='MNTN Scores'
+            className={scoreStyles}
+            loading='lazy'
+          />
         </div>
         <a
           className='font-bodoni text-3xl soft-text-p'
           href='https://mntn-woad-three.vercel.app/'
-          target='_blank'>
+          target='_blank'
+          rel='noopener noreferrer'>
           <span className='underline-animation'>
             MNTN - Hiking Guide Landing Page
           </span>

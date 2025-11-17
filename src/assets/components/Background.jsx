@@ -1,5 +1,5 @@
 import React, {useState, useEffect} from "react";
-import backgroundImage from "../images/background_image.webp";
+import backgroundImage from "../images/background.jpg";
 
 const Background = () => {
   const [visible, setVisible] = useState(false);
