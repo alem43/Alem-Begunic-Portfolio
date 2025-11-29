@@ -45,13 +45,9 @@ const SnowBackground = ({isDarkMode}) => {
   return (
     <div
       ref={containerRef}
-      className={`snow fixed inset-0 pointer-events-none overflow-hidden transition-opacity duration-[1500ms] ${
+      className={`snow fixed inset-0 pointer-events-none overflow-hidden transition-opacity duration-[500ms] ${
         visible ? "opacity-100" : "opacity-0"
-      }`}>
-      <h1 className='text-center text-white font-[Varela_Round] text-3xl relative top-1/4 transition-opacity duration-[1500ms]'>
-        Let it snow, let it snow, let it snow
-      </h1>
-    </div>
+      }`}></div>
   );
 };
 
