@@ -32,7 +32,7 @@ const Hero = () => {
     <section className='flex justify-center items-center h-[75vh] cursor-default scroll-pt-28'>
       <div
         ref={textRef}
-        className='h-60 flex flex-col text-center justify-between dark:text-[#fffafa] text-[#121212] font-bodoni invert-font'>
+        className='h-60 flex flex-col text-center justify-between dark:text-[#fffafa] text-[#fffafa] font-bodoni invert-font'>
         <h1 className='text-[200px] leading-normal tracking-wide soft-text-h1 '>
           Alem Begunić
         </h1>

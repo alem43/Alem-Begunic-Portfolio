@@ -21,7 +21,7 @@ const Background = () => {
         duration: 1,
         x: ((relX - rect.width / 2) / rect.width) * -30,
         y: ((relY - rect.height / 2) / rect.height) * -30,
-        ease: "power2.out",
+        ease: "power3.out",
       });
     };
 
@@ -38,9 +38,10 @@ const Background = () => {
         ref={imgRef}
         src={backgroundImage}
         alt='Background'
-        className='w-full h-full object-cover will-change-transform'
+        className='absolute w-full h-full object-cover will-change-transform'
       />
-      <div className='absolute bottom-0 left-0 w-full h-[15vh] bg-gradient'></div>
+
+      <div className='absolute bottom-0 left-0 w-full h-[15vh] bg-gradient z-20 pointer-events-none'></div>
     </div>
   );
 };
