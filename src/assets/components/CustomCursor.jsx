@@ -28,8 +28,8 @@ export default function CustomCursor() {
       const scrollY = smoother ? smoother.offset() : 0;
 
       // Dot smooth follow
-      dotX += (mouseX - dotX) * 0.05;
-      dotY += (mouseY - dotY) * 0.05;
+      dotY += (mouseY - dotY) * 0.075;
+      dotX += (mouseX - dotX) * 0.075;
       dot.style.transform = `translate3d(${dotX}px, ${
         dotY + scrollY
       }px, 0) translate(-50%, -50%)`;
