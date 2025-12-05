@@ -11,6 +11,14 @@
   font-display: swap;
 }
 
+.cursor-mix {
+  mix-blend-mode: difference;
+}
+
+.cursor-ring {
+  transition: transform 0.15s ease-out;
+}
+
 html {
   scrollbar-width: none;
   scroll-behavior: smooth;

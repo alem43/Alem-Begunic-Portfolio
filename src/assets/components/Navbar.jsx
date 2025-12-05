@@ -4,7 +4,7 @@ import DarkLightButton from "./DarkLightButton";
 
 const Navbar = () => {
   return (
-    <header className='font-bodoni w-full'>
+    <header className='font-bodoni w-full relative z-10'>
       <nav className='flex max-w-[1920px] m-auto justify-between h-20 items-center px-10 dark:text-[#fffafa] text-[#121212] soft-text-p text-lg'>
         <div className='w-64 flex justify-between'>
           <Link

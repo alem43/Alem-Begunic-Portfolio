@@ -2,7 +2,6 @@ import React from "react";
 import {useInView} from "react-intersection-observer";
 import instagram from "../images/instagram.svg";
 import github from "../images/github.svg";
-import Line from "../images/line.png";
 
 const FadeIn = ({children}) => {
   const {ref, inView} = useInView({
@@ -34,23 +33,9 @@ const Connect = () => {
       <h3 className='text-xl leading-loose soft-text-p'>
         <FadeIn>
           <div className='flex justify-between items-center max-w-[1100px] mx-auto'>
-            <img
-              src={Line}
-              alt='line'
-              className={`transition-all duration-300 w-48  ${
-                isDark ? "invert-[100]" : "invert-0"
-              }`}
-            />
             <span className='italic'>
               Contact me on Upwork to discuss your website needs.
             </span>
-            <img
-              src={Line}
-              alt='line'
-              className={`transition-all duration-300 w-48  ${
-                isDark ? "invert-[100]" : "invert-0"
-              }`}
-            />
           </div>
         </FadeIn>
       </h3>

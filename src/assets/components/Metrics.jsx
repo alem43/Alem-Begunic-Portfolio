@@ -13,7 +13,6 @@ import gsap from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
 import {useInView} from "react-intersection-observer";
 import DarkLightButton from "./DarkLightButton";
-import Line from "../images/line.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -196,24 +195,10 @@ const Metrics = () => {
       <h2 className='text-4xl text-center soft-text-h1 leading-normal tracking-wide mb-20 text-[#121212] dark:text-[#fffafa]'>
         <FadeInParagraph>
           <div className='flex justify-between items-center max-w-[1100px] mx-auto'>
-            <img
-              src={Line}
-              alt='line'
-              className={`transition-all duration-300 w-48  ${
-                isDark ? "invert-[100]" : "invert-0"
-              }`}
-            />
             <span className='italic'>
               Why SEO, Accessibility, and Performance <br /> Define the Growth
               of Modern Brands.
             </span>
-            <img
-              src={Line}
-              alt='line'
-              className={`transition-all duration-300 w-48  ${
-                isDark ? "invert-[100]" : "invert-0"
-              }`}
-            />
           </div>
         </FadeInParagraph>
       </h2>
