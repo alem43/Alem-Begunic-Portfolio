@@ -23,11 +23,12 @@ html {
   scrollbar-width: none;
   scroll-behavior: smooth;
   scrollbar-color: #fffafaad #121212;
-  overflow-x: hidden;
+  /* overflow-x: hidden; */
 }
 
 body {
   font-family: "LTC Bodoni", serif;
+  user-select: none;
 }
 
 body,

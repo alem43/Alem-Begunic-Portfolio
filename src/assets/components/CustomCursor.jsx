@@ -27,14 +27,12 @@ export default function CustomCursor() {
     const animate = () => {
       const scrollY = smoother ? smoother.offset() : 0;
 
-      // Dot smooth follow
       dotY += (mouseY - dotY) * 0.075;
       dotX += (mouseX - dotX) * 0.075;
       dot.style.transform = `translate3d(${dotX}px, ${
         dotY + scrollY
       }px, 0) translate(-50%, -50%)`;
 
-      // Ring smooth follow
       ringX += (mouseX - ringX) * 0.025;
       ringY += (mouseY - ringY) * 0.025;
 
@@ -46,7 +44,6 @@ export default function CustomCursor() {
       requestAnimationFrame(animate);
     };
 
-    // Hover effect
     const addHoverListeners = () => {
       const hoverables = document.querySelectorAll(
         'a, button, [data-cursor="hover"], input, textarea'
@@ -63,7 +60,6 @@ export default function CustomCursor() {
       });
     };
 
-    // Click effect
     const handleClick = () => {
       ring.style.setProperty("--scale", 0.75);
       setTimeout(() => {
@@ -71,14 +67,13 @@ export default function CustomCursor() {
       }, 150);
     };
 
-    // Fade in/out for dot and ring
     const handleMouseLeave = () => {
       dot.style.opacity = 0;
-      ring.style.opacity = 0; // smooth fade now
+      ring.style.opacity = 0;
     };
     const handleMouseEnter = () => {
       dot.style.opacity = 1;
-      ring.style.opacity = 1; // smooth fade now
+      ring.style.opacity = 1;
     };
 
     window.addEventListener("mousemove", handleMouseMove);
@@ -99,7 +94,6 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* Center Dot */}
       <div
         ref={dotRef}
         className='
@@ -110,7 +104,6 @@ export default function CustomCursor() {
           transition-opacity duration-[500ms] ease-out
         '></div>
 
-      {/* Outer Ring */}
       <div
         ref={ringRef}
         className='

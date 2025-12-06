@@ -47,7 +47,7 @@ const chartConfigs = [
 ];
 
 const chartScreenStyles =
-  "w-[85vw] h-screen shrink-0 flex items-center justify-center slide flex-col";
+  "w-screen h-screen shrink-0 flex items-center justify-center slide flex-col";
 const chartBarStyles =
   "w-[1200px] h-[787px] flex flex-wrap flex-shrink-0 justify-between content-between pt-10";
 
@@ -132,7 +132,7 @@ const Metrics = () => {
         scrollTrigger: {
           trigger: triggerRef.current,
           start: "top top",
-          end: `+=${totalScroll + 300}`,
+          end: `+=${totalScroll + 1000}`,
           scrub: 0.6,
           pin: true,
           pinSpacing: true,
@@ -192,7 +192,7 @@ const Metrics = () => {
       <div className='hidden'>
         <DarkLightButton />
       </div>
-      <h2 className='text-4xl text-center soft-text-h1 leading-normal tracking-wide mb-20 text-[#121212] dark:text-[#fffafa]'>
+      <h2 className='text-4xl text-center soft-text-h1 leading-normal tracking-wide mb-20 text-[#121212] dark:text-[#fffafa] mx-auto'>
         <FadeInParagraph>
           <div className='flex justify-between items-center max-w-[1100px] mx-auto'>
             <span className='italic'>
