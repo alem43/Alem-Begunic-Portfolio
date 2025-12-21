@@ -192,7 +192,7 @@ const Metrics = () => {
     <section id='metrics' className='font-bodoni flex flex-col relative'>
       <div
         style={{
-          width: "100%",
+          width: "400%",
           height: "100%",
           position: "absolute",
           top: 0,
@@ -201,7 +201,7 @@ const Metrics = () => {
           pointerEvents: "none",
         }}>
         <Particles
-          particleCount={500}
+          particleCount={200}
           particleSpread={10}
           speed={0.01}
           particleBaseSize={75}
