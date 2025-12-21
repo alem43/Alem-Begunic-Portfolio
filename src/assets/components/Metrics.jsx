@@ -192,8 +192,8 @@ const Metrics = () => {
     <section id='metrics' className='font-bodoni flex flex-col relative'>
       <div
         style={{
-          width: "400%",
-          height: "100%",
+          width: "100%",
+          height: "400%",
           position: "absolute",
           top: 0,
           left: "25%",
