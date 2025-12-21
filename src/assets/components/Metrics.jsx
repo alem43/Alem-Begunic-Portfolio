@@ -202,7 +202,7 @@ const Metrics = () => {
         }}>
         <Particles
           particleCount={500}
-          particleSpread={10}
+          particleSpread={2.5}
           speed={0.01}
           particleBaseSize={75}
           alphaParticles={false}
