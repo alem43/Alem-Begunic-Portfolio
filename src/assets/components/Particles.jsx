@@ -19,7 +19,7 @@ const hexToRgb = (hex) => {
   ];
 };
 
-const vertex = /* glsl */ `
+const vertex = `
   attribute vec3 position;
   attribute vec4 random;
   attribute vec3 color;
@@ -63,7 +63,7 @@ const vertex = /* glsl */ `
   }
 `;
 
-const fragment = /* glsl */ `
+const fragment = `
   precision highp float;
   
   uniform float uTime;
@@ -130,7 +130,6 @@ const Particles = ({
     window.addEventListener("resize", resize, false);
     resize();
 
-    // Track mouse globally — works everywhere
     const handleMouseMove = (e) => {
       const x = (e.clientX / window.innerWidth) * 2 - 1;
       const y = -(e.clientY / window.innerHeight) * 2 + 1;
@@ -139,7 +138,6 @@ const Particles = ({
 
     window.addEventListener("mousemove", handleMouseMove);
 
-    // ----- PARTICLE DATA -----
     const count = particleCount;
     const positions = new Float32Array(count * 3);
     const randoms = new Float32Array(count * 4);
@@ -213,11 +211,9 @@ const Particles = ({
 
       const mouse = mouseRef.current;
 
-      // Move particles based on mouse
       particles.position.x = -mouse.x * particleHoverFactor;
       particles.position.y = -mouse.y * particleHoverFactor;
 
-      // Rotation
       if (!disableRotation) {
         particles.rotation.x = Math.sin(elapsed * 0.0002) * 0.1;
         particles.rotation.y = Math.cos(elapsed * 0.0005) * 0.15;
@@ -252,7 +248,7 @@ const Particles = ({
     <div
       ref={containerRef}
       className={`relative w-full h-full ${className}`}
-      style={{pointerEvents: "none"}} // particles stay fully clickable-through
+      style={{pointerEvents: "none"}}
     />
   );
 };

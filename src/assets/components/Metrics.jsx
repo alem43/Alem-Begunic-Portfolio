@@ -13,6 +13,7 @@ import gsap from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
 import {useInView} from "react-intersection-observer";
 import DarkLightButton from "./DarkLightButton";
+import Particles from "./Particles";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -188,7 +189,28 @@ const Metrics = () => {
     document.documentElement.classList.contains("dark");
 
   return (
-    <section id='metrics' className='font-bodoni flex flex-col'>
+    <section id='metrics' className='font-bodoni flex flex-col relative'>
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          position: "absolute",
+          top: 0,
+          left: "25%",
+          zIndex: 0,
+          pointerEvents: "none",
+        }}>
+        <Particles
+          particleCount={500}
+          particleSpread={10}
+          speed={0.01}
+          particleBaseSize={75}
+          alphaParticles={false}
+          disableRotation={false}
+          particleHoverFactor={0.05}
+          className='mix-blend-difference'
+        />
+      </div>
       <div className='hidden'>
         <DarkLightButton />
       </div>

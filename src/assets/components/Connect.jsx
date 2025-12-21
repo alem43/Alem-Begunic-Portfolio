@@ -20,6 +20,9 @@ const FadeIn = ({children}) => {
   );
 };
 
+const iconStyles =
+  "w-7 dark:invert cursor-pointer hover:scale-110 active:scale-90 transition-all duration-200";
+
 const Connect = () => {
   const isDark =
     typeof document !== "undefined" &&
@@ -55,25 +58,13 @@ const Connect = () => {
             href='https://www.instagram.com/alem.b06/'
             target='_blank'
             rel='noopener noreferrer'>
-            <img
-              src={instagram}
-              alt='instagram'
-              className={`${
-                isDark ? "invert" : "invert-0"
-              } w-7 cursor-pointer hover:scale-110 hover:invert-[50%] active:scale-90 transition-all duration-200`}
-            />
+            <img src={instagram} alt='instagram' className={iconStyles} />
           </a>
           <a
             href='https://github.com/alem43'
             target='_blank'
             rel='noopener noreferrer'>
-            <img
-              src={github}
-              alt='github'
-              className={`${
-                isDark ? "invert" : "invert-0"
-              } w-7 cursor-pointer hover:scale-110 hover:invert-[50%] active:scale-90 transition-all duration-200`}
-            />
+            <img src={github} alt='github' className={iconStyles} />
           </a>
         </div>
       </FadeIn>
