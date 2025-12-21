@@ -193,16 +193,16 @@ const Metrics = () => {
       <div
         style={{
           width: "100%",
-          height: "400%",
+          height: "500%",
           position: "absolute",
           top: 0,
-          left: "25%",
+          left: 0,
           zIndex: 0,
           pointerEvents: "none",
         }}>
         <Particles
           particleCount={500}
-          particleSpread={2.5}
+          particleSpread={10}
           speed={0.01}
           particleBaseSize={75}
           alphaParticles={false}
