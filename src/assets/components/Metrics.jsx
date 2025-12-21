@@ -201,7 +201,7 @@ const Metrics = () => {
           pointerEvents: "none",
         }}>
         <Particles
-          particleCount={200}
+          particleCount={500}
           particleSpread={10}
           speed={0.01}
           particleBaseSize={75}
