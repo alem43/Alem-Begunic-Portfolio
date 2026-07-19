@@ -28,6 +28,8 @@ const Connect = () => {
     typeof document !== "undefined" &&
     document.documentElement.classList.contains("dark");
 
+  const currentYear = new Date().getFullYear();
+
   return (
     <section className='flex mx-auto dark:text-[#fffafa] text-[#121212] font-bodoni w-full justify-center items-center pt-48 relative flex-col cursor-default'>
       <h2 className='text-[6.75rem] tracking-wide soft-text-h1 absolute -left-[15%] top-1/2 rotate-90 flex'>
@@ -71,7 +73,7 @@ const Connect = () => {
       <span
         id='connect'
         className='text-center tracking-wide text-sm soft-text-p mt-32 '>
-        ©2026 Alem Begunić All rights reserved
+        ©{currentYear} Alem Begunić All rights reserved
       </span>
     </section>
   );
