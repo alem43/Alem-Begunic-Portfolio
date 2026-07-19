@@ -112,7 +112,7 @@ const Collection = () => {
 
           <a
             className='font-bodoni text-3xl soft-text-p'
-            href='https://geotagger-omega.vercel.app/'
+            href='https://kalora.vercel.app/'
             target='_blank'
             rel='noopener noreferrer'>
             <span className='underline-animation'>
