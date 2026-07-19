@@ -3,6 +3,10 @@ import furniroThumbnail from "../images/furniro_thumbnail.webp";
 import furniroScores from "../images/furniro_scores.webp";
 import mntnThumbnail from "../images/mntn_thumbnail.webp";
 import mntnScores from "../images/mntn_scores.webp";
+import geotaggerThumbnail from "../images/geotagger_thumbnail.webp";
+import geotaggerScores from "../images/geotagger_scores.webp";
+import kaloraThumbnail from "../images/kalora_thumbnail.webp";
+import kaloraScores from "../images/kalora_scores.webp";
 import Particles from "./Particles";
 
 const Collection = () => {
@@ -47,8 +51,75 @@ const Collection = () => {
 
       <section
         id='collection'
-        className='max-w-[1440px] flex mx-auto justify-between py-[15rem] px-14 items-center dark:text-[#fffafa] text-[#121212] relative rounded-3xl'
+        className='
+  max-w-[1440px]
+  mx-auto
+  grid
+  grid-cols-1
+  lg:grid-cols-2
+  justify-items-center
+  gap-12
+  py-[15rem]
+  px-14
+  dark:text-[#fffafa]
+  text-[#121212]
+  relative
+  rounded-3xl
+'
         style={{zIndex: 5}}>
+        <div className={linkDivStyles}>
+          <div className={imageWrapperStyles}>
+            <img
+              src={geotaggerThumbnail}
+              alt='Geotagger Thumbnail'
+              className={thumbnailStyles}
+              loading='lazy'
+            />
+            <img
+              src={geotaggerScores}
+              alt='Geotagger Scores'
+              className={scoreStyles}
+              loading='lazy'
+            />
+          </div>
+
+          <a
+            className='font-bodoni text-3xl soft-text-p'
+            href='https://geotagger-omega.vercel.app/'
+            target='_blank'
+            rel='noopener noreferrer'>
+            <span className='underline-animation'>
+              Geotagger - Location Guessing Game
+            </span>
+          </a>
+        </div>
+
+        <div className={linkDivStyles}>
+          <div className={imageWrapperStyles}>
+            <img
+              src={kaloraThumbnail}
+              alt='Kalora Thumbnail'
+              className={thumbnailStyles}
+              loading='lazy'
+            />
+            <img
+              src={kaloraScores}
+              alt='Kalora Scores'
+              className={scoreStyles}
+              loading='lazy'
+            />
+          </div>
+
+          <a
+            className='font-bodoni text-3xl soft-text-p'
+            href='https://geotagger-omega.vercel.app/'
+            target='_blank'
+            rel='noopener noreferrer'>
+            <span className='underline-animation'>
+              Kalora - Nutrition and Meal Tracking App
+            </span>
+          </a>
+        </div>
         <div className={linkDivStyles}>
           <div className={imageWrapperStyles}>
             <img
@@ -75,7 +146,6 @@ const Collection = () => {
             </span>
           </a>
         </div>
-
         <div className={linkDivStyles}>
           <div className={imageWrapperStyles}>
             <img
@@ -91,7 +161,6 @@ const Collection = () => {
               loading='lazy'
             />
           </div>
-
           <a
             className='font-bodoni text-3xl soft-text-p'
             href='https://mntn-woad-three.vercel.app/'

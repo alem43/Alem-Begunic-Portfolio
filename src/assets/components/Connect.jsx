@@ -71,7 +71,7 @@ const Connect = () => {
       <span
         id='connect'
         className='text-center tracking-wide text-sm soft-text-p mt-32 '>
-        ©2025 Alem Begunić All rights reserved
+        ©2026 Alem Begunić All rights reserved
       </span>
     </section>
   );
