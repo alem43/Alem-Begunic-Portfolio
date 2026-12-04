@@ -14,12 +14,11 @@ const pad = (n: number) => String(n).padStart(2, "0");
       <h2 id="work-title" data-reveal>
         Selected work
       </h2>
-      <p class="label">{pad(projects.length)} live projects</p>
     </header>
 
     {kalora && (
       <article class="case case--feature" aria-labelledby="kalora-title">
-        <a class="case__media" href={kalora.live} tabindex="-1" aria-hidden="true">
+        <a class="case__media" href={kalora.live} target="_blank">
           <Picture
             src={kalora.image}
             alt=""
@@ -31,7 +30,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
         </a>
         <div class="case__body">
           <div class="case__intro" data-reveal>
-            <p class="label">01 — {kalora.kind}</p>
+            <p class="label">{kalora.kind}</p>
             <h3 id="kalora-title" class="case__title case__title--xl">
               {kalora.name}
             </h3>
@@ -55,11 +54,11 @@ const pad = (n: number) => String(n).padStart(2, "0");
             {kalora.hosting && <p class="hosting">Hosted on {kalora.hosting.join(" + ")}</p>}
             <Scores scores={kalora.lighthouse} />
             <p class="links">
-              <a class="arrow-link" href={kalora.live}>
+              <a class="arrow-link" href={kalora.live} target="_blank">
                 Visit live site <Arrow /> <span class="visually-hidden">: {kalora.name}</span>
               </a>
               {kalora.source && (
-                <a class="arrow-link" href={kalora.source}>
+                <a class="arrow-link" href={kalora.source} target="_blank">
                   Source code <Arrow /> <span class="visually-hidden">: {kalora.name}</span>
                 </a>
               )}
@@ -72,7 +71,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     {geotagger && (
       <article class="case case--split" aria-labelledby="geotagger-title">
         <div class="case__intro" data-reveal>
-          <p class="label">02 — {geotagger.kind}</p>
+          <p class="label">{geotagger.kind}</p>
           <h3 id="geotagger-title" class="case__title case__title--lg">
             {geotagger.name}
           </h3>
@@ -89,17 +88,17 @@ const pad = (n: number) => String(n).padStart(2, "0");
           </ul>
           <Scores scores={geotagger.lighthouse} />
           <p class="links">
-            <a class="arrow-link" href={geotagger.live}>
+            <a class="arrow-link" href={geotagger.live} target="_blank">
               Visit live site <Arrow /> <span class="visually-hidden">: {geotagger.name}</span>
             </a>
             {geotagger.source && (
-              <a class="arrow-link" href={geotagger.source}>
+              <a class="arrow-link" href={geotagger.source} target="_blank">
                 Source code <Arrow /> <span class="visually-hidden">: {geotagger.name}</span>
               </a>
             )}
           </p>
         </div>
-        <a class="case__media" href={geotagger.live} tabindex="-1" aria-hidden="true">
+        <a class="case__media" href={geotagger.live}>
           <Picture
             src={geotagger.image}
             alt=""
@@ -122,7 +121,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
       </div>
       {builds.map((p, i) => (
         <article class="build" aria-labelledby={`${p.slug}-title`} data-reveal>
-          <a class="case__media" href={p.live} tabindex="-1" aria-hidden="true">
+          <a class="case__media" href={p.live} target="_blank">
             <Picture
               src={p.image}
               alt=""
@@ -132,9 +131,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
               sizes="(max-width: 900px) 92vw, 45vw"
             />
           </a>
-          <p class="label">
-            {pad(i + 3)} — {p.kind}
-          </p>
+          <p class="label">{p.kind}</p>
           <h4 id={`${p.slug}-title`} class="build__title">
             {p.name}
           </h4>
@@ -146,7 +143,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
           </ul>
           <Scores scores={p.lighthouse} compact />
           <p class="links">
-            <a class="arrow-link" href={p.live}>
+            <a class="arrow-link" href={p.live} target="_blank">
               Visit live site <Arrow /> <span class="visually-hidden">: {p.name}</span>
             </a>
           </p>

@@ -2,7 +2,7 @@ export const site = {
   url: "https://alem-begunic-portfolio.vercel.app",
   name: "Alem Begunić",
   role: "Full-Stack Web Developer",
-  title: "Alem Begunić — Full-Stack Web Developer · React, TypeScript, Node.js",
+  title: "Alem Begunić | Full-Stack Web Developer · React, TypeScript, Node.js",
   description:
     "Full-stack web developer from Bosnia and Herzegovina. I build fast, accessible, search-ready websites and web apps with React, TypeScript and Node.js.",
   location: { city: "Tešanj", country: "Bosnia and Herzegovina", countryCode: "BA" },

@@ -9,20 +9,11 @@ const time = new Intl.DateTimeFormat("en-GB", {
 }).format(new Date());
 ---
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="hero-title" id="hero">
   <div class="hero__field" data-particles aria-hidden="true"></div>
 
   <div class="wrap hero__inner">
-    <div class="hero__meta">
-      <p class="label">Portfolio — {new Date().getFullYear()}</p>
-      <p class="label">
-        {site.location.city}, BiH ·{" "}
-        <time class="num" data-clock={site.timeZone}>
-          {time}
-        </time>{" "}
-        local
-      </p>
-    </div>
+    <div class="hero__meta"></div>
 
     <h1 id="hero-title" class="hero__name">
       <span class="hero__line">Alem</span>
@@ -36,10 +27,6 @@ const time = new Intl.DateTimeFormat("en-GB", {
       </p>
 
       <div class="hero__cta">
-        <p class="status">
-          <span class="status__dot" aria-hidden="true"></span>
-          Available for freelance projects and internships
-        </p>
         <div class="hero__buttons">
           <a class="btn btn--solid" href="#work">
             Selected work <Arrow direction="down" />
@@ -93,7 +80,6 @@ const time = new Intl.DateTimeFormat("en-GB", {
     justify-content: space-between;
     gap: 0.5rem 2rem;
     padding-bottom: 1rem;
-    border-bottom: 1px solid var(--rule);
   }
 
   .hero__name {
