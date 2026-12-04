@@ -1,0 +1,198 @@
+---
+import Arrow from "./Arrow.astro";
+import { site } from "../data/site";
+
+const time = new Intl.DateTimeFormat("en-GB", {
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: site.timeZone,
+}).format(new Date());
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__field" data-particles aria-hidden="true"></div>
+
+  <div class="wrap hero__inner">
+    <div class="hero__meta">
+      <p class="label">Portfolio — {new Date().getFullYear()}</p>
+      <p class="label">
+        {site.location.city}, BiH ·{" "}
+        <time class="num" data-clock={site.timeZone}>
+          {time}
+        </time>{" "}
+        local
+      </p>
+    </div>
+
+    <h1 id="hero-title" class="hero__name">
+      <span class="hero__line">Alem</span>
+      <span class="hero__line hero__line--indent">Begunić</span>
+    </h1>
+
+    <div class="hero__bottom">
+      <p class="hero__lede">
+        Full-stack web developer. I build <em>fast</em>, accessible, search-ready websites and web apps with
+        React, TypeScript and Node.js.
+      </p>
+
+      <div class="hero__cta">
+        <p class="status">
+          <span class="status__dot" aria-hidden="true"></span>
+          Available for freelance projects and internships
+        </p>
+        <div class="hero__buttons">
+          <a class="btn btn--solid" href="#work">
+            Selected work <Arrow direction="down" />
+          </a>
+          <a class="btn" href="#contact">
+            Get in touch
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: clip;
+    min-height: calc(100svh - var(--header-h));
+    display: flex;
+  }
+
+  .hero__field {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.6s ease;
+  }
+
+  .hero__field:global(.is-ready) {
+    opacity: 1;
+  }
+
+  .hero__field :global(canvas) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(2rem, 6vh, 4rem);
+    padding-block: clamp(1.5rem, 4vh, 3rem) clamp(2rem, 6vh, 4rem);
+  }
+
+  .hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .hero__name {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(4.5rem, 20vw, 17rem);
+    line-height: 0.86;
+    letter-spacing: -0.035em;
+    font-optical-sizing: auto;
+  }
+
+  .hero__line--indent {
+    align-self: flex-end;
+    font-style: italic;
+  }
+
+  .hero__bottom {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+    align-items: end;
+  }
+
+  .hero__lede {
+    grid-column: 1 / span 6;
+    font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    max-width: 34ch;
+  }
+
+  .hero__lede em {
+    font-family: var(--font-display);
+    font-size: 1.15em;
+  }
+
+  .hero__cta {
+    grid-column: 8 / -1;
+    display: grid;
+    gap: 1.25rem;
+    justify-items: end;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 500;
+  }
+
+  .status__dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 var(--accent);
+    animation: pulse 2.4s ease-out infinite;
+  }
+
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 0.6rem transparent;
+    }
+  }
+
+  .hero__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .hero__name {
+        animation: drift linear both;
+        animation-timeline: view();
+        animation-range: exit 0% exit 100%;
+      }
+
+      @keyframes drift {
+        to {
+          transform: translateY(-12%);
+          letter-spacing: -0.06em;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 860px) {
+    .hero__lede,
+    .hero__cta {
+      grid-column: 1 / -1;
+    }
+
+    .hero__cta {
+      justify-items: start;
+    }
+  }
+</style>

@@ -1,0 +1,390 @@
+---
+import { Picture } from "astro:assets";
+import Arrow from "./Arrow.astro";
+import Scores from "./Scores.astro";
+import { projects } from "../data/projects";
+
+const [kalora, geotagger, ...builds] = projects;
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<section id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="work-title" data-reveal>
+        Selected work
+      </h2>
+      <p class="label">{pad(projects.length)} live projects</p>
+    </header>
+
+    {kalora && (
+      <article class="case case--feature" aria-labelledby="kalora-title">
+        <a class="case__media" href={kalora.live} tabindex="-1" aria-hidden="true">
+          <Picture
+            src={kalora.image}
+            alt=""
+            formats={["avif", "webp"]}
+            fallbackFormat="webp"
+            widths={[640, 960, 1440, 1904]}
+            sizes="(max-width: 1440px) 92vw, 1330px"
+          />
+        </a>
+        <div class="case__body">
+          <div class="case__intro" data-reveal>
+            <p class="label">01 — {kalora.kind}</p>
+            <h3 id="kalora-title" class="case__title case__title--xl">
+              {kalora.name}
+            </h3>
+            <p class="case__summary">{kalora.summary}</p>
+          </div>
+          <div class="case__detail" data-reveal>
+            <h4 class="label">What I built</h4>
+            <ul role="list" class="ticks">
+              {kalora.highlights.map((h) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="case__side" data-reveal>
+            <h4 class="label">Stack</h4>
+            <ul role="list" class="tags">
+              {kalora.stack.map((s) => (
+                <li>{s}</li>
+              ))}
+            </ul>
+            {kalora.hosting && <p class="hosting">Hosted on {kalora.hosting.join(" + ")}</p>}
+            <Scores scores={kalora.lighthouse} />
+            <p class="links">
+              <a class="arrow-link" href={kalora.live}>
+                Visit live site <Arrow /> <span class="visually-hidden">: {kalora.name}</span>
+              </a>
+              {kalora.source && (
+                <a class="arrow-link" href={kalora.source}>
+                  Source code <Arrow /> <span class="visually-hidden">: {kalora.name}</span>
+                </a>
+              )}
+            </p>
+          </div>
+        </div>
+      </article>
+    )}
+
+    {geotagger && (
+      <article class="case case--split" aria-labelledby="geotagger-title">
+        <div class="case__intro" data-reveal>
+          <p class="label">02 — {geotagger.kind}</p>
+          <h3 id="geotagger-title" class="case__title case__title--lg">
+            {geotagger.name}
+          </h3>
+          <p class="case__summary">{geotagger.summary}</p>
+          <ul role="list" class="ticks">
+            {geotagger.highlights.map((h) => (
+              <li>{h}</li>
+            ))}
+          </ul>
+          <ul role="list" class="tags">
+            {geotagger.stack.map((s) => (
+              <li>{s}</li>
+            ))}
+          </ul>
+          <Scores scores={geotagger.lighthouse} />
+          <p class="links">
+            <a class="arrow-link" href={geotagger.live}>
+              Visit live site <Arrow /> <span class="visually-hidden">: {geotagger.name}</span>
+            </a>
+            {geotagger.source && (
+              <a class="arrow-link" href={geotagger.source}>
+                Source code <Arrow /> <span class="visually-hidden">: {geotagger.name}</span>
+              </a>
+            )}
+          </p>
+        </div>
+        <a class="case__media" href={geotagger.live} tabindex="-1" aria-hidden="true">
+          <Picture
+            src={geotagger.image}
+            alt=""
+            formats={["avif", "webp"]}
+            fallbackFormat="webp"
+            widths={[640, 960, 1280, 1664]}
+            sizes="(max-width: 900px) 92vw, 60vw"
+          />
+        </a>
+      </article>
+    )}
+
+    <div class="builds">
+      <div class="builds__head" data-reveal>
+        <h3 class="case__title case__title--md">Front-ends from Figma</h3>
+        <p>
+          Hand-coded pages without a framework, to keep the fundamentals sharp: semantic HTML, responsive CSS,
+          optimized assets.
+        </p>
+      </div>
+      {builds.map((p, i) => (
+        <article class="build" aria-labelledby={`${p.slug}-title`} data-reveal>
+          <a class="case__media" href={p.live} tabindex="-1" aria-hidden="true">
+            <Picture
+              src={p.image}
+              alt=""
+              formats={["avif", "webp"]}
+              fallbackFormat="webp"
+              widths={[480, 800, 1200, 1664]}
+              sizes="(max-width: 900px) 92vw, 45vw"
+            />
+          </a>
+          <p class="label">
+            {pad(i + 3)} — {p.kind}
+          </p>
+          <h4 id={`${p.slug}-title`} class="build__title">
+            {p.name}
+          </h4>
+          <p class="case__summary">{p.summary}</p>
+          <ul role="list" class="tags">
+            {p.stack.map((s) => (
+              <li>{s}</li>
+            ))}
+          </ul>
+          <Scores scores={p.lighthouse} compact />
+          <p class="links">
+            <a class="arrow-link" href={p.live}>
+              Visit live site <Arrow /> <span class="visually-hidden">: {p.name}</span>
+            </a>
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .case {
+    padding-block: clamp(3rem, 7vw, 6rem);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .case__media {
+    display: block;
+    overflow: hidden;
+    background: var(--surface);
+    outline: 1px solid var(--rule);
+    outline-offset: -1px;
+  }
+
+  .case__media :global(img) {
+    width: 100%;
+    transition: transform 1.2s var(--ease-out);
+  }
+
+  .case__media:hover :global(img) {
+    transform: scale(1.025);
+  }
+
+  .case__title {
+    letter-spacing: -0.03em;
+  }
+
+  .case__title--xl {
+    font-size: clamp(4rem, 11vw, 10rem);
+    line-height: 0.9;
+    margin-block: 1rem 1.5rem;
+  }
+
+  .case__title--lg {
+    font-size: clamp(3.25rem, 7vw, 6.5rem);
+    line-height: 0.92;
+    margin-block: 1rem 1.25rem;
+  }
+
+  .case__title--md {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .case__summary {
+    font-size: 1.125rem;
+    max-width: 46ch;
+  }
+
+  .case__body {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .case__intro {
+    grid-column: 1 / span 5;
+  }
+
+  .case__detail {
+    grid-column: 6 / span 4;
+    padding-top: 0.25rem;
+  }
+
+  .case__side {
+    grid-column: 10 / -1;
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    padding-top: 0.25rem;
+  }
+
+  .case__detail .label,
+  .case__side .label {
+    margin-bottom: 0.25rem;
+  }
+
+  .ticks {
+    display: grid;
+    gap: 0;
+  }
+
+  .ticks li {
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--rule);
+    line-height: 1.5;
+  }
+
+  .ticks li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0;
+  }
+
+  .tags li {
+    font-size: 0.9375rem;
+  }
+
+  .tags li:not(:last-child)::after {
+    content: "/";
+    margin-inline: 0.5rem;
+    color: var(--muted);
+  }
+
+  .hosting {
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .case--split {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+    align-items: start;
+  }
+
+  .case--split .case__intro {
+    grid-column: 1 / span 5;
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .case--split .case__title {
+    margin: 0;
+  }
+
+  .case--split .case__media {
+    grid-column: 7 / -1;
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .builds {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3rem 1.5rem;
+    padding-block: clamp(3rem, 7vw, 6rem) 0;
+  }
+
+  .builds__head {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    gap: 1rem 1.5rem;
+    align-items: end;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .builds__head h3 {
+    grid-column: 1 / span 7;
+  }
+
+  .builds__head p {
+    grid-column: 9 / -1;
+    color: var(--muted);
+    max-width: 40ch;
+  }
+
+  .build {
+    grid-column: span 6;
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  .build:nth-of-type(2) {
+    margin-top: clamp(0rem, 8vw, 7rem);
+  }
+
+  .build .case__media {
+    margin-bottom: 0.5rem;
+  }
+
+  .build__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  @media (max-width: 1100px) {
+    .case__intro {
+      grid-column: 1 / span 7;
+    }
+
+    .case__detail {
+      grid-column: 1 / span 7;
+    }
+
+    .case__side {
+      grid-column: 8 / -1;
+      grid-row: 1 / span 2;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .case__intro,
+    .case__detail,
+    .case__side,
+    .case--split .case__intro,
+    .case--split .case__media,
+    .builds__head h3,
+    .builds__head p,
+    .build {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+
+    .case--split .case__media {
+      position: static;
+      grid-row: 1;
+    }
+
+    .build:nth-of-type(2) {
+      margin-top: 0;
+    }
+  }
+</style>

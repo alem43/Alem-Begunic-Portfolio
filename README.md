@@ -2,89 +2,84 @@
 
 # Alem Begunić — Portfolio
 
-**Front-end developer focused on performance, technical SEO and accessibility.**
+**Full-stack web developer. Fast, accessible, search-ready websites and web apps.**
 
-Single-page portfolio built with React 19, Vite 7, Tailwind CSS and GSAP.
+[![CI](https://github.com/alem43/Alem-Begunic-Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/alem43/Alem-Begunic-Portfolio/actions/workflows/ci.yml)
+[![Astro](https://img.shields.io/badge/Astro-7-17191e?logo=astro&logoColor=ff5d01)](https://astro.build)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-17191e?logo=typescript&logoColor=3178c6)](https://www.typescriptlang.org)
 
-[![React](https://img.shields.io/badge/React-19-20232a?logo=react&logoColor=61dafb)](https://react.dev)
-[![Vite](https://img.shields.io/badge/Vite-7-20232a?logo=vite&logoColor=ffd62e)](https://vite.dev)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-20232a?logo=tailwindcss&logoColor=38bdf8)](https://tailwindcss.com)
-[![GSAP](https://img.shields.io/badge/GSAP-3-20232a?logo=greensock&logoColor=88ce02)](https://gsap.com)
+[**Live site**](https://alem-begunic-portfolio.vercel.app) · [**Upwork**](https://www.upwork.com/freelancers/~01abb632abe0959be4) · [**LinkedIn**](https://www.linkedin.com/in/alembeguni%C4%87-92024a403) · [**Email**](mailto:begunicalem6@gmail.com)
 
-[**Live site**](https://YOUR-PORTFOLIO-URL) · [**Hire me on Upwork**](https://www.upwork.com/freelancers/~01abb632abe0959be4) · [**GitHub**](https://github.com/alem43)
+<a href="https://alem-begunic-portfolio.vercel.app"><img src="public/og.png" alt="Alem Begunić portfolio preview" width="720"></a>
 
 </div>
 
 ---
 
-## Featured projects
+## Lighthouse
 
-Every project is deployed and linked. On the live site, hovering a card reveals its Lighthouse scores.
+Measured locally on the production build with Lighthouse 12.
+
+| Mode    | Performance | Accessibility | Best practices | SEO |
+| ------- | :---------: | :-----------: | :------------: | :-: |
+| Desktop |     100     |      100      |      100       | 100 |
+| Mobile  |     98      |      100      |      100       | 100 |
+
+Every push runs Lighthouse CI and fails the build if a score drops below the thresholds in [`lighthouserc.json`](lighthouserc.json).
+
+## Featured projects
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://geotagger-omega.vercel.app/"><img src="src/assets/images/geotagger_thumbnail.webp" alt="Geotagger screenshot"></a>
-      <h3><a href="https://geotagger-omega.vercel.app/">Geotagger</a></h3>
-      Location guessing game.
+      <a href="https://kalora.vercel.app"><img src="src/assets/projects/kalora.webp" alt="Kalora"></a>
+      <h3><a href="https://kalora.vercel.app">Kalora</a></h3>
+      Full-stack nutrition tracking app. React, TanStack Start, Hono, Drizzle, Turso.
     </td>
     <td width="50%" valign="top">
-      <a href="https://kalora.vercel.app/"><img src="src/assets/images/kalora_thumbnail.webp" alt="Kalora screenshot"></a>
-      <h3><a href="https://kalora.vercel.app/">Kalora</a></h3>
-      Nutrition and meal tracking app.
+      <a href="https://geotagger-omega.vercel.app"><img src="src/assets/projects/geotagger.webp" alt="Geotagger"></a>
+      <h3><a href="https://geotagger-omega.vercel.app">Geotagger</a></h3>
+      Location-guessing web game. React, Hono, Drizzle, Turso.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://furniro2-eight.vercel.app/"><img src="src/assets/images/furniro_thumbnail.webp" alt="Furniro screenshot"></a>
-      <h3><a href="https://furniro2-eight.vercel.app/">Furniro</a></h3>
-      Furniture e-commerce website.
+      <a href="https://furniro2-eight.vercel.app"><img src="src/assets/projects/furniro.webp" alt="Furniro"></a>
+      <h3><a href="https://furniro2-eight.vercel.app">Furniro</a></h3>
+      Furniture e-commerce front-end, hand-coded in SCSS from Figma.
     </td>
     <td width="50%" valign="top">
-      <a href="https://mntn-woad-three.vercel.app/"><img src="src/assets/images/mntn_thumbnail.webp" alt="MNTN screenshot"></a>
-      <h3><a href="https://mntn-woad-three.vercel.app/">MNTN</a></h3>
-      Hiking guide landing page.
+      <a href="https://mntn-woad-three.vercel.app"><img src="src/assets/projects/mntn.webp" alt="MNTN"></a>
+      <h3><a href="https://mntn-woad-three.vercel.app">MNTN</a></h3>
+      Hiking guide landing page in plain CSS from Figma.
     </td>
   </tr>
 </table>
 
-## Highlights
+## How it's built
 
-- **Smooth scrolling** with GSAP `ScrollSmoother` and scroll-linked hero scaling via `ScrollTrigger`.
-- **Pinned horizontal scroll** section with Recharts bar charts for SEO, performance and accessibility.
-- **WebGL particle field** rendered with [OGL](https://github.com/oframe/ogl), blended with `mix-blend-difference`.
-- **Dark / light theme** stored in `localStorage`. Dark mode adds a mouse-parallax backdrop; light mode adds animated snowfall.
-- **Custom cursor** with eased dot and ring that reacts to links and buttons.
-- **Intro sequence**, fade-in-on-view text and animated underline links.
-- **Lean assets**: WebP images, lazy loading and a self-hosted WOFF2 display font.
-
-## Page structure
-
-| Section        | Component        | Content                                              |
-| -------------- | ---------------- | ---------------------------------------------------- |
-| Intro          | `Intro.jsx`      | Full-screen name reveal                              |
-| Hero           | `Hero.jsx`       | Name and specialization, parallax or snow background |
-| Profile        | `Profile.jsx`    | Short statement on approach                          |
-| Collection     | `Collection.jsx` | Project cards with Lighthouse score reveal           |
-| Metrics        | `Metrics.jsx`    | Horizontal before/after charts                       |
-| Connect        | `Connect.jsx`    | Upwork call to action and social links               |
+- **Static HTML with Astro.** Every section is rendered at build time, so the content is readable by search engines and visible before any JavaScript runs.
+- **Small JavaScript.** One script of a few kB handles the theme, menu, scroll reveals, local clock and copy-to-clipboard. The WebGL particle field (OGL) loads only on desktop, on the first mouse movement, and pauses when off screen.
+- **Accessibility.** Semantic landmarks, skip link, visible focus, keyboard-reachable navigation, `prefers-reduced-motion` and `prefers-color-scheme` support, WCAG AA contrast in both themes.
+- **SEO.** Canonical URLs, Open Graph and Twitter cards, `Person` and `WebSite` structured data, sitemap and robots.txt.
+- **Performance.** Self-hosted variable fonts with preloads and metric-matched fallbacks, AVIF/WebP responsive images, inlined critical CSS, immutable caching for hashed assets.
+- **Security.** Hash-based Content Security Policy generated by Astro, plus security headers in [`vercel.json`](vercel.json).
+- **Quality gates.** ESLint with strict JSX accessibility rules, `astro check` on strict TypeScript, Prettier, and Lighthouse CI in GitHub Actions.
 
 ## Tech stack
 
-| Area       | Tools                                                    |
-| ---------- | -------------------------------------------------------- |
-| Framework  | React 19, Vite 7                                         |
-| Styling    | Tailwind CSS 3, PostCSS, Autoprefixer                    |
-| Animation  | GSAP (ScrollTrigger, ScrollSmoother)                     |
-| Graphics   | OGL (WebGL)                                              |
-| Charts     | Recharts                                                 |
-| Utilities  | react-intersection-observer, react-scroll                |
-| Quality    | ESLint 9 (flat config) with React Hooks rules            |
-| Hosting    | Vercel                                                   |
+| Area      | Tools                                                     |
+| --------- | --------------------------------------------------------- |
+| Framework | Astro 7, TypeScript (strictest)                           |
+| Styling   | Plain CSS with custom properties, scoped component styles |
+| Graphics  | OGL (WebGL)                                               |
+| Fonts     | Bodoni Moda and Geist (SIL Open Font License)             |
+| Quality   | ESLint, typescript-eslint, jsx-a11y, Prettier, LHCI       |
+| Hosting   | Vercel                                                    |
 
 ## Getting started
 
-**Requirements:** Node.js `20.19+` or `22.12+`, npm.
+Requires Node.js `22.23.4+` or `24+`.
 
 ```bash
 git clone https://github.com/alem43/Alem-Begunic-Portfolio.git
@@ -93,56 +88,54 @@ npm ci
 npm run dev
 ```
 
-The dev server runs at [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:4321](http://localhost:4321).
 
-### Scripts
+| Command           | What it does                             |
+| ----------------- | ---------------------------------------- |
+| `npm run dev`     | Dev server with hot reload               |
+| `npm run build`   | Production build into `dist/`            |
+| `npm run preview` | Serve the production build               |
+| `npm run check`   | Type-check `.astro` and `.ts` files      |
+| `npm run lint`    | ESLint                                   |
+| `npm run format`  | Prettier                                 |
+| `npm run verify`  | Lint, type-check, format check and build |
 
-| Command           | Description                          |
-| ----------------- | ------------------------------------ |
-| `npm run dev`     | Start the dev server with HMR        |
-| `npm run build`   | Build for production into `dist/`    |
-| `npm run preview` | Serve the production build locally   |
-| `npm run lint`    | Run ESLint                           |
+## Editing content
+
+| What                           | Where                                                            |
+| ------------------------------ | ---------------------------------------------------------------- |
+| Name, email, links, site URL   | [`src/data/site.ts`](src/data/site.ts)                           |
+| Projects and Lighthouse scores | [`src/data/projects.ts`](src/data/projects.ts)                   |
+| Services and process           | [`src/components/Services.astro`](src/components/Services.astro) |
+| About, timeline, skills        | [`src/components/About.astro`](src/components/About.astro)       |
+| Colors, spacing, type          | [`src/styles/global.css`](src/styles/global.css)                 |
+
+Optional files:
+
+- `public/alem-begunic-cv.pdf` adds a **CV** link to the contact section.
+- `src/assets/portrait.jpg` adds a portrait to the About section.
 
 ## Project structure
 
 ```
 .
-├── public/
-│   ├── fonts/              # Self-hosted display font (WOFF2)
-│   └── logo.svg            # Favicon
+├── .github/workflows/ci.yml   # Lint, type-check, build, Lighthouse CI
+├── public/                    # Favicons, Open Graph image, robots.txt
 ├── src/
-│   ├── assets/
-│   │   ├── components/     # Page sections and visual effects
-│   │   └── images/         # Project thumbnails, Lighthouse scores, icons
-│   ├── App.jsx             # Section layout
-│   ├── index.css           # Tailwind layers, fonts, animations
-│   └── main.jsx            # Entry point
-├── index.html
-├── tailwind.config.js
-└── vite.config.js
+│   ├── assets/projects/       # Project screenshots (optimized at build)
+│   ├── components/            # Page sections
+│   ├── data/                  # Site config and project data
+│   ├── layouts/Base.astro     # <head>, meta tags, structured data, theme
+│   ├── pages/                 # index and 404
+│   ├── scripts/               # Theme, menu, cursor, particles
+│   └── styles/global.css      # Design tokens and base styles
+├── astro.config.mjs
+├── lighthouserc.json
+└── vercel.json
 ```
-
-## Deployment
-
-The site is a static build. On Vercel, import the repository and keep the **Vite** preset:
-
-| Setting          | Value           |
-| ---------------- | --------------- |
-| Build command    | `npm run build` |
-| Output directory | `dist`          |
-
-Any static host (Netlify, Cloudflare Pages, GitHub Pages) works with the same settings.
-
-## Contact
-
-Open to freelance projects and internships.
-
-- Upwork: [Alem Begunić](https://www.upwork.com/freelancers/~01abb632abe0959be4)
-- GitHub: [@alem43](https://github.com/alem43)
 
 ## License
 
-© Alem Begunić. All rights reserved.
+Code © Alem Begunić. All rights reserved. The source is public for reference; please don't reuse the design, text or images as your own portfolio.
 
-The source is public for reference. Please do not reuse the design, content or images as your own portfolio.
+Fonts are licensed under the SIL Open Font License 1.1.

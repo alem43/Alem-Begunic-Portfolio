@@ -1,0 +1,47 @@
+---
+import Logo from "./Logo.astro";
+import { site } from "../data/site";
+---
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <Logo class="footer__mark" />
+    <p>
+      © {new Date().getFullYear()} {site.name}
+    </p>
+    <p>
+      Built with Astro. <a href={site.repo}>Source on GitHub</a>
+    </p>
+    <a class="footer__top" href="#top">
+      Back to top
+    </a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: clamp(5rem, 10vw, 8rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    padding-block: 2rem;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  .footer__inner :global(.footer__mark) {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--ink);
+  }
+
+  .footer__top {
+    margin-left: auto;
+    color: var(--ink);
+  }
+</style>

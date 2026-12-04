@@ -1,0 +1,73 @@
+---
+const facts = [
+  { value: "99", label: "Lighthouse performance score of Kalora, measured on the live site" },
+  { value: "4", label: "Projects shipped and live on the web" },
+  { value: "5.0", label: "Client rating on Upwork" },
+  { value: "2", label: "Full-stack apps in production, frontend to database" },
+];
+---
+
+<section class="facts" aria-label="At a glance">
+  <dl class="wrap facts__grid">
+    {facts.map((fact) => (
+      <div class="fact" data-reveal>
+        <dt class="fact__label">{fact.label}</dt>
+        <dd class="fact__value num">{fact.value}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  .facts {
+    border-block: 1px solid var(--rule);
+  }
+
+  .facts__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 2rem);
+    border-left: 1px solid var(--rule);
+  }
+
+  .fact:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .fact__value {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+  }
+
+  .fact__label {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    max-width: 24ch;
+  }
+
+  @media (max-width: 860px) {
+    .facts__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fact:nth-child(odd) {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .fact:nth-child(n + 3) {
+      border-top: 1px solid var(--rule);
+    }
+  }
+</style>

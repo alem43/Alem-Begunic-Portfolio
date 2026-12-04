@@ -1,0 +1,155 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import Arrow from "./Arrow.astro";
+import { site } from "../data/site";
+
+const hasCv = fs.existsSync(path.join(process.cwd(), "public", site.cvPath));
+
+const links = [
+  { label: "Upwork", href: site.links.upwork, note: "Hire me for a project" },
+  { label: "LinkedIn", href: site.links.linkedin, note: "Internships and work history" },
+  { label: "GitHub", href: site.links.github, note: "Code, including this site" },
+  ...(hasCv ? [{ label: "CV", href: site.cvPath, note: "PDF, one page" }] : []),
+];
+---
+
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <p class="label contact__kicker">Contact</p>
+    <h2 id="contact-title" class="contact__title" data-reveal>
+      Let’s build something <em>fast.</em>
+    </h2>
+
+    <div class="contact__mail" data-reveal>
+      <a class="contact__email" href={`mailto:${site.email}`}>
+        {site.email}
+      </a>
+      <button class="copy" type="button" data-copy={site.email}>
+        <span data-copy-label>Copy email</span>
+      </button>
+      <span class="visually-hidden" role="status" data-copy-status></span>
+    </div>
+
+    <ul role="list" class="contact__links">
+      {links.map((l) => (
+        <li data-reveal>
+          <a href={l.href} class="contact__link">
+            <span class="contact__link-label">
+              {l.label}
+              <Arrow />
+            </span>
+            <span class="contact__link-note">{l.note}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding-top: clamp(5rem, 12vw, 10rem);
+  }
+
+  .contact__kicker {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .contact__title {
+    font-size: clamp(3.5rem, 11.5vw, 11rem);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    padding-block: clamp(2rem, 5vw, 4rem);
+    max-width: 12ch;
+  }
+
+  .contact__title em {
+    color: var(--accent);
+  }
+
+  .contact__mail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .contact__email {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4.2vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    overflow-wrap: anywhere;
+  }
+
+  .contact__email:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  .copy {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--rule);
+    font-weight: 500;
+    transition: border-color 0.2s ease;
+  }
+
+  .copy:hover {
+    border-color: var(--ink);
+  }
+
+  .contact__links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    border-top: 1px solid var(--rule);
+  }
+
+  .contact__links li {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .contact__link {
+    display: grid;
+    gap: 0.4rem;
+    padding: 1.5rem 1.25rem 1.5rem 0;
+    text-decoration: none;
+    transition:
+      background-color 0.25s ease,
+      padding 0.35s var(--ease-out);
+  }
+
+  .contact__link:hover {
+    padding-left: 1rem;
+    background: var(--surface);
+  }
+
+  .contact__link-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    line-height: 1;
+  }
+
+  .contact__link-note {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .contact__link :global(svg) {
+    width: 0.9rem;
+    height: 0.9rem;
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .contact__link:hover :global(svg) {
+    transform: translate(3px, -3px);
+  }
+</style>

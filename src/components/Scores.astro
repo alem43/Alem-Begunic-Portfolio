@@ -1,0 +1,127 @@
+---
+import type { Lighthouse } from "../data/projects";
+
+interface Props {
+  scores: Lighthouse;
+  compact?: boolean;
+}
+
+const { scores, compact = false } = Astro.props;
+const items = [
+  { key: "Performance", short: "Perf", value: scores.performance },
+  { key: "Accessibility", short: "A11y", value: scores.accessibility },
+  { key: "Best practices", short: "BP", value: scores.bestPractices },
+  { key: "SEO", short: "SEO", value: scores.seo },
+];
+const R = 20;
+const C = 2 * Math.PI * R;
+---
+
+<figure class:list={["scores", { "scores--compact": compact }]}>
+  <dl class="scores__list">
+    {items.map((item) => (
+      <div class="score">
+        <dt>
+          <abbr title={item.key}>{item.short}</abbr>
+        </dt>
+        <dd>
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="score__track" cx="24" cy="24" r={R} />
+            <circle
+              class="score__arc"
+              cx="24"
+              cy="24"
+              r={R}
+              stroke-dasharray={C}
+              stroke-dashoffset={C * (1 - item.value / 100)}
+            />
+          </svg>
+          <span class="score__value num">{item.value}</span>
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <figcaption class="scores__caption">Lighthouse, {scores.source}</figcaption>
+</figure>
+
+<style>
+  .scores {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .scores__list {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .score {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .score dt {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  .score abbr {
+    text-decoration: none;
+  }
+
+  .score dd {
+    position: relative;
+    width: 3.25rem;
+    height: 3.25rem;
+    display: grid;
+    place-items: center;
+  }
+
+  .score svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .score__track,
+  .score__arc {
+    fill: none;
+    stroke-width: 2.5;
+  }
+
+  .score__track {
+    stroke: var(--rule);
+  }
+
+  .score__arc {
+    stroke: var(--accent);
+    stroke-linecap: round;
+  }
+
+  .score__value {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .scores__caption {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  .scores--compact .scores__list {
+    gap: 0.75rem;
+  }
+
+  .scores--compact .score dd {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .scores--compact .score__value {
+    font-size: 0.85rem;
+  }
+</style>
