@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
   --bg: #0e0e0d;
-  --ink: #ece9e2;
+  --ink: #fffafa;
   --muted: #a19d94;
   --rule: #2e2d2a;
   --accent: #3fd17f;
@@ -16,7 +16,7 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #e9e7e1;
+  --bg: #fffafa;
   --ink: #131312;
   --muted: #57544e;
   --rule: #c4c1b9;
@@ -39,6 +39,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 1rem);
+  scrollbar-color: var(--ink) var(--bg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
