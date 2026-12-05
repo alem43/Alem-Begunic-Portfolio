@@ -1,7 +1,6 @@
 import { initCursor } from "./cursor";
 import { initIntro } from "./intro";
 import { initMagnetic } from "./magnetic";
-import { initProjectPreview } from "./preview";
 import { initSplitText } from "./split";
 
 const root = document.documentElement;

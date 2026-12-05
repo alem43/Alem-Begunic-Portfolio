@@ -2,7 +2,7 @@ import type { UI } from "./types";
 
 export const en: UI = {
   meta: {
-    title: "Alem Begunić — Full-Stack Web Developer · React, TypeScript, Node.js",
+    title: "Alem Begunić - Full-Stack Web Developer · React, TypeScript, Node.js",
     description:
       "Full-stack web developer from Bosnia and Herzegovina. I build fast, accessible, search-ready websites and web apps with React, TypeScript and Node.js.",
     locale: "en_US",
@@ -84,7 +84,7 @@ export const en: UI = {
       },
     ],
     offersTitle: "Fixed offers",
-    offersIntro: "Clear scope, clear deliverables. Tell me which one fits and I’ll reply with a quote.",
+    offersIntro: "Clear scope, clear deliverables. Tell me which one fits and I'll reply with a quote.",
     offers: [
       {
         title: "Performance audit",
@@ -118,7 +118,7 @@ export const en: UI = {
       },
     ],
     offerCta: "Ask about this",
-    offerPrefix: "I’m interested in",
+    offerPrefix: "I'm interested in",
   },
   about: {
     title: "About",
@@ -133,13 +133,13 @@ export const en: UI = {
     timelineTitle: "Experience and education",
     timeline: [
       {
-        when: "2026 —",
+        when: "2026 -",
         what: "Freelance web developer and QA tester",
         where: "Upwork, remote",
         note: "Manual QA contract for a web app: end-to-end UI testing and a structured bug report. Rated 5.0.",
       },
       {
-        when: "2026 —",
+        when: "2026 -",
         what: "BSc Software Engineering",
         where: "Faculty of Information Technology, Džemal Bijedić University of Mostar",
         note: "Four-year programme, distance learning. Expected 2030.",
@@ -150,7 +150,7 @@ export const en: UI = {
         where: "Marketing agency",
         note: "Pixel-perfect, responsive Webflow sites from Figma with CMS collections and custom interactions.",
       },
-      { when: "2022 — 2026", what: "Computer technician", where: "Mješovita srednja škola Tešanj", note: "" },
+      { when: "2022 - 2026", what: "Computer technician", where: "Mješovita srednja škola Tešanj", note: "" },
     ],
     skillsTitle: "Skills",
     skills: [
@@ -176,7 +176,7 @@ export const en: UI = {
     booking: "Book a call",
     bookingNote: "15 minutes, online",
     kicker: "Contact",
-    titleBefore: "Let’s build something",
+    titleBefore: "Let's build something",
     titleEm: "fast.",
     copy: "Copy email",
     copied: "Copied",
@@ -195,7 +195,7 @@ export const en: UI = {
       message: "Message",
       submit: "Send message",
       sending: "Sending…",
-      success: "Thanks, your message is on its way. I’ll reply by email.",
+      success: "Thanks, your message is on its way. I'll reply by email.",
       error: "Something went wrong. Please email me directly at",
       subject: "New message from your portfolio",
     },
@@ -210,7 +210,7 @@ export const en: UI = {
   },
   now: {
     updated: "December 2026",
-    text: "Kalora is live. I’m looking for a frontend or full-stack internship while studying Software Engineering at FIT Mostar.",
+    text: "Kalora is live. I'm looking for a frontend or full-stack internship while studying Software Engineering at FIT Mostar.",
   },
   caseStudy: {
     back: "All work",
@@ -230,7 +230,7 @@ export const en: UI = {
     localBuild: "Lighthouse, local build",
   },
   cv: {
-    title: "CV — Alem Begunić",
+    title: "CV - Alem Begunić",
     description:
       "One-page CV of Alem Begunić, full-stack web developer: experience, education, projects and skills.",
     print: "Save as PDF",
@@ -245,7 +245,7 @@ export const en: UI = {
   audit: {
     title: "Free performance check",
     description:
-      "Check any website’s Lighthouse scores and the top fixes, free. Powered by Google PageSpeed Insights.",
+      "Check any website's Lighthouse scores and the top fixes, free. Powered by Google PageSpeed Insights.",
     heading: "How fast is your site?",
     intro:
       "Paste a URL and get Lighthouse scores for performance, accessibility, best practices and SEO, plus the fixes that matter most. It runs Google PageSpeed Insights on a mobile profile and takes 20 to 40 seconds.",
@@ -253,7 +253,7 @@ export const en: UI = {
     placeholder: "example.com",
     submit: "Check my site",
     running: "Running Lighthouse… this takes 20 to 40 seconds.",
-    errorInvalid: "That doesn’t look like a valid URL.",
+    errorInvalid: "That doesn't look like a valid URL.",
     errorFailed:
       "The check failed. The site may block automated tests, or the service is busy. Try again in a minute.",
     errorQuota: "Too many checks right now. Try again in a few minutes.",
@@ -279,7 +279,7 @@ export const en: UI = {
         items: ["The site aims to meet WCAG 2.2 at level AA."],
       },
       {
-        title: "What’s in place",
+        title: "What's in place",
         items: [
           "Semantic HTML with landmarks, ordered headings and a skip link",
           "Everything works with a keyboard, with a visible focus outline",
@@ -290,7 +290,7 @@ export const en: UI = {
         ],
       },
       {
-        title: "How it’s tested",
+        title: "How it's tested",
         items: [
           "Automated Lighthouse checks on every change, which must score 100 for accessibility",
           "Manual keyboard testing of navigation, the menu, forms and the theme switch",
@@ -306,8 +306,8 @@ export const en: UI = {
       },
     ],
     contactTitle: "Report a problem",
-    contactBefore: "If something doesn’t work for you, email me at",
-    contactAfter: "and I’ll fix it as soon as I can.",
+    contactBefore: "If something doesn't work for you, email me at",
+    contactAfter: "and I'll fix it as soon as I can.",
     updated: "Last reviewed: December 2026",
   },
   scores: {

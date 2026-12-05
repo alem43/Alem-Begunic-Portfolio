@@ -2,7 +2,7 @@ import type { UI } from "./types";
 
 export const bs: UI = {
   meta: {
-    title: "Alem Begunić — Full-stack web developer · React, TypeScript, Node.js",
+    title: "Alem Begunić - Full-stack web developer · React, TypeScript, Node.js",
     description:
       "Full-stack web developer iz Bosne i Hercegovine. Pravim brze i pristupačne web stranice i aplikacije prilagođene pretraživačima, u Reactu, TypeScriptu i Node.js-u.",
     locale: "bs_BA",

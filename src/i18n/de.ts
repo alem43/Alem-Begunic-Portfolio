@@ -2,7 +2,7 @@ import type { UI } from "./types";
 
 export const de: UI = {
   meta: {
-    title: "Alem Begunić — Full-Stack-Webentwickler · React, TypeScript, Node.js",
+    title: "Alem Begunić - Full-Stack-Webentwickler · React, TypeScript, Node.js",
     description:
       "Full-Stack-Webentwickler aus Bosnien und Herzegowina. Ich entwickle schnelle, barrierefreie und suchmaschinenfreundliche Websites und Web-Apps mit React, TypeScript und Node.js.",
     locale: "de_AT",
@@ -140,13 +140,13 @@ export const de: UI = {
     timelineTitle: "Erfahrung und Ausbildung",
     timeline: [
       {
-        when: "2026 —",
+        when: "2026 -",
         what: "Freelance-Webentwickler und QA-Tester",
         where: "Upwork, remote",
         note: "Manueller QA-Auftrag für eine Web-App: End-to-End-Tests der Oberfläche und ein strukturierter Fehlerbericht. Bewertung 5,0.",
       },
       {
-        when: "2026 —",
+        when: "2026 -",
         what: "Bachelorstudium Software Engineering",
         where: "Fakultät für Informationstechnologie, Džemal-Bijedić-Universität Mostar",
         note: "Vierjähriges Fernstudium. Voraussichtlicher Abschluss 2030.",
@@ -157,7 +157,7 @@ export const de: UI = {
         where: "Marketingagentur",
         note: "Pixelgenaue, responsive Webflow-Websites aus Figma mit CMS-Sammlungen und individuellen Interaktionen.",
       },
-      { when: "2022 — 2026", what: "Informatiktechniker", where: "Mješovita srednja škola Tešanj", note: "" },
+      { when: "2022 - 2026", what: "Informatiktechniker", where: "Mješovita srednja škola Tešanj", note: "" },
     ],
     skillsTitle: "Kenntnisse",
     skills: [
@@ -240,7 +240,7 @@ export const de: UI = {
     localBuild: "Lighthouse, lokaler Build",
   },
   cv: {
-    title: "Lebenslauf — Alem Begunić",
+    title: "Lebenslauf - Alem Begunić",
     description:
       "Lebenslauf von Alem Begunić, Full-Stack-Webentwickler, auf einer Seite: Erfahrung, Ausbildung, Projekte und Kenntnisse.",
     print: "Als PDF speichern",

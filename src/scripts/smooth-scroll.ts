@@ -9,6 +9,13 @@ export function initSmoothScroll() {
     if (link.pathname !== location.pathname || link.origin !== location.origin) return;
 
     const hash = link.hash;
+    if (hash === "#top") {
+      e.preventDefault();
+      lenis.scrollTo(0);
+      history.pushState(null, "", location.pathname + location.search);
+      return;
+    }
+
     const target = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
     if (!target) return;
 
