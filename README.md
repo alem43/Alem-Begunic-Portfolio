@@ -4,7 +4,6 @@
 
 **Full-stack web developer. Fast, accessible, search-ready websites and web apps.**
 
-[![CI](https://github.com/alem43/Alem-Begunic-Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/alem43/Alem-Begunic-Portfolio/actions/workflows/ci.yml)
 [![Astro](https://img.shields.io/badge/Astro-7-17191e?logo=astro&logoColor=ff5d01)](https://astro.build)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strictest-17191e?logo=typescript&logoColor=3178c6)](https://www.typescriptlang.org)
 [![Lighthouse desktop](https://img.shields.io/badge/Lighthouse_desktop-100_%C2%B7_100_%C2%B7_100_%C2%B7_100-17191e?logo=lighthouse&logoColor=f44b21)](#lighthouse)
