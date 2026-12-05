@@ -220,7 +220,6 @@ function initDesktopMotion() {
 
   initCursor();
   initMagnetic();
-  initProjectPreview();
   import("./smooth-scroll")
     .then(({ initSmoothScroll }) => initSmoothScroll())
     .catch(() => {
