@@ -24,7 +24,7 @@ const t = ui[lang];
         © {new Date().getFullYear()} {site.name}
       </p>
       <p>
-        {t.footer.builtWith} <a href={site.repo}>{t.footer.source}</a>
+        <a href={site.repo}>{t.footer.source}</a>
       </p>
       <nav class="footer__links" aria-label="Footer">
         <a href={localize(lang, "/audit")}>{t.footer.audit}</a>
