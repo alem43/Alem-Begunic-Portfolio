@@ -2,16 +2,34 @@
 import { Font } from "astro:assets";
 import "../styles/global.css";
 import { site } from "../data/site";
+import { languages, localize, ui, type Lang } from "../i18n/ui";
 
 interface Props {
+  lang?: Lang;
+  /** Path without the language prefix, used for canonical and hreflang links. */
+  path?: string;
   title?: string;
   description?: string;
   noindex?: boolean;
+  ogType?: "website" | "article";
+  extraJsonLd?: Record<string, unknown>[];
 }
 
-const { title = site.title, description = site.description, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname.replace(/\/index$/, "/"), site.url).href;
-const ogImage = new URL("/og.png", site.url).href;
+const {
+  lang = "en",
+  path = "/",
+  title = ui[lang].meta.title,
+  description = ui[lang].meta.description,
+  noindex = false,
+  ogType = "website",
+  extraJsonLd = [],
+} = Astro.props;
+
+const t = ui[lang];
+const abs = (p: string) => new URL(p, site.url).href;
+const canonical = abs(localize(lang, path));
+const alternates = (Object.keys(languages) as Lang[]).map((l) => ({ lang: l, href: abs(localize(l, path)) }));
+const ogImage = abs("/og.png");
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -41,15 +59,16 @@ const jsonLd = {
       "@id": `${site.url}/#website`,
       url: site.url,
       name: site.name,
-      inLanguage: "en",
+      inLanguage: ["en", "bs"],
       author: { "@id": `${site.url}/#person` },
     },
+    ...extraJsonLd,
   ],
 };
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang={lang} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -67,20 +86,39 @@ const jsonLd = {
           theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
         }
         root.dataset.theme = theme;
+        let internal = false;
+        try {
+          internal = document.referrer !== "" && new URL(document.referrer).origin === location.origin;
+        } catch {
+          /* unreadable referrer: treat as an external visit */
+        }
+        if (!internal && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          root.classList.add("intro");
+        }
       })();
     </script>
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {alternates.map((a) => (
+          <link rel="alternate" hreflang={a.lang} href={a.href} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={abs(localize("en", path))} />
+      </>
+    )}
     <meta name="author" content={site.name} />
     <meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#e9e7e1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#fffafa" media="(prefers-color-scheme: light)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
@@ -89,7 +127,7 @@ const jsonLd = {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${site.name}, ${site.role}`} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={t.meta.locale} />
     <meta name="twitter:card" content="summary_large_image" />
 
     <Font cssVariable="--font-display" preload={[{ style: "normal" }]} />
@@ -99,7 +137,7 @@ const jsonLd = {
   </head>
   <body>
     <a class="skip-link" href="#main">
-      Skip to content
+      {t.nav.skip}
     </a>
     <slot />
     <script>

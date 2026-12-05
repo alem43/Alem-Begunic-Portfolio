@@ -1,18 +1,19 @@
 ---
-const facts = [
-  { value: "99", label: "Lighthouse performance score of Kalora, measured on the live site" },
-  { value: "4", label: "Projects shipped and live on the web" },
-  { value: "5.0", label: "Client rating on Upwork" },
-  { value: "2", label: "Full-stack apps in production, frontend to database" },
-];
+import { ui, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const t = ui[Astro.props.lang].facts;
 ---
 
-<section class="facts" aria-label="At a glance">
+<section class="facts" aria-label={t.label}>
   <dl class="wrap facts__grid">
-    {facts.map((fact) => (
+    {t.values.map((fact, i) => (
       <div class="fact" data-reveal>
         <dt class="fact__label">{fact.label}</dt>
-        <dd class="fact__value num">{fact.value}</dd>
+        <dd class:list={["fact__value num", { "fact__value--heavy": i === 1 }]}>{fact.value}</dd>
       </div>
     ))}
   </dl>
@@ -44,9 +45,14 @@ const facts = [
 
   .fact__value {
     font-family: var(--font-display);
+    font-weight: 500;
     font-size: clamp(3rem, 6vw, 5.5rem);
     line-height: 0.9;
     letter-spacing: -0.03em;
+  }
+
+  .fact__value--heavy {
+    font-weight: 700;
   }
 
   .fact__label {

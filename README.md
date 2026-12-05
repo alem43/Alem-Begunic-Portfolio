@@ -58,8 +58,13 @@ Every push runs Lighthouse CI and fails the build if a score drops below the thr
 
 ## How it's built
 
+- **Three languages.** English at `/`, Bosnian at `/bs` and German at `/de`, with `hreflang` links, a language switch in the header and translated case studies.
+- **CV page.** `/cv` renders the CV from the same data as the site and prints to a clean one-page A4 PDF.
+- **Free performance check.** `/audit` runs Google PageSpeed Insights for any URL and shows scores, key metrics and the top fixes.
+- **Accessibility statement** at `/accessibility`, and a country-guessing game on the 404 page (Natural Earth shapes, public domain).
+- **Case studies.** Every project has its own page (`/work/kalora` and so on) with the idea, what was built, key decisions and Lighthouse results. Pages crossfade with native view transitions, and project titles morph between the list and the case study.
 - **Static HTML with Astro.** Every section is rendered at build time, so the content is readable by search engines and visible before any JavaScript runs.
-- **Small JavaScript.** One script of a few kB handles the theme, menu, scroll reveals, local clock and copy-to-clipboard. The WebGL particle field (OGL) loads only on desktop, on the first mouse movement, and pauses when off screen.
+- **Small JavaScript.** One script of a few kB handles the intro, theme, menu, scroll reveals and copy-to-clipboard. Desktop-only extras load separately: Lenis smooth scrolling, magnetic buttons, the custom cursor and the WebGL particle field (OGL, loaded on the first mouse movement and paused off screen). All motion is off when the visitor prefers reduced motion.
 - **Accessibility.** Semantic landmarks, skip link, visible focus, keyboard-reachable navigation, `prefers-reduced-motion` and `prefers-color-scheme` support, WCAG AA contrast in both themes.
 - **SEO.** Canonical URLs, Open Graph and Twitter cards, `Person` and `WebSite` structured data, sitemap and robots.txt.
 - **Performance.** Self-hosted variable fonts with preloads and metric-matched fallbacks, AVIF/WebP responsive images, inlined critical CSS, immutable caching for hashed assets.
@@ -102,17 +107,20 @@ Open [http://localhost:4321](http://localhost:4321).
 
 ## Editing content
 
-| What                           | Where                                                            |
-| ------------------------------ | ---------------------------------------------------------------- |
-| Name, email, links, site URL   | [`src/data/site.ts`](src/data/site.ts)                           |
-| Projects and Lighthouse scores | [`src/data/projects.ts`](src/data/projects.ts)                   |
-| Services and process           | [`src/components/Services.astro`](src/components/Services.astro) |
-| About, timeline, skills        | [`src/components/About.astro`](src/components/About.astro)       |
-| Colors, spacing, type          | [`src/styles/global.css`](src/styles/global.css)                 |
+| What                                         | Where                                            |
+| -------------------------------------------- | ------------------------------------------------ |
+| Name, email, links, site URL                 | [`src/data/site.ts`](src/data/site.ts)           |
+| Page text and "Now" line per language        | `src/i18n/en.ts`, `bs.ts`, `de.ts`               |
+| Projects, case-study text, Lighthouse scores | [`src/data/projects.ts`](src/data/projects.ts)   |
+| Colors, spacing, type                        | [`src/styles/global.css`](src/styles/global.css) |
 
-Optional files:
+A new project needs an entry in `projects.ts` and a `.vt-<slug>` rule in `global.css` for the title transition.
 
-- `public/alem-begunic-cv.pdf` adds a **CV** link to the contact section.
+Optional:
+
+- `PUBLIC_WEB3FORMS_KEY` (free key from [web3forms.com](https://web3forms.com)) in `.env` and in Vercel's environment variables turns on the contact form. See [`.env.example`](.env.example).
+- `PUBLIC_PSI_KEY` (free Google API key with the PageSpeed Insights API enabled) raises the request limit of the performance check.
+- `site.links.booking` in `src/data/site.ts` adds a "Book a call" link to the contact section.
 - `src/assets/portrait.jpg` adds a portrait to the About section.
 
 ## Project structure

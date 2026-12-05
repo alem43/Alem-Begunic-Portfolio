@@ -1,58 +1,27 @@
 ---
-const services = [
-  {
-    title: "Full-stack web apps",
-    body: "React and TypeScript frontends on Node.js APIs, with authentication, databases and deploys handled end to end.",
-    items: ["React / TanStack", "Hono REST APIs", "Drizzle + SQL", "OAuth sign-in"],
-  },
-  {
-    title: "Pixel-perfect front-ends",
-    body: "Figma designs turned into responsive, maintainable code or Webflow builds that match the design down to the pixel.",
-    items: ["Figma to code", "Webflow + CMS", "Responsive layouts", "Interactions"],
-  },
-  {
-    title: "Performance and technical SEO",
-    body: "Faster pages that search engines can read: measured before and after, so every change has a number behind it.",
-    items: ["Core Web Vitals", "Image and font budgets", "Metadata + structured data", "Sitemaps"],
-  },
-  {
-    title: "Accessibility",
-    body: "Sites that work with a keyboard, a screen reader and reduced motion, built against WCAG 2.2 AA.",
-    items: ["Semantic HTML", "Keyboard + focus", "Contrast", "Reduced motion"],
-  },
-];
+import Arrow from "./Arrow.astro";
+import Rail from "./Rail.astro";
+import { ui, type Lang } from "../i18n/ui";
 
-const steps = [
-  {
-    title: "Brief and baseline",
-    body: "We agree on goals. For an existing site I run a Lighthouse and code audit first, so we know where we start.",
-  },
-  {
-    title: "Build in the open",
-    body: "Typed, component-based code with preview links along the way, not one big reveal at the end.",
-  },
-  {
-    title: "Measure",
-    body: "Performance, accessibility and SEO are checked against the baseline before anything ships.",
-  },
-  {
-    title: "Ship and hand over",
-    body: "Deploy, short documentation and a video walkthrough of what was delivered.",
-  },
-];
+interface Props {
+  lang: Lang;
+}
+
+const t = ui[Astro.props.lang].services;
 ---
 
-<section id="services" aria-labelledby="services-title">
+<section class="railed" id="services" aria-labelledby="services-title" tabindex="-1">
+  <Rail label={t.rail} />
   <div class="wrap">
     <header class="section-head">
-      <h2 id="services-title" data-reveal>
-        What I do
+      <h2 id="services-title" data-reveal data-split>
+        {t.title}
       </h2>
-      <p class="label">Services</p>
+      <p class="label">{t.label}</p>
     </header>
 
     <ol role="list" class="services">
-      {services.map((s, i) => (
+      {t.items.map((s, i) => (
         <li class="service" data-reveal>
           <span class="service__num num" aria-hidden="true">
             {i + 1}.
@@ -69,11 +38,11 @@ const steps = [
     </ol>
 
     <div class="process">
-      <h3 class="process__title" data-reveal>
-        How a project runs
+      <h3 class="process__title" data-reveal data-split>
+        {t.processTitle}
       </h3>
       <ol role="list" class="steps">
-        {steps.map((step, i) => (
+        {t.steps.map((step, i) => (
           <li class="step" data-reveal>
             <span class="step__num num" aria-hidden="true">
               {i + 1}
@@ -83,6 +52,34 @@ const steps = [
           </li>
         ))}
       </ol>
+    </div>
+
+    <div class="offers">
+      <div class="offers__head">
+        <h3 class="offers__title" data-reveal data-split>
+          {t.offersTitle}
+        </h3>
+        <p class="offers__intro" data-reveal>
+          {t.offersIntro}
+        </p>
+      </div>
+      <ul role="list" class="offers__list">
+        {t.offers.map((o) => (
+          <li class="offer" data-reveal>
+            <h4 class="offer__title">{o.title}</h4>
+            <p class="offer__body">{o.body}</p>
+            <ul role="list" class="offer__includes">
+              {o.includes.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <a class="arrow-link offer__cta" href="#contact" data-offer={`${t.offerPrefix}: ${o.title}`}>
+              {t.offerCta}
+              <Arrow direction="down" />
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>
@@ -148,6 +145,7 @@ const steps = [
 
   .step__num {
     font-family: var(--font-display);
+    font-weight: 500;
     font-size: 2.75rem;
     line-height: 1;
     color: var(--accent);
@@ -205,6 +203,92 @@ const steps = [
 
     .steps {
       grid-template-columns: 1fr;
+    }
+  }
+
+  .offers {
+    display: grid;
+    gap: 2.5rem;
+    padding-top: clamp(4rem, 9vw, 7.5rem);
+  }
+
+  .offers__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    align-items: end;
+  }
+
+  .offers__title {
+    grid-column: 1 / span 7;
+    font-size: clamp(2.25rem, 4.5vw, 4rem);
+  }
+
+  .offers__intro {
+    grid-column: 9 / -1;
+    color: var(--muted);
+    max-width: 40ch;
+  }
+
+  .offers__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 2px solid var(--ink);
+  }
+
+  .offer {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 1rem;
+    padding: 1.75rem 1.75rem 2rem 0;
+  }
+
+  .offer + .offer {
+    padding-left: 1.75rem;
+    border-left: 1px solid var(--rule);
+  }
+
+  .offer__title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .offer__body {
+    color: var(--muted);
+  }
+
+  .offer__includes li {
+    padding-block: 0.6rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.9375rem;
+  }
+
+  .offer__cta {
+    justify-self: start;
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 900px) {
+    .offers__title,
+    .offers__intro {
+      grid-column: 1 / -1;
+    }
+
+    .offers__list {
+      grid-template-columns: 1fr;
+    }
+
+    .offer,
+    .offer + .offer {
+      padding: 1.75rem 0 2rem;
+      border-left: 0;
+    }
+
+    .offer + .offer {
+      border-top: 1px solid var(--rule);
     }
   }
 </style>

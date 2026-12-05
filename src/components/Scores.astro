@@ -1,18 +1,22 @@
 ---
 import type { Lighthouse } from "../data/projects";
+import { ui, type Lang } from "../i18n/ui";
 
 interface Props {
   scores: Lighthouse;
+  lang: Lang;
   compact?: boolean;
 }
 
-const { scores, compact = false } = Astro.props;
+const { scores, lang, compact = false } = Astro.props;
+const t = ui[lang];
 const items = [
-  { key: "Performance", short: "Perf", value: scores.performance },
-  { key: "Accessibility", short: "A11y", value: scores.accessibility },
-  { key: "Best practices", short: "BP", value: scores.bestPractices },
-  { key: "SEO", short: "SEO", value: scores.seo },
+  { key: t.scores.performance, short: t.scores.short[0], value: scores.performance },
+  { key: t.scores.accessibility, short: t.scores.short[1], value: scores.accessibility },
+  { key: t.scores.bestPractices, short: t.scores.short[2], value: scores.bestPractices },
+  { key: t.scores.seo, short: t.scores.short[3], value: scores.seo },
 ];
+const caption = scores.source === "live" ? t.caseStudy.liveSite : t.caseStudy.localBuild;
 const R = 20;
 const C = 2 * Math.PI * R;
 ---
@@ -41,7 +45,7 @@ const C = 2 * Math.PI * R;
       </div>
     ))}
   </dl>
-  <figcaption class="scores__caption">Lighthouse, {scores.source}</figcaption>
+  <figcaption class="scores__caption">{caption}</figcaption>
 </figure>
 
 <style>

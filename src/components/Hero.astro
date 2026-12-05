@@ -1,15 +1,15 @@
 ---
 import Arrow from "./Arrow.astro";
-import { site } from "../data/site";
+import { ui, type Lang } from "../i18n/ui";
 
-const time = new Intl.DateTimeFormat("en-GB", {
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZone: site.timeZone,
-}).format(new Date());
+interface Props {
+  lang: Lang;
+}
+
+const t = ui[Astro.props.lang].hero;
 ---
 
-<section class="hero" aria-labelledby="hero-title" id="hero">
+<section class="hero" aria-labelledby="hero-title" id="hero" data-header-sentinel>
   <div class="hero__field" data-particles aria-hidden="true"></div>
 
   <div class="wrap hero__inner">
@@ -22,17 +22,20 @@ const time = new Intl.DateTimeFormat("en-GB", {
 
     <div class="hero__bottom">
       <p class="hero__lede">
-        Full-stack web developer. I build <em>fast</em>, accessible, search-ready websites and web apps with
-        React, TypeScript and Node.js.
+        {t.ledeBefore} <em>{t.ledeEm}</em>
+        {t.ledeAfter}
       </p>
 
       <div class="hero__cta">
         <div class="hero__buttons">
-          <a class="btn btn--solid" href="#work">
-            Selected work <Arrow direction="down" />
+          <a class="btn btn--solid" href="#work" data-magnetic>
+            <span data-magnetic-label>
+              {t.work}
+              <Arrow direction="down" />
+            </span>
           </a>
-          <a class="btn" href="#contact">
-            Get in touch
+          <a class="btn" href="#contact" data-magnetic>
+            <span data-magnetic-label>{t.contact}</span>
           </a>
         </div>
       </div>
@@ -91,6 +94,20 @@ const time = new Intl.DateTimeFormat("en-GB", {
     font-optical-sizing: auto;
   }
 
+  :global(html.intro) .hero__line {
+    animation: hero-rise 1s var(--ease-out) 0.65s both;
+  }
+
+  :global(html.intro) .hero__line--indent {
+    animation-delay: 0.72s;
+  }
+
+  @keyframes hero-rise {
+    from {
+      transform: translateY(0.2em);
+    }
+  }
+
   .hero__line--indent {
     align-self: flex-end;
     font-style: italic;
@@ -113,6 +130,7 @@ const time = new Intl.DateTimeFormat("en-GB", {
 
   .hero__lede em {
     font-family: var(--font-display);
+    font-weight: 500;
     font-size: 1.15em;
   }
 

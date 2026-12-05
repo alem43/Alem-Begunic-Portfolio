@@ -1,0 +1,384 @@
+---
+import Page from "../layouts/Page.astro";
+import Arrow from "../components/Arrow.astro";
+import { site } from "../data/site";
+import { localize, ui, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].audit;
+const psiLocale = { en: "en", bs: "hr", de: "de" }[lang];
+const strings = {
+  running: t.running,
+  errorInvalid: t.errorInvalid,
+  errorFailed: t.errorFailed,
+  errorQuota: t.errorQuota,
+  noFixes: t.noFixes,
+  scores: ui[lang].scores,
+};
+---
+
+<Page lang={lang} path="/audit" title={`${t.title} — ${site.name}`} description={t.description}>
+  <div class="wrap audit" data-audit data-locale={psiLocale} data-key={import.meta.env.PUBLIC_PSI_KEY ?? ""}>
+    <header class="audit__head">
+      <p class="label">{t.title}</p>
+      <h1 class="audit__title">{t.heading}</h1>
+      <p class="audit__intro">{t.intro}</p>
+    </header>
+
+    <form class="audit__form" novalidate data-audit-form>
+      <label for="audit-url">{t.label}</label>
+      <div class="audit__row">
+        <input
+          id="audit-url"
+          name="url"
+          type="text"
+          inputmode="url"
+          autocomplete="url"
+          spellcheck="false"
+          placeholder={t.placeholder}
+          required
+          aria-describedby="audit-status"
+        />
+        <button class="btn btn--solid" type="submit" data-magnetic>
+          <span data-magnetic-label>{t.submit}</span>
+        </button>
+      </div>
+      <p id="audit-status" class="audit__status" role="status" data-audit-status></p>
+      <div class="audit__progress" aria-hidden="true">
+        <span></span>
+      </div>
+    </form>
+
+    <section class="results" data-audit-results hidden aria-labelledby="results-title">
+      <div class="results__head">
+        <h2 id="results-title" class="results__title" tabindex="-1">
+          {t.resultFor} <span data-result-url></span>
+        </h2>
+        <img class="results__shot" alt={t.screenshotAlt} data-result-shot hidden />
+      </div>
+
+      <dl class="results__scores" data-result-scores></dl>
+
+      <div class="results__cols">
+        <section aria-labelledby="metrics-title">
+          <h3 id="metrics-title" class="results__sub">
+            {t.metricsTitle}
+          </h3>
+          <dl class="metrics" data-result-metrics></dl>
+        </section>
+        <section aria-labelledby="fixes-title">
+          <h3 id="fixes-title" class="results__sub">
+            {t.fixesTitle}
+          </h3>
+          <ol role="list" class="fixes" data-result-fixes></ol>
+        </section>
+      </div>
+
+      <p class="results__source">{t.source}</p>
+
+      <div class="results__cta">
+        <div>
+          <h3 class="results__cta-title">{t.ctaTitle}</h3>
+          <p>{t.ctaBody}</p>
+        </div>
+        <a class="btn btn--solid" href={`${localize(lang, "/")}#contact`} data-magnetic>
+          <span data-magnetic-label>
+            {t.ctaButton}
+            <Arrow />
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <script type="application/json" data-audit-strings set:html={JSON.stringify(strings)} />
+  </div>
+</Page>
+
+<script>
+  import { initAudit } from "../scripts/audit";
+  initAudit();
+</script>
+
+<style>
+  .audit {
+    --warn: #e7a33e;
+    --bad: #ef5b5b;
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  :global([data-theme="light"]) .audit {
+    --warn: #a35f00;
+    --bad: #c62828;
+  }
+
+  .audit__head {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 56rem;
+  }
+
+  .audit__title {
+    font-size: clamp(3rem, 9vw, 7.5rem);
+  }
+
+  .audit__intro {
+    max-width: 52ch;
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    color: var(--muted);
+  }
+
+  .audit__form {
+    display: grid;
+    gap: 0.75rem;
+    margin-block: clamp(2.5rem, 5vw, 4rem);
+    max-width: 56rem;
+  }
+
+  .audit__form label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .audit__row {
+    display: flex;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .audit__row input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.75rem 0;
+    border: 0;
+    border-bottom: 2px solid var(--rule);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .audit__row input:focus-visible {
+    outline: none;
+    border-bottom-color: var(--accent);
+  }
+
+  .audit__status {
+    min-height: 1.6em;
+    color: var(--muted);
+  }
+
+  .audit__status[data-state="error"] {
+    color: var(--bad);
+  }
+
+  .audit__progress {
+    height: 2px;
+    background: var(--rule);
+    overflow: hidden;
+    visibility: hidden;
+  }
+
+  .audit__progress span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .audit__form[aria-busy="true"] .audit__progress {
+    visibility: visible;
+  }
+
+  .audit__form[aria-busy="true"] .audit__progress span {
+    animation: progress 35s cubic-bezier(0.1, 0.6, 0.3, 1) forwards;
+  }
+
+  @keyframes progress {
+    to {
+      transform: scaleX(0.95);
+    }
+  }
+
+  .results {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 2px solid var(--ink);
+  }
+
+  .results__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .results__title {
+    font-size: clamp(1.75rem, 3.5vw, 3rem);
+    overflow-wrap: anywhere;
+  }
+
+  .results__title span {
+    font-style: italic;
+  }
+
+  .results__shot {
+    width: 9rem;
+    height: auto;
+    outline: 1px solid var(--rule);
+  }
+
+  .results__scores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-block: 1px solid var(--rule);
+  }
+
+  .results__scores :global(.score) {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.6rem;
+    padding: 1.5rem 1.5rem 1.5rem 0;
+  }
+
+  .results__scores :global(.score + .score) {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--rule);
+  }
+
+  .results__scores :global(dd) {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 0.9;
+    font-variant-numeric: lining-nums;
+  }
+
+  .results__scores :global(dt) {
+    color: var(--muted);
+  }
+
+  .results__scores :global(.bar) {
+    display: block;
+    height: 3px;
+    background: var(--rule);
+  }
+
+  .results__scores :global(.bar span) {
+    display: block;
+    height: 100%;
+    background: currentColor;
+  }
+
+  .audit :global(.is-good) {
+    color: var(--accent);
+  }
+
+  .audit :global(.is-ok) {
+    color: var(--warn);
+  }
+
+  .audit :global(.is-bad) {
+    color: var(--bad);
+  }
+
+  .results__cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 3rem;
+  }
+
+  .results__sub {
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .metrics :global(div) {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .metrics :global(dd) {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fixes :global(li) {
+    display: grid;
+    gap: 0.2rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .fixes :global(.fix__value) {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .results__source {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .results__cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem 3rem;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .results__cta-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .results__cta .btn {
+    background: var(--bg);
+    color: var(--ink);
+    border-color: var(--bg);
+  }
+
+  @media (max-width: 800px) {
+    .results__scores {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .results__scores :global(.score:nth-child(odd)) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .results__scores :global(.score:nth-child(n + 3)) {
+      border-top: 1px solid var(--rule);
+    }
+
+    .results__cols {
+      grid-template-columns: 1fr;
+    }
+
+    .audit__row {
+      flex-direction: column;
+    }
+  }
+</style>

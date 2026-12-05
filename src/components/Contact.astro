@@ -1,32 +1,49 @@
 ---
-import fs from "node:fs";
-import path from "node:path";
 import Arrow from "./Arrow.astro";
+import Rail from "./Rail.astro";
 import { site } from "../data/site";
+import { localize, ui, type Lang } from "../i18n/ui";
 
-const hasCv = fs.existsSync(path.join(process.cwd(), "public", site.cvPath));
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].contact;
+const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
 
 const links = [
-  { label: "Upwork", href: site.links.upwork, note: "Hire me for a project" },
-  { label: "LinkedIn", href: site.links.linkedin, note: "Internships and work history" },
-  { label: "GitHub", href: site.links.github, note: "Code, including this site" },
-  ...(hasCv ? [{ label: "CV", href: site.cvPath, note: "PDF, one page" }] : []),
+  { label: "Upwork", href: site.links.upwork, note: t.notes.upwork },
+  { label: "LinkedIn", href: site.links.linkedin, note: t.notes.linkedin },
+  { label: "GitHub", href: site.links.github, note: t.notes.github },
+  { label: ui[lang].nav.cv, href: localize(lang, "/cv"), note: t.notes.cv },
+  ...(site.links.booking ? [{ label: t.booking, href: site.links.booking, note: t.bookingNote }] : []),
 ];
 ---
 
-<section id="contact" class="contact" aria-labelledby="contact-title">
+<section id="contact" class="contact railed" aria-labelledby="contact-title" tabindex="-1">
+  <Rail label={t.rail} />
   <div class="wrap">
-    <p class="label contact__kicker">Contact</p>
-    <h2 id="contact-title" class="contact__title" data-reveal>
-      Let’s build something <em>fast.</em>
+    <p class="label contact__kicker">{t.kicker}</p>
+    <h2 id="contact-title" class="contact__title" data-reveal data-split>
+      {t.titleBefore} <em>{t.titleEm}</em>
     </h2>
 
     <div class="contact__mail" data-reveal>
       <a class="contact__email" href={`mailto:${site.email}`}>
         {site.email}
       </a>
-      <button class="copy" type="button" data-copy={site.email}>
-        <span data-copy-label>Copy email</span>
+      <button
+        class="copy"
+        type="button"
+        data-copy={site.email}
+        data-copy-default={t.copy}
+        data-copy-done={t.copied}
+        data-copy-failed={t.copyFailed}
+        data-copy-announce={t.copiedStatus}
+        data-magnetic
+      >
+        <span data-copy-label>{t.copy}</span>
       </button>
       <span class="visually-hidden" role="status" data-copy-status></span>
     </div>
@@ -44,6 +61,51 @@ const links = [
         </li>
       ))}
     </ul>
+
+    {formKey && (
+      <form
+        class="form"
+        action="https://api.web3forms.com/submit"
+        method="POST"
+        data-contact-form
+        data-sending={t.form.sending}
+        data-success={t.form.success}
+        data-error={`${t.form.error} ${site.email}`}
+      >
+        <h3 class="form__title">{t.form.title}</h3>
+        <input type="hidden" name="access_key" value={formKey} />
+        <input type="hidden" name="subject" value={t.form.subject} />
+        <input type="hidden" name="from_name" value="Portfolio" />
+        <input
+          type="hidden"
+          name="redirect"
+          value={new URL(`${localize(lang, "/")}#contact`, site.url).href}
+        />
+        <input class="form__trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
+
+        <div class="field">
+          <label for="form-name">{t.form.name}</label>
+          <input id="form-name" name="name" type="text" autocomplete="name" required maxlength="120" />
+        </div>
+        <div class="field">
+          <label for="form-email">{t.form.email}</label>
+          <input id="form-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+        </div>
+        <div class="field field--wide">
+          <label for="form-message">{t.form.message}</label>
+          <textarea id="form-message" name="message" rows="5" required maxlength="5000" />
+        </div>
+        <div class="form__actions">
+          <button class="btn btn--solid" type="submit" data-magnetic>
+            <span data-magnetic-label>
+              {t.form.submit}
+              <Arrow />
+            </span>
+          </button>
+          <p class="form__status" role="status" data-form-status />
+        </div>
+      </form>
+    )}
   </div>
 </section>
 
@@ -79,6 +141,7 @@ const links = [
 
   .contact__email {
     font-family: var(--font-display);
+    font-weight: 500;
     font-size: clamp(1.6rem, 4.2vw, 3.5rem);
     line-height: 1.1;
     letter-spacing: -0.02em;
@@ -134,6 +197,7 @@ const links = [
     align-items: center;
     gap: 0.6rem;
     font-family: var(--font-display);
+    font-weight: 500;
     font-size: clamp(1.75rem, 2.6vw, 2.25rem);
     line-height: 1;
   }
@@ -151,5 +215,90 @@ const links = [
 
   .contact__link:hover :global(svg) {
     transform: translate(3px, -3px);
+  }
+
+  .form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+    margin-top: clamp(4rem, 8vw, 6rem);
+  }
+
+  .form__title {
+    grid-column: 1 / -1;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+  }
+
+  .form__trap {
+    display: none;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .field--wide {
+    grid-column: 1 / -1;
+  }
+
+  .field label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 0.75rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.25rem;
+    transition: border-color 0.2s ease;
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 8rem;
+  }
+
+  .field input:hover,
+  .field textarea:hover {
+    border-bottom-color: var(--muted);
+  }
+
+  .field input:focus-visible,
+  .field textarea:focus-visible {
+    outline: none;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .form__actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .form__status {
+    color: var(--muted);
+  }
+
+  .form__status[data-state="success"] {
+    color: var(--accent);
+  }
+
+  @media (max-width: 640px) {
+    .form {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

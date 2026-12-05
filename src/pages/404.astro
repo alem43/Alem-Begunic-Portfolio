@@ -2,33 +2,181 @@
 import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import Arrow from "../components/Arrow.astro";
+import { COUNTRY_VIEWBOX, getCountryShapes } from "../data/countries";
+
+const shapes = getCountryShapes();
 ---
 
 <Base title="Page not found — Alem Begunić" description="This page does not exist." noindex>
-  <Header />
-  <main id="main" class="wrap not-found">
-    <p class="label">Error 404</p>
-    <h1>This page doesn’t exist.</h1>
-    <p>The link may be old or mistyped.</p>
-    <a class="btn btn--solid" href="/">
-      Back to the homepage
-    </a>
+  <Header lang="en" />
+  <main id="main" tabindex="-1" class="wrap not-found">
+    <div class="not-found__text">
+      <p class="label">Error 404</p>
+      <h1>This page doesn’t exist.</h1>
+      <p>The link may be old or mistyped. While you’re lost anyway, guess the country.</p>
+      <a class="btn btn--solid" href="/" data-magnetic>
+        <span data-magnetic-label>
+          <Arrow direction="left" />
+          Back to the homepage
+        </span>
+      </a>
+    </div>
+
+    <section class="game" aria-labelledby="game-title" data-game>
+      <div class="game__top">
+        <h2 id="game-title" class="label">
+          Guess the country
+        </h2>
+        <p class="game__score">
+          Streak{" "}
+          <span class="num" data-game-streak>
+            0
+          </span>{" "}
+          · Best{" "}
+          <span class="num" data-game-best>
+            0
+          </span>
+        </p>
+      </div>
+      <svg class="game__map" viewBox={COUNTRY_VIEWBOX} role="img" aria-label="Country outline" data-game-map>
+        <path d="" data-game-shape></path>
+      </svg>
+      <div class="game__options" role="group" aria-label="Answers" data-game-options></div>
+      <p class="game__feedback" role="status" data-game-feedback></p>
+      <div class="game__actions">
+        <button class="btn" type="button" data-game-next hidden>
+          Next country
+        </button>
+        <a class="arrow-link" href="https://geotagger-omega.vercel.app">
+          Play the real thing: Geotagger
+          <Arrow />
+        </a>
+      </div>
+      <script type="application/json" data-game-data set:html={JSON.stringify(shapes)} />
+    </section>
   </main>
-  <Footer />
+  <Footer lang="en" />
 </Base>
+
+<script>
+  import { initCountryGame } from "../scripts/country-game";
+  initCountryGame();
+</script>
 
 <style>
   .not-found {
     display: grid;
-    gap: 1.5rem;
-    justify-items: start;
-    align-content: center;
-    min-height: 70svh;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+    min-height: 75svh;
     padding-block: 4rem;
   }
 
+  .not-found__text {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+
   h1 {
-    font-size: clamp(3rem, 10vw, 8rem);
+    font-size: clamp(3rem, 8vw, 7rem);
     max-width: 12ch;
+  }
+
+  .game {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--rule);
+  }
+
+  .game__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .game__top h2 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+
+  .game__score {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .game__map {
+    width: min(100%, 22rem);
+    aspect-ratio: 1;
+    justify-self: center;
+  }
+
+  .game__map path {
+    fill: var(--ink);
+    transition: fill 0.3s ease;
+  }
+
+  .game__map.is-right path {
+    fill: var(--accent);
+  }
+
+  .game__options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .game__options :global(button) {
+    min-height: 3rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--rule);
+    text-align: left;
+    font-weight: 500;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .game__options :global(button:hover:not(:disabled)) {
+    border-color: var(--ink);
+  }
+
+  .game__options :global(button:disabled) {
+    cursor: default;
+  }
+
+  .game__options :global(button.is-correct) {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+
+  .game__options :global(button.is-wrong) {
+    border-color: var(--muted);
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .game__feedback {
+    min-height: 1.6em;
+    font-weight: 500;
+  }
+
+  .game__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  @media (max-width: 900px) {
+    .not-found {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

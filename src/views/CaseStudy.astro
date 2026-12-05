@@ -1,0 +1,369 @@
+---
+import { Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Arrow from "../components/Arrow.astro";
+import Scores from "../components/Scores.astro";
+import { projects } from "../data/projects";
+import { site } from "../data/site";
+import { localize, ui, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  slug: string | undefined;
+}
+
+const { lang, slug } = Astro.props;
+const index = projects.findIndex((p) => p.slug === slug);
+const project = projects[index];
+if (!project) throw new Error(`Unknown project: ${slug}`);
+const next = projects[(index + 1) % projects.length]!;
+
+const t = ui[lang];
+const c = project.copy[lang];
+const path = `/work/${project.slug}`;
+const home = localize(lang, "/");
+
+const jsonLd = [
+  {
+    "@type": "CreativeWork",
+    "@id": `${new URL(localize(lang, path), site.url).href}#work`,
+    name: project.name,
+    description: c.summary,
+    url: project.live,
+    inLanguage: lang,
+    creator: { "@id": `${site.url}/#person` },
+    keywords: project.stack.join(", "),
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: site.name, item: new URL(home, site.url).href },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: project.name,
+        item: new URL(localize(lang, path), site.url).href,
+      },
+    ],
+  },
+];
+---
+
+<Base
+  lang={lang}
+  path={path}
+  title={`${project.name} — ${c.kind} · ${site.name}`}
+  description={c.summary}
+  ogType="article"
+  extraJsonLd={jsonLd}
+>
+  <Header lang={lang} path={path} />
+  <main id="main" tabindex="-1" class="case">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a class="arrow-link crumbs__back" href={`${home}#work`}>
+          <Arrow direction="left" />
+          {t.caseStudy.back}
+        </a>
+      </nav>
+
+      <header class="case__head">
+        <p class="label">{c.kind}</p>
+        <h1 class:list={["case__title", `vt-${project.slug}`]}>{project.name}</h1>
+        <p class="case__summary">{c.summary}</p>
+      </header>
+
+      <dl class="facts-grid">
+        <div>
+          <dt class="label">{t.caseStudy.role}</dt>
+          <dd>{c.role}</dd>
+        </div>
+        <div>
+          <dt class="label">{t.caseStudy.stack}</dt>
+          <dd>{project.stack.join(", ")}</dd>
+        </div>
+        {project.hosting && (
+          <div>
+            <dt class="label">{t.caseStudy.hosting}</dt>
+            <dd>{project.hosting.join(", ")}</dd>
+          </div>
+        )}
+        <div>
+          <dt class="label">{t.caseStudy.links}</dt>
+          <dd class="links">
+            <a class="arrow-link" href={project.live} target="_blank">
+              {t.caseStudy.live}
+              <Arrow />
+              <span class="visually-hidden">{t.caseStudy.newTab}</span>
+            </a>
+            {project.source && (
+              <a class="arrow-link" href={project.source} target="_blank">
+                {t.caseStudy.source}
+                <Arrow />
+                <span class="visually-hidden">{t.caseStudy.newTab}</span>
+              </a>
+            )}
+          </dd>
+        </div>
+      </dl>
+
+      <figure class="shot">
+        <Picture
+          src={project.image}
+          alt={c.imageAlt}
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          widths={[640, 960, 1440, 1904]}
+          sizes="(max-width: 1440px) 92vw, 1330px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+
+      <section class="block" aria-labelledby="idea">
+        <h2 id="idea" class="block__title" data-reveal data-split>
+          {t.caseStudy.idea}
+        </h2>
+        <p class="block__lede" data-reveal>
+          {c.idea}
+        </p>
+      </section>
+
+      <section class="block" aria-labelledby="built">
+        <h2 id="built" class="block__title" data-reveal data-split>
+          {t.caseStudy.built}
+        </h2>
+        <ul role="list" class="ticks">
+          {c.highlights.map((h) => (
+            <li data-reveal>{h}</li>
+          ))}
+        </ul>
+      </section>
+
+      {c.decisions.length > 0 && (
+        <section class="block" aria-labelledby="decisions">
+          <h2 id="decisions" class="block__title" data-reveal data-split>
+            {t.caseStudy.decisions}
+          </h2>
+          <dl class="decisions">
+            {c.decisions.map((d) => (
+              <div class="decision" data-reveal>
+                <dt>{d.title}</dt>
+                <dd>{d.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      <section class="block" aria-labelledby="result">
+        <h2 id="result" class="block__title" data-reveal data-split>
+          {t.caseStudy.result}
+        </h2>
+        <div class="result" data-reveal>
+          <p class="block__lede">{c.result}</p>
+          <Scores scores={project.lighthouse} lang={lang} />
+        </div>
+      </section>
+
+      <a class="next" href={localize(lang, `/work/${next.slug}`)}>
+        <span class="label">{t.caseStudy.next}</span>
+        <span class:list={["next__name", `vt-${next.slug}`]}>{next.name}</span>
+        <span class="next__kind">{next.copy[lang].kind}</span>
+      </a>
+    </div>
+  </main>
+  <Footer lang={lang} />
+</Base>
+
+<style>
+  .crumbs {
+    padding-top: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .case__head {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem);
+  }
+
+  .case__title {
+    font-size: clamp(4rem, 14vw, 13rem);
+    line-height: 0.9;
+    padding-bottom: 0.14em;
+    letter-spacing: -0.035em;
+  }
+
+  .case__summary {
+    max-width: 38ch;
+    font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+    line-height: 1.35;
+  }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-block: 1px solid var(--rule);
+  }
+
+  .facts-grid > div {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding: 1.5rem 1.5rem 1.5rem 0;
+  }
+
+  .facts-grid > div + div {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--rule);
+  }
+
+  .links {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+  }
+
+  .shot {
+    margin-block: clamp(2.5rem, 6vw, 5rem);
+    overflow: hidden;
+    background: var(--surface);
+    outline: 1px solid var(--rule);
+    outline-offset: -1px;
+  }
+
+  .shot :global(img) {
+    width: 100%;
+  }
+
+  .block {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .block__title {
+    grid-column: 1 / span 4;
+    font-size: clamp(2.25rem, 4.5vw, 4rem);
+  }
+
+  .block > :not(.block__title) {
+    grid-column: 6 / -1;
+  }
+
+  .block__lede {
+    font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+    line-height: 1.5;
+    max-width: 52ch;
+  }
+
+  .ticks li {
+    padding-block: 1rem;
+    border-top: 1px solid var(--rule);
+    font-size: 1.125rem;
+  }
+
+  .ticks li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .decision {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: 0.5rem 2rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .decision:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .decision dt {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.5rem;
+    line-height: 1.15;
+  }
+
+  .decision dd {
+    color: var(--muted);
+  }
+
+  .result {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .next {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: clamp(2rem, 5vw, 4rem);
+    padding-block: clamp(3rem, 8vw, 6rem);
+    border-top: 2px solid var(--ink);
+    text-decoration: none;
+  }
+
+  .next__name {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(3.5rem, 11vw, 10rem);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .next:hover .next__name {
+    transform: translateX(clamp(0.5rem, 2vw, 2rem));
+  }
+
+  .next__kind {
+    color: var(--muted);
+  }
+
+  @media (max-width: 1000px) {
+    .facts-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .facts-grid > div:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .facts-grid > div:nth-child(n + 3) {
+      border-top: 1px solid var(--rule);
+    }
+  }
+
+  @media (max-width: 800px) {
+    .block__title,
+    .block > :not(.block__title) {
+      grid-column: 1 / -1;
+    }
+
+    .decision {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .facts-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .facts-grid > div,
+    .facts-grid > div + div {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .facts-grid > div + div {
+      border-top: 1px solid var(--rule);
+    }
+  }
+</style>

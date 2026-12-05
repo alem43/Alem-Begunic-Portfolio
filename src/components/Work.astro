@@ -1,387 +1,172 @@
 ---
 import { Picture } from "astro:assets";
 import Arrow from "./Arrow.astro";
-import Scores from "./Scores.astro";
+import Rail from "./Rail.astro";
 import { projects } from "../data/projects";
+import { localize, ui, type Lang } from "../i18n/ui";
 
-const [kalora, geotagger, ...builds] = projects;
-const pad = (n: number) => String(n).padStart(2, "0");
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].work;
 ---
 
-<section id="work" aria-labelledby="work-title">
+<section class="railed" id="work" aria-labelledby="work-title" tabindex="-1">
+  <Rail label={t.rail} />
   <div class="wrap">
     <header class="section-head">
-      <h2 id="work-title" data-reveal>
-        Selected work
+      <h2 id="work-title" data-reveal data-split>
+        {t.title}
       </h2>
     </header>
 
-    {kalora && (
-      <article class="case case--feature" aria-labelledby="kalora-title">
-        <a class="case__media" href={kalora.live} target="_blank">
-          <Picture
-            src={kalora.image}
-            alt=""
-            formats={["avif", "webp"]}
-            fallbackFormat="webp"
-            widths={[640, 960, 1440, 1904]}
-            sizes="(max-width: 1440px) 92vw, 1330px"
-          />
-        </a>
-        <div class="case__body">
-          <div class="case__intro" data-reveal>
-            <p class="label">{kalora.kind}</p>
-            <h3 id="kalora-title" class="case__title case__title--xl">
-              {kalora.name}
-            </h3>
-            <p class="case__summary">{kalora.summary}</p>
-          </div>
-          <div class="case__detail" data-reveal>
-            <h4 class="label">What I built</h4>
-            <ul role="list" class="ticks">
-              {kalora.highlights.map((h) => (
-                <li>{h}</li>
-              ))}
-            </ul>
-          </div>
-          <div class="case__side" data-reveal>
-            <h4 class="label">Stack</h4>
-            <ul role="list" class="tags">
-              {kalora.stack.map((s) => (
-                <li>{s}</li>
-              ))}
-            </ul>
-            {kalora.hosting && <p class="hosting">Hosted on {kalora.hosting.join(" + ")}</p>}
-            <Scores scores={kalora.lighthouse} />
-            <p class="links">
-              <a class="arrow-link" href={kalora.live} target="_blank">
-                Visit live site <Arrow /> <span class="visually-hidden">: {kalora.name}</span>
-              </a>
-              {kalora.source && (
-                <a class="arrow-link" href={kalora.source} target="_blank">
-                  Source code <Arrow /> <span class="visually-hidden">: {kalora.name}</span>
-                </a>
-              )}
-            </p>
-          </div>
-        </div>
-      </article>
-    )}
-
-    {geotagger && (
-      <article class="case case--split" aria-labelledby="geotagger-title">
-        <div class="case__intro" data-reveal>
-          <p class="label">{geotagger.kind}</p>
-          <h3 id="geotagger-title" class="case__title case__title--lg">
-            {geotagger.name}
-          </h3>
-          <p class="case__summary">{geotagger.summary}</p>
-          <ul role="list" class="ticks">
-            {geotagger.highlights.map((h) => (
-              <li>{h}</li>
-            ))}
-          </ul>
-          <ul role="list" class="tags">
-            {geotagger.stack.map((s) => (
-              <li>{s}</li>
-            ))}
-          </ul>
-          <Scores scores={geotagger.lighthouse} />
-          <p class="links">
-            <a class="arrow-link" href={geotagger.live} target="_blank">
-              Visit live site <Arrow /> <span class="visually-hidden">: {geotagger.name}</span>
+    <ul role="list" class="index" data-preview-list>
+      {projects.map((p) => {
+        const c = p.copy[lang];
+        return (
+          <li class="row" data-reveal>
+            <a class="row__link" href={localize(lang, `/work/${p.slug}`)} data-preview={p.slug}>
+              <Picture
+                class="row__thumb"
+                src={p.image}
+                alt=""
+                formats={["avif", "webp"]}
+                fallbackFormat="webp"
+                widths={[480, 800, 1200]}
+                sizes="92vw"
+              />
+              <span class:list={["row__name", `vt-${p.slug}`]}>{p.name}</span>
+              <span class="row__meta">
+                <span class="row__kind">{c.kind}</span>
+                <span class="row__stack">{p.stack.slice(0, 4).join(" / ")}</span>
+              </span>
+              <span class="row__cta">
+                {t.caseStudy}
+                <Arrow />
+              </span>
             </a>
-            {geotagger.source && (
-              <a class="arrow-link" href={geotagger.source} target="_blank">
-                Source code <Arrow /> <span class="visually-hidden">: {geotagger.name}</span>
-              </a>
-            )}
-          </p>
-        </div>
-        <a class="case__media" href={geotagger.live}>
-          <Picture
-            src={geotagger.image}
-            alt=""
-            formats={["avif", "webp"]}
-            fallbackFormat="webp"
-            widths={[640, 960, 1280, 1664]}
-            sizes="(max-width: 900px) 92vw, 60vw"
-          />
-        </a>
-      </article>
-    )}
-
-    <div class="builds">
-      <div class="builds__head" data-reveal>
-        <h3 class="case__title case__title--md">Front-ends from Figma</h3>
-        <p>
-          Hand-coded pages without a framework, to keep the fundamentals sharp: semantic HTML, responsive CSS,
-          optimized assets.
-        </p>
-      </div>
-      {builds.map((p, i) => (
-        <article class="build" aria-labelledby={`${p.slug}-title`} data-reveal>
-          <a class="case__media" href={p.live} target="_blank">
-            <Picture
-              src={p.image}
-              alt=""
-              formats={["avif", "webp"]}
-              fallbackFormat="webp"
-              widths={[480, 800, 1200, 1664]}
-              sizes="(max-width: 900px) 92vw, 45vw"
-            />
-          </a>
-          <p class="label">{p.kind}</p>
-          <h4 id={`${p.slug}-title`} class="build__title">
-            {p.name}
-          </h4>
-          <p class="case__summary">{p.summary}</p>
-          <ul role="list" class="tags">
-            {p.stack.map((s) => (
-              <li>{s}</li>
-            ))}
-          </ul>
-          <Scores scores={p.lighthouse} compact />
-          <p class="links">
-            <a class="arrow-link" href={p.live} target="_blank">
-              Visit live site <Arrow /> <span class="visually-hidden">: {p.name}</span>
-            </a>
-          </p>
-        </article>
-      ))}
-    </div>
+          </li>
+        );
+      })}
+    </ul>
   </div>
 </section>
 
 <style>
-  .case {
-    padding-block: clamp(3rem, 7vw, 6rem);
+  .row {
     border-bottom: 1px solid var(--rule);
   }
 
-  .case__media {
-    display: block;
-    overflow: hidden;
-    background: var(--surface);
-    outline: 1px solid var(--rule);
-    outline-offset: -1px;
+  .row__link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem) auto;
+    align-items: center;
+    gap: 1rem 2rem;
+    padding-block: clamp(1.5rem, 3.5vw, 2.75rem);
+    text-decoration: none;
+    transition:
+      opacity 0.4s ease,
+      padding 0.6s var(--ease-out);
   }
 
-  .case__media :global(img) {
-    width: 100%;
-    transition: transform 1.2s var(--ease-out);
+  .index:has(.row__link:hover) .row__link:not(:hover) {
+    opacity: 0.3;
   }
 
-  .case__media:hover :global(img) {
-    transform: scale(1.025);
+  .row__link:hover {
+    padding-left: clamp(0.5rem, 2vw, 2rem);
   }
 
-  .case__title {
+  .row__link > :global(picture) {
+    display: none;
+  }
+
+  .row__link:hover .row__name {
+    color: #fff;
+    mix-blend-mode: difference;
+  }
+
+  .row__name {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(3rem, 8vw, 7.5rem);
+    line-height: 0.95;
     letter-spacing: -0.03em;
   }
 
-  .case__title--xl {
-    font-size: clamp(4rem, 11vw, 10rem);
-    line-height: 0.9;
-    margin-block: 1rem 1.5rem;
-  }
-
-  .case__title--lg {
-    font-size: clamp(3.25rem, 7vw, 6.5rem);
-    line-height: 0.92;
-    margin-block: 1rem 1.25rem;
-  }
-
-  .case__title--md {
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-  }
-
-  .case__summary {
-    font-size: 1.125rem;
-    max-width: 46ch;
-  }
-
-  .case__body {
+  .row__meta {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 2.5rem 1.5rem;
-    margin-top: clamp(2rem, 4vw, 3.5rem);
+    gap: 0.35rem;
   }
 
-  .case__intro {
-    grid-column: 1 / span 5;
+  .row__kind {
+    font-weight: 500;
   }
 
-  .case__detail {
-    grid-column: 6 / span 4;
-    padding-top: 0.25rem;
-  }
-
-  .case__side {
-    grid-column: 10 / -1;
-    display: grid;
-    align-content: start;
-    gap: 1rem;
-    padding-top: 0.25rem;
-  }
-
-  .case__detail .label,
-  .case__side .label {
-    margin-bottom: 0.25rem;
-  }
-
-  .ticks {
-    display: grid;
-    gap: 0;
-  }
-
-  .ticks li {
-    padding-block: 0.85rem;
-    border-top: 1px solid var(--rule);
-    line-height: 1.5;
-  }
-
-  .ticks li:last-child {
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 0;
-  }
-
-  .tags li {
+  .row__stack {
+    color: var(--muted);
     font-size: 0.9375rem;
   }
 
-  .tags li:not(:last-child)::after {
-    content: "/";
-    margin-inline: 0.5rem;
-    color: var(--muted);
+  .row__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    white-space: nowrap;
   }
 
-  .hosting {
-    font-size: 0.9375rem;
-    color: var(--muted);
+  .row__cta :global(svg) {
+    width: 0.8em;
+    height: 0.8em;
+    transition: transform 0.35s var(--ease-out);
   }
 
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.75rem;
-    margin-top: 0.5rem;
+  .row__link:hover .row__cta :global(svg) {
+    transform: translate(3px, -3px);
   }
 
-  .case--split {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 2.5rem 1.5rem;
-    align-items: start;
-  }
-
-  .case--split .case__intro {
-    grid-column: 1 / span 5;
-    display: grid;
-    gap: 1.25rem;
-    align-content: start;
-  }
-
-  .case--split .case__title {
-    margin: 0;
-  }
-
-  .case--split .case__media {
-    grid-column: 7 / -1;
-    position: sticky;
-    top: calc(var(--header-h) + 1.5rem);
-  }
-
-  .builds {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 3rem 1.5rem;
-    padding-block: clamp(3rem, 7vw, 6rem) 0;
-  }
-
-  .builds__head {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: subgrid;
-    gap: 1rem 1.5rem;
-    align-items: end;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .builds__head h3 {
-    grid-column: 1 / span 7;
-  }
-
-  .builds__head p {
-    grid-column: 9 / -1;
-    color: var(--muted);
-    max-width: 40ch;
-  }
-
-  .build {
-    grid-column: span 6;
-    display: grid;
-    gap: 1rem;
-    align-content: start;
-  }
-
-  .build:nth-of-type(2) {
-    margin-top: clamp(0rem, 8vw, 7rem);
-  }
-
-  .build .case__media {
-    margin-bottom: 0.5rem;
-  }
-
-  .build__title {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(2.25rem, 4vw, 3.5rem);
-    line-height: 1;
-    letter-spacing: -0.02em;
-  }
-
-  @media (max-width: 1100px) {
-    .case__intro {
-      grid-column: 1 / span 7;
+  @media (max-width: 899px), (hover: none) {
+    .row__link {
+      grid-template-columns: 1fr auto;
     }
 
-    .case__detail {
-      grid-column: 1 / span 7;
-    }
-
-    .case__side {
-      grid-column: 8 / -1;
-      grid-row: 1 / span 2;
-    }
-  }
-
-  @media (max-width: 900px) {
-    .case__intro,
-    .case__detail,
-    .case__side,
-    .case--split .case__intro,
-    .case--split .case__media,
-    .builds__head h3,
-    .builds__head p,
-    .build {
+    .row__link > :global(picture) {
+      display: block;
       grid-column: 1 / -1;
-      grid-row: auto;
     }
 
-    .case--split .case__media {
-      position: static;
-      grid-row: 1;
+    .row__link :global(.row__thumb) {
+      display: block;
+      grid-column: 1 / -1;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top;
+      outline: 1px solid var(--rule);
+      outline-offset: -1px;
     }
 
-    .build:nth-of-type(2) {
-      margin-top: 0;
+    .row__name,
+    .row__meta {
+      grid-column: 1;
+    }
+
+    .row__cta {
+      grid-column: 2;
+      grid-row: 2 / span 2;
+      align-self: end;
+    }
+
+    .row__link:hover {
+      padding-left: 0;
+    }
+
+    .row__link:hover .row__name {
+      color: inherit;
+      mix-blend-mode: normal;
     }
   }
 </style>

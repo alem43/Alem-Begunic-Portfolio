@@ -24,7 +24,7 @@ export default defineConfig({
   site: "https://alem-begunic-portfolio.vercel.app",
   trailingSlash: "never",
   build: { inlineStylesheets: "always" },
-  integrations: [sitemap()],
+  integrations: [sitemap({ i18n: { defaultLocale: "en", locales: { en: "en", bs: "bs", de: "de" } } })],
   fonts: [
     {
       provider: fontProviders.local(),
@@ -48,5 +48,17 @@ export default defineConfig({
       options: { variants: [geist("latin"), geist("latin-ext")] },
     },
   ],
-  security: { csp: true },
+  markdown: { syntaxHighlight: false },
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "connect-src 'self' https://api.web3forms.com https://www.googleapis.com",
+        "form-action 'self' https://api.web3forms.com",
+        "base-uri 'self'",
+        "object-src 'none'",
+      ],
+    },
+  },
 });

@@ -1,0 +1,97 @@
+---
+import Page from "../layouts/Page.astro";
+import { site } from "../data/site";
+import { ui, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].a11y;
+---
+
+<Page lang={lang} path="/accessibility" title={`${t.title} — ${site.name}`} description={t.description}>
+  <div class="wrap doc">
+    <header class="doc__head">
+      <h1 class="doc__title">{t.title}</h1>
+      <p class="doc__intro">{t.intro}</p>
+      <p class="label">{t.updated}</p>
+    </header>
+
+    {t.sections.map((section) => (
+      <section class="doc__section">
+        <h2>{section.title}</h2>
+        <ul role="list">
+          {section.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section class="doc__section">
+      <h2>{t.contactTitle}</h2>
+      <p>
+        {t.contactBefore} <a href={`mailto:${site.email}`}>{site.email}</a>
+        {t.contactAfter}
+      </p>
+    </section>
+  </div>
+</Page>
+
+<style>
+  .doc {
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .doc__head {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 52rem;
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .doc__title {
+    font-size: clamp(3rem, 8vw, 6.5rem);
+  }
+
+  .doc__intro {
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+    line-height: 1.5;
+  }
+
+  .doc__section {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    padding-block: 2rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .doc__section h2 {
+    grid-column: 1 / span 4;
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  }
+
+  .doc__section > :not(h2) {
+    grid-column: 6 / -1;
+    max-width: 52ch;
+  }
+
+  .doc__section li {
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .doc__section li:first-child {
+    padding-top: 0;
+  }
+
+  @media (max-width: 800px) {
+    .doc__section h2,
+    .doc__section > :not(h2) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<div class="rail" aria-hidden="true">
+  <span class="rail__text">{label}</span>
+</div>
+
+<style>
+  .rail {
+    display: none;
+  }
+
+  @media (min-width: 1180px) {
+    .rail {
+      display: block;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: max(0px, calc((100% - var(--max)) / 2));
+      width: calc(var(--pad) + var(--rail-w));
+      padding-top: var(--rail-top, clamp(5rem, 12vw, 10rem));
+      pointer-events: none;
+    }
+
+    .rail__text {
+      position: sticky;
+      top: calc(var(--header-h) + 2.5rem);
+      display: block;
+      margin-left: var(--pad);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-style: italic;
+      font-size: 3.5rem;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      color: var(--muted);
+    }
+  }
+</style>

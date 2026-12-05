@@ -1,60 +1,26 @@
 ---
 import type { ImageMetadata } from "astro";
 import { Picture } from "astro:assets";
+import Rail from "./Rail.astro";
+import { ui, type Lang } from "../i18n/ui";
 
+interface Props {
+  lang: Lang;
+}
+
+const t = ui[Astro.props.lang].about;
 const portraits = import.meta.glob<{ default: ImageMetadata }>("../assets/portrait.{jpg,jpeg,png,webp}", {
   eager: true,
 });
 const portrait = Object.values(portraits)[0]?.default;
-
-const timeline = [
-  {
-    when: "2026 —",
-    what: "Freelance web developer and QA tester",
-    where: "Upwork, remote",
-    note: "Manual QA contract for a web app: end-to-end UI testing and a structured bug report. Rated 5.0.",
-  },
-  {
-    when: "2026 —",
-    what: "BSc Software Engineering",
-    where: "Faculty of Information Technology, Džemal Bijedić University of Mostar",
-    note: "Four-year programme, distance learning. Expected 2030.",
-  },
-  {
-    when: "Jan 2026",
-    what: "Webflow developer",
-    where: "Marketing agency",
-    note: "Pixel-perfect, responsive Webflow sites from Figma with CMS collections and custom interactions.",
-  },
-  {
-    when: "2022 — 2026",
-    what: "Computer technician",
-    where: "Mješovita srednja škola Tešanj",
-    note: "",
-  },
-];
-
-const skills = [
-  {
-    group: "Frontend",
-    items: "React, TypeScript, JavaScript, HTML, CSS, SCSS, Tailwind CSS, TanStack Router / Start, Vite",
-  },
-  {
-    group: "Backend and data",
-    items: "Node.js, Hono, REST APIs, Drizzle ORM, SQL, SQLite / Turso, Zod, OAuth",
-  },
-  { group: "Quality", items: "Lighthouse, technical SEO, accessibility, manual testing and bug reports" },
-  { group: "Tools", items: "Git, GitHub, Vercel, Render, Figma, Webflow, Linux" },
-  { group: "Also", items: "C, C++, C#" },
-  { group: "Languages", items: "Bosnian, Croatian, Serbian (native), English (fluent)" },
-];
 ---
 
-<section id="about" aria-labelledby="about-title">
+<section class="railed" id="about" aria-labelledby="about-title" tabindex="-1">
+  <Rail label={t.rail} />
   <div class="wrap">
     <header class="section-head">
-      <h2 id="about-title" data-reveal>
-        About
+      <h2 id="about-title" data-reveal data-split>
+        {t.title}
       </h2>
     </header>
 
@@ -63,7 +29,7 @@ const skills = [
         <Picture
           class="intro__portrait"
           src={portrait}
-          alt="Portrait of Alem Begunić"
+          alt={t.portraitAlt}
           formats={["avif", "webp"]}
           fallbackFormat="webp"
           widths={[320, 640, 960]}
@@ -71,36 +37,26 @@ const skills = [
         />
       )}
       <p class="intro__statement" data-reveal>
-        I'm a software engineering student who would rather ship a real product than another tutorial.
+        {t.statement}
       </p>
       <div class="intro__text" data-reveal>
-        <p>
-          I study Software Engineering at the Faculty of Information Technology in Mostar and build for the
-          web alongside it. My main project, Kalora, went from an idea to a production app with real sign-ins,
-          a database and a security review, all built by me.
-        </p>
-        <p>
-          I care about the parts users feel but rarely see: how fast a page loads, whether it works with a
-          keyboard, whether search engines can read it. I measure those things instead of guessing.
-        </p>
-        <p>
-          I'm open to freelance projects and to frontend or full-stack internships in Bosnia and Herzegovina,
-          Croatia, Slovenia or Austria, on-site, hybrid or remote.
-        </p>
+        {t.paragraphs.map((p) => (
+          <p>{p}</p>
+        ))}
       </div>
     </div>
 
     <div class="cols">
       <div class="col">
-        <h3 class="col__title">Experience and education</h3>
+        <h3 class="col__title">{t.timelineTitle}</h3>
         <ol role="list" class="timeline">
-          {timeline.map((t) => (
+          {t.timeline.map((e) => (
             <li class="entry" data-reveal>
-              <p class="entry__when num">{t.when}</p>
+              <p class="entry__when num">{e.when}</p>
               <div>
-                <h4 class="entry__what">{t.what}</h4>
-                <p class="entry__where">{t.where}</p>
-                {t.note && <p class="entry__note">{t.note}</p>}
+                <h4 class="entry__what">{e.what}</h4>
+                <p class="entry__where">{e.where}</p>
+                {e.note && <p class="entry__note">{e.note}</p>}
               </div>
             </li>
           ))}
@@ -108,9 +64,9 @@ const skills = [
       </div>
 
       <div class="col">
-        <h3 class="col__title">Skills</h3>
+        <h3 class="col__title">{t.skillsTitle}</h3>
         <dl class="skills">
-          {skills.map((s) => (
+          {t.skills.map((s) => (
             <div class="skill" data-reveal>
               <dt>{s.group}</dt>
               <dd>{s.items}</dd>
@@ -122,14 +78,14 @@ const skills = [
   </div>
 </section>
 
-<section class="quote" aria-label="Client feedback">
+<section class="quote" aria-label={t.quoteLabel}>
   <figure class="wrap quote__inner" data-reveal>
-    <blockquote>
+    <blockquote lang="en">
       <p>“The bug report was clear, well-structured, and easy to act on.”</p>
     </blockquote>
     <figcaption>
       <span class="quote__rating num">5.0</span>
-      <span>Upwork client, manual QA contract</span>
+      <span>{t.quoteBy}</span>
     </figcaption>
   </figure>
 </section>
@@ -154,6 +110,7 @@ const skills = [
   .intro__statement {
     grid-column: 1 / span 7;
     font-family: var(--font-display);
+    font-weight: 500;
     font-size: clamp(2rem, 4.2vw, 3.75rem);
     line-height: 1.08;
     letter-spacing: -0.02em;
@@ -242,6 +199,7 @@ const skills = [
 
   .quote blockquote p {
     font-family: var(--font-display);
+    font-weight: 500;
     font-style: italic;
     font-size: clamp(2.25rem, 6vw, 5.5rem);
     line-height: 1.02;

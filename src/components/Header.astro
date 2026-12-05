@@ -1,17 +1,27 @@
 ---
 import Logo from "./Logo.astro";
+import { languages, langs, localize, ui, type Lang } from "../i18n/ui";
 
+interface Props {
+  lang: Lang;
+  path?: string;
+}
+
+const { lang, path = "/" } = Astro.props;
+const t = ui[lang].nav;
+const home = localize(lang, "/");
 const nav = [
-  { href: "#work", label: "Work" },
-  { href: "#services", label: "Services" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
+  { href: `${home}#work`, label: t.work },
+  { href: `${home}#services`, label: t.services },
+  { href: `${home}#about`, label: t.about },
+  { href: `${home}#contact`, label: t.contact },
+  { href: localize(lang, "/cv"), label: t.cv },
 ];
 ---
 
 <header id="top" class="header" data-header>
   <div class="wrap header__inner">
-    <a class="brand" href="/" aria-label="Alem Begunić, home">
+    <a class="brand" href={home} aria-label={t.home}>
       <Logo class="brand__mark" />
       <span class="brand__name">Alem Begunić</span>
     </a>
@@ -27,36 +37,65 @@ const nav = [
     </nav>
 
     <div class="header__actions">
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+      <ul role="list" class="langs" aria-label={t.language}>
+        {langs.map((l) => (
+          <li>
+            <a
+              href={localize(l, path)}
+              hreflang={l}
+              lang={l}
+              aria-label={`${l.toUpperCase()}, ${languages[l]}`}
+              aria-current={l === lang ? "true" : undefined}
+            >
+              {l.toUpperCase()}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <button
+        class="theme-toggle"
+        type="button"
+        data-theme-toggle
+        data-label-light={t.toLight}
+        data-label-dark={t.toDark}
+        data-magnetic
+        aria-label={t.toLight}
+      >
         <span class="theme-toggle__icon" aria-hidden="true"></span>
       </button>
-      <button class="menu-btn" type="button" popovertarget="mobile-menu" aria-label="Open menu">
-        Menu
+      <button class="menu-btn" type="button" popovertarget="mobile-menu">
+        {t.menu}
       </button>
     </div>
   </div>
 
   <div id="mobile-menu" class="mobile-menu" popover>
     <div class="mobile-menu__top">
-      <span class="label">Menu</span>
+      <span class="label">{t.menu}</span>
       <button type="button" popovertarget="mobile-menu" popovertargetaction="hide" class="menu-btn">
-        Close
+        {t.close}
       </button>
     </div>
     <nav aria-label="Mobile">
-      <ol role="list">
-        {nav.map((item, i) => (
+      <ul role="list">
+        {nav.map((item) => (
           <li>
             <a href={item.href} data-menu-link>
-              <span class="num" aria-hidden="true">
-                0{i + 1}
-              </span>
               {item.label}
             </a>
           </li>
         ))}
-      </ol>
+      </ul>
     </nav>
+    <ul role="list" class="langs langs--menu" aria-label={t.language}>
+      {langs.map((l) => (
+        <li>
+          <a href={localize(l, path)} hreflang={l} lang={l} aria-current={l === lang ? "true" : undefined}>
+            {languages[l]}
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </header>
 
@@ -88,6 +127,7 @@ const nav = [
     justify-self: start;
     text-decoration: none;
     font-weight: 500;
+    white-space: nowrap;
   }
 
   .brand :global(.brand__mark) {
@@ -136,6 +176,51 @@ const nav = [
     gap: 0.5rem;
     justify-self: end;
     align-items: center;
+  }
+
+  .langs {
+    display: flex;
+    gap: 0.15rem;
+    margin-right: 0.25rem;
+  }
+
+  .langs a {
+    display: grid;
+    place-items: center;
+    min-width: 2.25rem;
+    height: 2.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .langs a:hover,
+  .langs a[aria-current="true"] {
+    color: var(--ink);
+  }
+
+  .langs a[aria-current="true"] {
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+  }
+
+  .langs--menu {
+    display: none;
+  }
+
+  .mobile-menu .langs--menu {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .mobile-menu .langs--menu a {
+    font-size: 1rem;
+    letter-spacing: 0;
+    min-width: 0;
   }
 
   .theme-toggle {
@@ -192,30 +277,26 @@ const nav = [
     align-items: center;
   }
 
-  .mobile-menu ol a {
+  .mobile-menu ul a {
     display: flex;
     align-items: baseline;
     gap: 1rem;
     padding-block: 1rem;
     border-bottom: 1px solid var(--rule);
     font-family: var(--font-display);
+    font-weight: 500;
     font-size: clamp(2.5rem, 12vw, 4rem);
     line-height: 1.1;
     text-decoration: none;
   }
 
-  .mobile-menu ol .num {
-    font-family: var(--font-body);
-    font-size: 0.875rem;
-    color: var(--muted);
-  }
-
-  @media (max-width: 760px) {
+  @media (max-width: 980px) {
     .header__inner {
       grid-template-columns: 1fr auto;
     }
 
-    .nav {
+    .nav,
+    .header__actions .langs {
       display: none;
     }
 
