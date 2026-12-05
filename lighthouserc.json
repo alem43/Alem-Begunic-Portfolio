@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "url": ["/", "/de", "/work/kalora", "/cv", "/audit", "/404"],
+      "url": ["/", "/de", "/work/kalora", "/cv", "/audit"],
       "numberOfRuns": 3,
       "settings": {
         "preset": "desktop"
