@@ -45,6 +45,7 @@ html {
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 1rem);
   scrollbar-color: var(--ink) var(--bg);
+  scrollbar-width: thin;
 }
 
 @media (prefers-reduced-motion: no-preference) {
