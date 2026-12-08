@@ -152,7 +152,7 @@ export const de: UI = {
         note: "Vierjähriges Fernstudium. Voraussichtlicher Abschluss 2030.",
       },
       {
-        when: "Jän. 2026",
+        when: "Jan. 2026",
         what: "Webflow-Entwickler",
         where: "Marketingagentur",
         note: "Pixelgenaue, responsive Webflow-Websites aus Figma mit CMS-Sammlungen und individuellen Interaktionen.",
