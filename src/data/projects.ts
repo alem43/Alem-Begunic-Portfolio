@@ -328,141 +328,6 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "fillwright",
-    name: "Fillwright",
-    stack: ["TypeScript", "Manifest V3", "Playwright", "esbuild", "Faker", "HTML", "CSS"],
-    hosting: ["Vercel"],
-    live: "https://fillwright.vercel.app",
-    source: "https://github.com/alem43/fillwright",
-    status: "prelaunch",
-    image: fillwright,
-    copy: {
-      en: {
-        kind: "Form-filling browser extension",
-        summary:
-          "A Chromium extension that fills sign-ups, checkouts and applications with your saved details in one click. Everything stays in the browser: no account, no servers.",
-        role: "Solo: product, design, extension, landing page",
-        idea: "Browser autofill guesses one field at a time and often gets the format wrong. Fillwright reads the whole form and fills it in one go, in the shape each field expects. On install you pick who you are; a Developer / QA mode adds realistic test data and edge cases.",
-        highlights: [
-          "Field detection through shadow DOM and frames, with rules for forms in eight languages",
-          "Values reshaped per field: phone numbers, date formats, and country, title and gender dropdowns",
-          "Framework-safe filling on React, Vue and Angular sites, with a preview, undo and keyboard shortcuts",
-          "Developer / QA mode: consistent fake people from 23 countries, 7 edge-case sets, per-site presets and an inspect overlay",
-          "147 end-to-end checks running in real Chrome with Playwright",
-          "Landing page with a live demo that runs the real fill engine, plus a launch waitlist",
-        ],
-        decisions: [
-          {
-            title: "Hands off risky fields",
-            body: "Passwords, card numbers, consent checkboxes, CAPTCHAs and one-time codes are always skipped. Agreeing to terms stays the user's job.",
-          },
-          {
-            title: "No scary install prompt",
-            body: "It installs with activeTab, scripting, storage and contextMenus only, so there is no “read all your data on all sites” warning. Cross-site frames use an optional permission requested from Settings.",
-          },
-          {
-            title: "Native setters",
-            body: "Values go through the input's native setter followed by input, change and blur events, so React and Vue state updates as if a person had typed.",
-          },
-          {
-            title: "Copy what stuck",
-            body: "Confirmation fields copy the value the first field actually kept, so a maxlength cut never causes a mismatch.",
-          },
-          {
-            title: "Safe test data",
-            body: "Test emails use example.com, which never delivers, and real details are never used in test mode.",
-          },
-        ],
-        result:
-          "Built, tested and packaged for the Chrome Web Store. The landing page and live demo are online at fillwright.vercel.app; the store release is pending.",
-        imageAlt:
-          "Fillwright landing page: the headline “Type your details once. Fill every form.” above a sign-up form filled in one click",
-      },
-      bs: {
-        kind: "Ekstenzija za popunjavanje formi",
-        summary:
-          "Ekstenzija za Chromium preglednike koja jednim klikom popuni registracije, narudžbe i prijave tvojim sačuvanim podacima. Sve ostaje u pregledniku: bez računa, bez servera.",
-        role: "Samostalno: proizvod, dizajn, ekstenzija, landing stranica",
-        idea: "Autofill u pregledniku pogađa polje po polje i često promaši format. Fillwright pročita cijelu formu i popuni je odjednom, u obliku koji svako polje očekuje. Pri instalaciji odabereš ko si; Developer / QA način dodaje realne testne podatke i rubne slučajeve.",
-        highlights: [
-          "Prepoznavanje polja kroz shadow DOM i frameove, s pravilima za forme na osam jezika",
-          "Vrijednosti prilagođene polju: brojevi telefona, formati datuma te padajući meniji za državu, titulu i spol",
-          "Popunjavanje koje radi na React, Vue i Angular stranicama, s pregledom, poništavanjem i prečicama na tastaturi",
-          "Developer / QA način: dosljedne lažne osobe iz 23 države, 7 setova rubnih slučajeva, postavke po stranici i inspect prikaz",
-          "147 end-to-end provjera u pravom Chromeu uz Playwright",
-          "Landing stranica s demom koji koristi pravi engine za popunjavanje, plus lista čekanja za objavu",
-        ],
-        decisions: [
-          {
-            title: "Rizična polja se ne diraju",
-            body: "Lozinke, brojevi kartica, checkboxovi za saglasnost, CAPTCHA i jednokratni kodovi se uvijek preskaču. Prihvatanje uslova ostaje na korisniku.",
-          },
-          {
-            title: "Bez zastrašujućeg upozorenja",
-            body: "Instalira se samo uz activeTab, scripting, storage i contextMenus, pa nema upozorenja da čita sve podatke na svim stranicama. Frameovi s drugih domena koriste opcionalnu dozvolu iz postavki.",
-          },
-          {
-            title: "Nativni setteri",
-            body: "Vrijednosti idu kroz nativni setter polja, a zatim kroz input, change i blur evente, pa se stanje u Reactu i Vueu ažurira kao da je osoba kucala.",
-          },
-          {
-            title: "Kopira ono što je ostalo",
-            body: "Polja za potvrdu kopiraju vrijednost koju je prvo polje stvarno zadržalo, pa maxlength rezanje nikad ne pravi neslaganje.",
-          },
-          {
-            title: "Sigurni testni podaci",
-            body: "Testni emailovi koriste example.com, koji nikad ne isporučuje poštu, a pravi podaci se nikad ne koriste u testnom načinu.",
-          },
-        ],
-        result:
-          "Napravljena, testirana i spakovana za Chrome Web Store. Landing stranica i demo su na fillwright.vercel.app; objava u storeu je na čekanju.",
-        imageAlt:
-          "Landing stranica Fillwrighta: naslov „Type your details once. Fill every form.“ iznad forme za registraciju popunjene jednim klikom",
-      },
-      de: {
-        kind: "Browser-Erweiterung zum Ausfüllen von Formularen",
-        summary:
-          "Eine Chromium-Erweiterung, die Registrierungen, Bestellungen und Bewerbungen mit einem Klick mit Ihren gespeicherten Daten ausfüllt. Alles bleibt im Browser: kein Konto, keine Server.",
-        role: "Allein: Produkt, Design, Erweiterung, Landingpage",
-        idea: "Das Autofill des Browsers rät Feld für Feld und trifft oft das Format nicht. Fillwright liest das ganze Formular und füllt es in einem Schritt aus, in der Form, die jedes Feld erwartet. Bei der Installation wählt man, wer man ist; ein Developer-/QA-Modus liefert realistische Testdaten und Grenzfälle.",
-        highlights: [
-          "Felderkennung durch Shadow DOM und Frames, mit Regeln für Formulare in acht Sprachen",
-          "Werte passend zum Feld: Telefonnummern, Datumsformate sowie Auswahllisten für Land, Anrede und Geschlecht",
-          "Framework-sicheres Ausfüllen auf React-, Vue- und Angular-Seiten, mit Vorschau, Rückgängig und Tastenkürzeln",
-          "Developer-/QA-Modus: konsistente Testpersonen aus 23 Ländern, 7 Sets an Grenzfällen, Vorgaben pro Website und ein Inspect-Overlay",
-          "147 End-to-End-Prüfungen in echtem Chrome mit Playwright",
-          "Landingpage mit einer Live-Demo, die die echte Ausfüll-Engine nutzt, plus Warteliste für den Launch",
-        ],
-        decisions: [
-          {
-            title: "Finger weg von heiklen Feldern",
-            body: "Passwörter, Kartennummern, Einwilligungs-Checkboxen, CAPTCHAs und Einmalcodes werden immer übersprungen. Zustimmen bleibt Sache der Nutzer.",
-          },
-          {
-            title: "Keine beängstigende Warnung",
-            body: "Die Installation braucht nur activeTab, scripting, storage und contextMenus, daher erscheint keine Warnung, dass alle Daten auf allen Websites gelesen werden. Frames anderer Domains nutzen eine optionale Berechtigung aus den Einstellungen.",
-          },
-          {
-            title: "Native Setter",
-            body: "Werte laufen über den nativen Setter des Feldes, gefolgt von input-, change- und blur-Events, damit sich der Zustand in React und Vue so aktualisiert, als hätte eine Person getippt.",
-          },
-          {
-            title: "Kopieren, was ankam",
-            body: "Bestätigungsfelder übernehmen den Wert, den das erste Feld tatsächlich behalten hat, damit ein Kürzen durch maxlength nie zu einer Abweichung führt.",
-          },
-          {
-            title: "Sichere Testdaten",
-            body: "Test-E-Mails nutzen example.com, wo nie etwas zugestellt wird, und echte Daten werden im Testmodus nie verwendet.",
-          },
-        ],
-        result:
-          "Entwickelt, getestet und für den Chrome Web Store verpackt. Landingpage und Live-Demo sind auf fillwright.vercel.app online, die Veröffentlichung im Store steht noch aus.",
-        imageAlt:
-          "Fillwright-Landingpage: die Überschrift „Type your details once. Fill every form.“ über einem mit einem Klick ausgefüllten Registrierungsformular",
-      },
-    },
-  },
-  {
     slug: "geotagger",
     name: "Geotagger",
     stack: ["React", "TypeScript", "Tailwind CSS", "Hono", "Drizzle ORM", "Turso"],
@@ -606,6 +471,141 @@ export const projects: Project[] = [
         result:
           "Lighthouse im lokalen Build: 94 für Performance und 100 für Barrierefreiheit, Best Practices und SEO.",
         imageAlt: "Furniro-Startseite mit einem Banner „Discover Our New Collection“",
+      },
+    },
+  },
+  {
+    slug: "fillwright",
+    name: "Fillwright",
+    stack: ["TypeScript", "Manifest V3", "Playwright", "esbuild", "Faker", "HTML", "CSS"],
+    hosting: ["Vercel"],
+    live: "https://fillwright.vercel.app",
+    source: "https://github.com/alem43/fillwright",
+    status: "prelaunch",
+    image: fillwright,
+    copy: {
+      en: {
+        kind: "Form-filling browser extension",
+        summary:
+          "A Chromium extension that fills sign-ups, checkouts and applications with your saved details in one click. Everything stays in the browser: no account, no servers.",
+        role: "Solo: product, design, extension, landing page",
+        idea: "Browser autofill guesses one field at a time and often gets the format wrong. Fillwright reads the whole form and fills it in one go, in the shape each field expects. On install you pick who you are; a Developer / QA mode adds realistic test data and edge cases.",
+        highlights: [
+          "Field detection through shadow DOM and frames, with rules for forms in eight languages",
+          "Values reshaped per field: phone numbers, date formats, and country, title and gender dropdowns",
+          "Framework-safe filling on React, Vue and Angular sites, with a preview, undo and keyboard shortcuts",
+          "Developer / QA mode: consistent fake people from 23 countries, 7 edge-case sets, per-site presets and an inspect overlay",
+          "147 end-to-end checks running in real Chrome with Playwright",
+          "Landing page with a live demo that runs the real fill engine, plus a launch waitlist",
+        ],
+        decisions: [
+          {
+            title: "Hands off risky fields",
+            body: "Passwords, card numbers, consent checkboxes, CAPTCHAs and one-time codes are always skipped. Agreeing to terms stays the user's job.",
+          },
+          {
+            title: "No scary install prompt",
+            body: "It installs with activeTab, scripting, storage and contextMenus only, so there is no “read all your data on all sites” warning. Cross-site frames use an optional permission requested from Settings.",
+          },
+          {
+            title: "Native setters",
+            body: "Values go through the input's native setter followed by input, change and blur events, so React and Vue state updates as if a person had typed.",
+          },
+          {
+            title: "Copy what stuck",
+            body: "Confirmation fields copy the value the first field actually kept, so a maxlength cut never causes a mismatch.",
+          },
+          {
+            title: "Safe test data",
+            body: "Test emails use example.com, which never delivers, and real details are never used in test mode.",
+          },
+        ],
+        result:
+          "Built, tested and packaged for the Chrome Web Store. The landing page and live demo are online at fillwright.vercel.app; the store release is pending.",
+        imageAlt:
+          "Fillwright landing page: the headline “Type your details once. Fill every form.” above a sign-up form filled in one click",
+      },
+      bs: {
+        kind: "Ekstenzija za popunjavanje formi",
+        summary:
+          "Ekstenzija za Chromium preglednike koja jednim klikom popuni registracije, narudžbe i prijave tvojim sačuvanim podacima. Sve ostaje u pregledniku: bez računa, bez servera.",
+        role: "Samostalno: proizvod, dizajn, ekstenzija, landing stranica",
+        idea: "Autofill u pregledniku pogađa polje po polje i često promaši format. Fillwright pročita cijelu formu i popuni je odjednom, u obliku koji svako polje očekuje. Pri instalaciji odabereš ko si; Developer / QA način dodaje realne testne podatke i rubne slučajeve.",
+        highlights: [
+          "Prepoznavanje polja kroz shadow DOM i frameove, s pravilima za forme na osam jezika",
+          "Vrijednosti prilagođene polju: brojevi telefona, formati datuma te padajući meniji za državu, titulu i spol",
+          "Popunjavanje koje radi na React, Vue i Angular stranicama, s pregledom, poništavanjem i prečicama na tastaturi",
+          "Developer / QA način: dosljedne lažne osobe iz 23 države, 7 setova rubnih slučajeva, postavke po stranici i inspect prikaz",
+          "147 end-to-end provjera u pravom Chromeu uz Playwright",
+          "Landing stranica s demom koji koristi pravi engine za popunjavanje, plus lista čekanja za objavu",
+        ],
+        decisions: [
+          {
+            title: "Rizična polja se ne diraju",
+            body: "Lozinke, brojevi kartica, checkboxovi za saglasnost, CAPTCHA i jednokratni kodovi se uvijek preskaču. Prihvatanje uslova ostaje na korisniku.",
+          },
+          {
+            title: "Bez zastrašujućeg upozorenja",
+            body: "Instalira se samo uz activeTab, scripting, storage i contextMenus, pa nema upozorenja da čita sve podatke na svim stranicama. Frameovi s drugih domena koriste opcionalnu dozvolu iz postavki.",
+          },
+          {
+            title: "Nativni setteri",
+            body: "Vrijednosti idu kroz nativni setter polja, a zatim kroz input, change i blur evente, pa se stanje u Reactu i Vueu ažurira kao da je osoba kucala.",
+          },
+          {
+            title: "Kopira ono što je ostalo",
+            body: "Polja za potvrdu kopiraju vrijednost koju je prvo polje stvarno zadržalo, pa maxlength rezanje nikad ne pravi neslaganje.",
+          },
+          {
+            title: "Sigurni testni podaci",
+            body: "Testni emailovi koriste example.com, koji nikad ne isporučuje poštu, a pravi podaci se nikad ne koriste u testnom načinu.",
+          },
+        ],
+        result:
+          "Napravljena, testirana i spakovana za Chrome Web Store. Landing stranica i demo su na fillwright.vercel.app; objava u storeu je na čekanju.",
+        imageAlt:
+          "Landing stranica Fillwrighta: naslov „Type your details once. Fill every form.“ iznad forme za registraciju popunjene jednim klikom",
+      },
+      de: {
+        kind: "Browser-Erweiterung zum Ausfüllen von Formularen",
+        summary:
+          "Eine Chromium-Erweiterung, die Registrierungen, Bestellungen und Bewerbungen mit einem Klick mit Ihren gespeicherten Daten ausfüllt. Alles bleibt im Browser: kein Konto, keine Server.",
+        role: "Allein: Produkt, Design, Erweiterung, Landingpage",
+        idea: "Das Autofill des Browsers rät Feld für Feld und trifft oft das Format nicht. Fillwright liest das ganze Formular und füllt es in einem Schritt aus, in der Form, die jedes Feld erwartet. Bei der Installation wählt man, wer man ist; ein Developer-/QA-Modus liefert realistische Testdaten und Grenzfälle.",
+        highlights: [
+          "Felderkennung durch Shadow DOM und Frames, mit Regeln für Formulare in acht Sprachen",
+          "Werte passend zum Feld: Telefonnummern, Datumsformate sowie Auswahllisten für Land, Anrede und Geschlecht",
+          "Framework-sicheres Ausfüllen auf React-, Vue- und Angular-Seiten, mit Vorschau, Rückgängig und Tastenkürzeln",
+          "Developer-/QA-Modus: konsistente Testpersonen aus 23 Ländern, 7 Sets an Grenzfällen, Vorgaben pro Website und ein Inspect-Overlay",
+          "147 End-to-End-Prüfungen in echtem Chrome mit Playwright",
+          "Landingpage mit einer Live-Demo, die die echte Ausfüll-Engine nutzt, plus Warteliste für den Launch",
+        ],
+        decisions: [
+          {
+            title: "Finger weg von heiklen Feldern",
+            body: "Passwörter, Kartennummern, Einwilligungs-Checkboxen, CAPTCHAs und Einmalcodes werden immer übersprungen. Zustimmen bleibt Sache der Nutzer.",
+          },
+          {
+            title: "Keine beängstigende Warnung",
+            body: "Die Installation braucht nur activeTab, scripting, storage und contextMenus, daher erscheint keine Warnung, dass alle Daten auf allen Websites gelesen werden. Frames anderer Domains nutzen eine optionale Berechtigung aus den Einstellungen.",
+          },
+          {
+            title: "Native Setter",
+            body: "Werte laufen über den nativen Setter des Feldes, gefolgt von input-, change- und blur-Events, damit sich der Zustand in React und Vue so aktualisiert, als hätte eine Person getippt.",
+          },
+          {
+            title: "Kopieren, was ankam",
+            body: "Bestätigungsfelder übernehmen den Wert, den das erste Feld tatsächlich behalten hat, damit ein Kürzen durch maxlength nie zu einer Abweichung führt.",
+          },
+          {
+            title: "Sichere Testdaten",
+            body: "Test-E-Mails nutzen example.com, wo nie etwas zugestellt wird, und echte Daten werden im Testmodus nie verwendet.",
+          },
+        ],
+        result:
+          "Entwickelt, getestet und für den Chrome Web Store verpackt. Landingpage und Live-Demo sind auf fillwright.vercel.app online, die Veröffentlichung im Store steht noch aus.",
+        imageAlt:
+          "Fillwright-Landingpage: die Überschrift „Type your details once. Fill every form.“ über einem mit einem Klick ausgefüllten Registrierungsformular",
       },
     },
   },
