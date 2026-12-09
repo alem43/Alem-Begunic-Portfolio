@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const t = ui[lang].work;
+const t = { ...ui[lang].work, statuses: ui[lang].caseStudy.statuses };
 ---
 
 <section class="railed" id="work" aria-labelledby="work-title" tabindex="-1">
@@ -39,7 +39,10 @@ const t = ui[lang].work;
               />
               <span class:list={["row__name", `vt-${p.slug}`]}>{p.name}</span>
               <span class="row__meta">
-                <span class="row__kind">{c.kind}</span>
+                <span class="row__kind">
+                  {c.kind}
+                  {p.status && <span class="row__status">{t.statuses[p.status]}</span>}
+                </span>
                 <span class="row__stack">{p.stack.slice(0, 4).join(" / ")}</span>
               </span>
               <span class="row__cta">
@@ -103,6 +106,26 @@ const t = ui[lang].work;
 
   .row__kind {
     font-weight: 500;
+  }
+
+  .row__status {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .row__status::before {
+    content: "";
+    display: inline-block;
+    width: 0.45em;
+    height: 0.45em;
+    margin-right: 0.5em;
+    background: var(--accent);
+    vertical-align: 0.1em;
   }
 
   .row__stack {

@@ -33,9 +33,9 @@ export const de: UI = {
     label: "Auf einen Blick",
     values: [
       { value: "99", label: "Lighthouse-Performance-Wert von Kalora, gemessen auf der Live-Website" },
-      { value: "4", label: "Projekte veröffentlicht und online" },
+      { value: "5", label: "Projekte veröffentlicht und online" },
       { value: "5.0", label: "Kundenbewertung auf Upwork" },
-      { value: "2", label: "Full-Stack-Apps im Produktivbetrieb, vom Frontend bis zur Datenbank" },
+      { value: "3", label: "Full-Stack-Apps im Produktivbetrieb, vom Frontend bis zur Datenbank" },
     ],
   },
   work: { title: "Ausgewählte Arbeiten", rail: "Sammlung", caseStudy: "Fallstudie" },
@@ -163,17 +163,22 @@ export const de: UI = {
     skills: [
       {
         group: "Frontend",
-        items: "React, TypeScript, JavaScript, HTML, CSS, SCSS, Tailwind CSS, TanStack Router / Start, Vite",
+        items:
+          "React, Next.js, TypeScript, JavaScript, HTML, CSS, SCSS, Tailwind CSS, TanStack Router / Start, Vite",
       },
       {
         group: "Backend und Daten",
-        items: "Node.js, Hono, REST-APIs, Drizzle ORM, SQL, SQLite / Turso, Zod, OAuth",
+        items: "Node.js, Hono, REST-APIs, Drizzle ORM, PostgreSQL, SQLite / Turso, Zod, OAuth, Webhooks",
       },
       {
         group: "Qualität",
-        items: "Lighthouse, technisches SEO, Barrierefreiheit, manuelles Testen und Fehlerberichte",
+        items:
+          "Vitest, Playwright-End-to-End-Tests, Lighthouse, technisches SEO, Barrierefreiheit, manuelles Testen und Fehlerberichte",
       },
-      { group: "Tools", items: "Git, GitHub, Vercel, Render, Figma, Webflow, Linux" },
+      {
+        group: "Tools",
+        items: "Git, GitHub, Vercel, Render, Netlify, Figma, Webflow, Chrome-Erweiterungen (MV3), Linux",
+      },
       { group: "Außerdem", items: "C, C++, C#" },
       { group: "Sprachen", items: "Bosnisch, Kroatisch, Serbisch (Muttersprache), Englisch (fließend)" },
     ],
@@ -220,7 +225,7 @@ export const de: UI = {
   },
   now: {
     updated: "Dezember 2026",
-    text: "Kalora ist online. Ich suche ein Praktikum im Frontend- oder Full-Stack-Bereich und studiere daneben Software Engineering an der FIT Mostar.",
+    text: "Kalora und Pola, eine App zum Aufteilen von Gruppenkosten, sind online. Ich suche ein Praktikum im Frontend- oder Full-Stack-Bereich und studiere daneben Software Engineering an der FIT Mostar.",
   },
   caseStudy: {
     back: "Alle Arbeiten",
@@ -238,6 +243,8 @@ export const de: UI = {
     next: "Nächstes Projekt",
     liveSite: "Lighthouse, Live-Website",
     localBuild: "Lighthouse, lokaler Build",
+    status: "Status",
+    statuses: { building: "In Entwicklung", prelaunch: "Vor dem Launch" },
   },
   cv: {
     title: "Lebenslauf - Alem Begunić",

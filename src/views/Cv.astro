@@ -55,25 +55,33 @@ const contacts = [
       <section class="sheet__section" aria-labelledby="cv-projects">
         <h2 id="cv-projects">{t.cv.projectsTitle}</h2>
         <ul role="list" class="items">
-          {projects.map((p) => {
-            const c = p.copy[lang];
-            return (
-              <li class="item">
-                <div class="item__top">
-                  <h3>
-                    {p.name} <span class="item__kind">— {c.kind}</span>
-                  </h3>
-                  <a href={p.live}>{host(p.live)}</a>
-                </div>
-                <p class="item__stack">{p.stack.join(", ")}</p>
-                <ul class="item__points">
-                  {c.highlights.slice(0, 2).map((h) => (
-                    <li>{h}</li>
-                  ))}
-                </ul>
-              </li>
-            );
-          })}
+          {projects
+            .filter((p) => p.onCv !== false)
+            .map((p) => {
+              const c = p.copy[lang];
+              return (
+                <li class="item">
+                  <div class="item__top">
+                    <h3>
+                      {p.name} <span class="item__kind">— {c.kind}</span>
+                    </h3>
+                    {p.live ? (
+                      <a href={p.live}>{host(p.live)}</a>
+                    ) : p.source ? (
+                      <a href={p.source}>{host(p.source)}</a>
+                    ) : (
+                      p.status && <span class="item__when">{t.caseStudy.statuses[p.status]}</span>
+                    )}
+                  </div>
+                  <p class="item__stack">{p.stack.join(", ")}</p>
+                  <ul class="item__points">
+                    {c.highlights.slice(0, 2).map((h) => (
+                      <li>{h}</li>
+                    ))}
+                  </ul>
+                </li>
+              );
+            })}
         </ul>
       </section>
 

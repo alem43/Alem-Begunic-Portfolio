@@ -32,9 +32,9 @@ export const en: UI = {
     label: "At a glance",
     values: [
       { value: "99", label: "Lighthouse performance score of Kalora, measured on the live site" },
-      { value: "4", label: "Projects shipped and live on the web" },
+      { value: "5", label: "Projects shipped and live on the web" },
       { value: "5.0", label: "Client rating on Upwork" },
-      { value: "2", label: "Full-stack apps in production, frontend to database" },
+      { value: "3", label: "Full-stack apps in production, frontend to database" },
     ],
   },
   work: { title: "Selected work", rail: "Collection", caseStudy: "Case study" },
@@ -156,14 +156,22 @@ export const en: UI = {
     skills: [
       {
         group: "Frontend",
-        items: "React, TypeScript, JavaScript, HTML, CSS, SCSS, Tailwind CSS, TanStack Router / Start, Vite",
+        items:
+          "React, Next.js, TypeScript, JavaScript, HTML, CSS, SCSS, Tailwind CSS, TanStack Router / Start, Vite",
       },
       {
         group: "Backend and data",
-        items: "Node.js, Hono, REST APIs, Drizzle ORM, SQL, SQLite / Turso, Zod, OAuth",
+        items: "Node.js, Hono, REST APIs, Drizzle ORM, PostgreSQL, SQLite / Turso, Zod, OAuth, webhooks",
       },
-      { group: "Quality", items: "Lighthouse, technical SEO, accessibility, manual testing and bug reports" },
-      { group: "Tools", items: "Git, GitHub, Vercel, Render, Figma, Webflow, Linux" },
+      {
+        group: "Quality",
+        items:
+          "Vitest, Playwright end-to-end tests, Lighthouse, technical SEO, accessibility, manual testing and bug reports",
+      },
+      {
+        group: "Tools",
+        items: "Git, GitHub, Vercel, Render, Netlify, Figma, Webflow, Chrome extensions (MV3), Linux",
+      },
       { group: "Also", items: "C, C++, C#" },
       { group: "Languages", items: "Bosnian, Croatian, Serbian (native), English (fluent)" },
     ],
@@ -210,7 +218,7 @@ export const en: UI = {
   },
   now: {
     updated: "December 2026",
-    text: "Kalora is live. I'm looking for a frontend or full-stack internship while studying Software Engineering at FIT Mostar.",
+    text: "Kalora and Pola, a group expense splitter, are both live. I'm looking for a frontend or full-stack internship while studying Software Engineering at FIT Mostar.",
   },
   caseStudy: {
     back: "All work",
@@ -228,6 +236,8 @@ export const en: UI = {
     next: "Next project",
     liveSite: "Lighthouse, live site",
     localBuild: "Lighthouse, local build",
+    status: "Status",
+    statuses: { building: "In development", prelaunch: "Pre-launch" },
   },
   cv: {
     title: "CV - Alem Begunić",

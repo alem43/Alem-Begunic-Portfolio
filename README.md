@@ -42,12 +42,14 @@ Every page except the 404 exists in **English**, **Bosnian** (`/bs`) and **Germa
 
 ## Featured projects
 
-| Project                                         | What it is                        | Stack                                           |
-| ----------------------------------------------- | --------------------------------- | ----------------------------------------------- |
-| [Kalora](https://kalora.vercel.app)             | Full-stack nutrition tracking app | React, TanStack Start, Hono, Drizzle ORM, Turso |
-| [Geotagger](https://geotagger-omega.vercel.app) | Location-guessing web game        | React, Hono, Drizzle ORM, Turso                 |
-| [Furniro](https://furniro2-eight.vercel.app)    | Furniture e-commerce front-end    | HTML, SCSS, JavaScript                          |
-| [MNTN](https://mntn-woad-three.vercel.app)      | Hiking guide landing page         | HTML, CSS                                       |
+| Project                                                  | What it is                        | Stack                                           |
+| -------------------------------------------------------- | --------------------------------- | ----------------------------------------------- |
+| [Kalora](https://kalora.vercel.app)                      | Full-stack nutrition tracking app | React, TanStack Start, Hono, Drizzle ORM, Turso |
+| [Pola](https://pola-split.netlify.app)                   | Group expense splitter            | Next.js, PostgreSQL, Drizzle ORM, Zod, Polar    |
+| [Fillwright](https://fillwright.vercel.app) (pre-launch) | Form-filling browser extension    | TypeScript, Chrome Manifest V3, Playwright      |
+| [Geotagger](https://geotagger-omega.vercel.app)          | Location-guessing web game        | React, Hono, Drizzle ORM, Turso                 |
+| [Furniro](https://furniro2-eight.vercel.app)             | Furniture e-commerce front-end    | HTML, SCSS, JavaScript                          |
+| [MNTN](https://mntn-woad-three.vercel.app)               | Hiking guide landing page         | HTML, CSS                                       |
 
 ## Lighthouse
 

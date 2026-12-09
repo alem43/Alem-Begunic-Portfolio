@@ -116,6 +116,8 @@ export interface UI {
     next: string;
     liveSite: string;
     localBuild: string;
+    status: string;
+    statuses: { building: string; prelaunch: string };
   };
   cv: {
     title: string;

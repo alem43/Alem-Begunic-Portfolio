@@ -31,7 +31,7 @@ const jsonLd = [
     "@id": `${new URL(localize(lang, path), site.url).href}#work`,
     name: project.name,
     description: c.summary,
-    url: project.live,
+    url: project.live ?? project.source,
     inLanguage: lang,
     creator: { "@id": `${site.url}/#person` },
     keywords: project.stack.join(", "),
@@ -90,23 +90,33 @@ const jsonLd = [
             <dd>{project.hosting.join(", ")}</dd>
           </div>
         )}
-        <div>
-          <dt class="label">{t.caseStudy.links}</dt>
-          <dd class="links">
-            <a class="arrow-link" href={project.live} target="_blank">
-              {t.caseStudy.live}
-              <Arrow />
-              <span class="visually-hidden">{t.caseStudy.newTab}</span>
-            </a>
-            {project.source && (
-              <a class="arrow-link" href={project.source} target="_blank">
-                {t.caseStudy.source}
-                <Arrow />
-                <span class="visually-hidden">{t.caseStudy.newTab}</span>
-              </a>
-            )}
-          </dd>
-        </div>
+        {project.status && (
+          <div>
+            <dt class="label">{t.caseStudy.status}</dt>
+            <dd class="status">{t.caseStudy.statuses[project.status]}</dd>
+          </div>
+        )}
+        {(project.live || project.source) && (
+          <div>
+            <dt class="label">{t.caseStudy.links}</dt>
+            <dd class="links">
+              {project.live && (
+                <a class="arrow-link" href={project.live} target="_blank">
+                  {t.caseStudy.live}
+                  <Arrow />
+                  <span class="visually-hidden">{t.caseStudy.newTab}</span>
+                </a>
+              )}
+              {project.source && (
+                <a class="arrow-link" href={project.source} target="_blank">
+                  {t.caseStudy.source}
+                  <Arrow />
+                  <span class="visually-hidden">{t.caseStudy.newTab}</span>
+                </a>
+              )}
+            </dd>
+          </div>
+        )}
       </dl>
 
       <figure class="shot">
@@ -164,7 +174,7 @@ const jsonLd = [
         </h2>
         <div class="result" data-reveal>
           <p class="block__lede">{c.result}</p>
-          <Scores scores={project.lighthouse} lang={lang} />
+          {project.lighthouse && <Scores scores={project.lighthouse} lang={lang} />}
         </div>
       </section>
 
@@ -204,8 +214,19 @@ const jsonLd = [
 
   .facts-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     border-block: 1px solid var(--rule);
+  }
+
+  .status::before {
+    content: "";
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-right: 0.5em;
+    background: var(--accent);
+    vertical-align: 0.1em;
   }
 
   .facts-grid > div {
@@ -327,6 +348,7 @@ const jsonLd = [
 
   @media (max-width: 1000px) {
     .facts-grid {
+      grid-auto-flow: row;
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -353,6 +375,7 @@ const jsonLd = [
 
   @media (max-width: 520px) {
     .facts-grid {
+      grid-auto-flow: row;
       grid-template-columns: 1fr;
     }
 

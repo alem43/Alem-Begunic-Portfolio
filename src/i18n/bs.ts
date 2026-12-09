@@ -33,9 +33,9 @@ export const bs: UI = {
     label: "Ukratko",
     values: [
       { value: "99", label: "Lighthouse ocjena performansi za Kaloru, izmjerena na živoj stranici" },
-      { value: "4", label: "Projekti objavljeni i dostupni na webu" },
+      { value: "5", label: "Projekti objavljeni i dostupni na webu" },
       { value: "5.0", label: "Ocjena klijenata na Upworku" },
-      { value: "2", label: "Full-stack aplikacije u produkciji, od frontenda do baze podataka" },
+      { value: "3", label: "Full-stack aplikacije u produkciji, od frontenda do baze podataka" },
     ],
   },
   work: { title: "Odabrani radovi", rail: "Kolekcija", caseStudy: "Studija slučaja" },
@@ -166,17 +166,22 @@ export const bs: UI = {
     skills: [
       {
         group: "Frontend",
-        items: "React, TypeScript, JavaScript, HTML, CSS, SCSS, Tailwind CSS, TanStack Router / Start, Vite",
+        items:
+          "React, Next.js, TypeScript, JavaScript, HTML, CSS, SCSS, Tailwind CSS, TanStack Router / Start, Vite",
       },
       {
         group: "Backend i podaci",
-        items: "Node.js, Hono, REST API-ji, Drizzle ORM, SQL, SQLite / Turso, Zod, OAuth",
+        items: "Node.js, Hono, REST API-ji, Drizzle ORM, PostgreSQL, SQLite / Turso, Zod, OAuth, webhookovi",
       },
       {
         group: "Kvalitet",
-        items: "Lighthouse, tehnički SEO, pristupačnost, ručno testiranje i izvještaji o greškama",
+        items:
+          "Vitest, Playwright end-to-end testovi, Lighthouse, tehnički SEO, pristupačnost, ručno testiranje i izvještaji o greškama",
       },
-      { group: "Alati", items: "Git, GitHub, Vercel, Render, Figma, Webflow, Linux" },
+      {
+        group: "Alati",
+        items: "Git, GitHub, Vercel, Render, Netlify, Figma, Webflow, Chrome ekstenzije (MV3), Linux",
+      },
       { group: "Također", items: "C, C++, C#" },
       { group: "Jezici", items: "Bosanski, hrvatski, srpski (maternji), engleski (tečno)" },
     ],
@@ -223,7 +228,7 @@ export const bs: UI = {
   },
   now: {
     updated: "decembar 2026.",
-    text: "Kalora je objavljena. Tražim frontend ili full-stack praksu dok studiram softversko inženjerstvo na FIT-u u Mostaru.",
+    text: "Kalora i Pola, aplikacija za dijeljenje troškova u grupi, su objavljene. Tražim frontend ili full-stack praksu dok studiram softversko inženjerstvo na FIT-u u Mostaru.",
   },
   caseStudy: {
     back: "Svi radovi",
@@ -241,6 +246,8 @@ export const bs: UI = {
     next: "Sljedeći projekat",
     liveSite: "Lighthouse, živa stranica",
     localBuild: "Lighthouse, lokalni build",
+    status: "Status",
+    statuses: { building: "U izradi", prelaunch: "Pred objavu" },
   },
   cv: {
     title: "CV — Alem Begunić",
