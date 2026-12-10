@@ -331,7 +331,7 @@ export const projects: Project[] = [
   {
     slug: "geotagger",
     name: "Geotagger",
-    stack: ["React", "TypeScript", "Tailwind CSS", "Hono", "Drizzle ORM", "Turso"],
+    stack: ["React", "TypeScript", "Tailwind CSS", "Leaflet", "Hono", "Drizzle ORM", "Turso"],
     hosting: ["Vercel", "Render"],
     live: "https://geotagger-omega.vercel.app",
     source: "https://github.com/alem43/geotagger",
@@ -341,11 +341,11 @@ export const projects: Project[] = [
       en: {
         kind: "Location-guessing web game",
         summary:
-          "Players post a photo and pin where it was taken. Others guess the spot on a map and see how far off they were.",
+          "Players pin a place on a map and get a real street-level photo of it. Others guess where it was taken and see how far off they were.",
         role: "Frontend and backend, built from a supplied design",
-        idea: "A geography game where every round is a real photo posted by another player. You pin where you think it was taken and see how far off you were.",
+        idea: "A geography game where every round is a real street-level photo of a place another player picked. You pin where you think it was taken and see how far off you were.",
         highlights: [
-          "Registration and login, photo uploads and map-based guessing with distance scoring",
+          "Accounts with password reset by email, map-based challenges using Mapillary street-level photos, and distance scoring",
           "React frontend and Hono API on Drizzle ORM with Turso",
           "Built pixel-perfect from a supplied design",
         ],
@@ -358,6 +358,10 @@ export const projects: Project[] = [
             title: "Separate frontend and API",
             body: "The React app on Vercel talks to a Hono API on Render, with data in Turso through Drizzle ORM.",
           },
+          {
+            title: "Answers stay on the server",
+            body: "A location's coordinates are only sent after a guess, the distance is calculated on the server, and each player gets one guess per place, so scores can't be faked or farmed.",
+          },
         ],
         result:
           "Live at geotagger-omega.vercel.app, with Lighthouse scores of 91 for performance, 98 for accessibility, 96 for best practices and 92 for SEO.",
@@ -367,11 +371,11 @@ export const projects: Project[] = [
       bs: {
         kind: "Web igra pogađanja lokacija",
         summary:
-          "Igrači objave fotografiju i označe gdje je snimljena. Drugi pogađaju mjesto na mapi i vide koliko su promašili.",
+          "Igrači označe mjesto na mapi i dobiju pravu uličnu fotografiju tog mjesta. Drugi pogađaju gdje je snimljena i vide koliko su promašili.",
         role: "Frontend i backend, prema zadanom dizajnu",
-        idea: "Geografska igra u kojoj je svaka runda prava fotografija koju je objavio drugi igrač. Označiš gdje misliš da je snimljena i vidiš koliko si promašio.",
+        idea: "Geografska igra u kojoj je svaka runda prava ulična fotografija mjesta koje je odabrao drugi igrač. Označiš gdje misliš da je snimljena i vidiš koliko si promašio.",
         highlights: [
-          "Registracija i prijava, upload fotografija i pogađanje na mapi s bodovanjem po udaljenosti",
+          "Nalozi s resetovanjem lozinke putem emaila, izazovi na mapi s uličnim fotografijama iz Mapillaryja i bodovanje po udaljenosti",
           "React frontend i Hono API na Drizzle ORM-u s Tursom",
           "Napravljena do piksela prema zadanom dizajnu",
         ],
@@ -384,6 +388,10 @@ export const projects: Project[] = [
             title: "Odvojeni frontend i API",
             body: "React aplikacija na Vercelu komunicira s Hono API-jem na Renderu, a podaci su u Tursu preko Drizzle ORM-a.",
           },
+          {
+            title: "Odgovori ostaju na serveru",
+            body: "Koordinate mjesta šalju se tek nakon pogađanja, udaljenost se računa na serveru, a svaki igrač ima jedan pokušaj po mjestu, pa se rezultati ne mogu lažirati ni nabijati.",
+          },
         ],
         result:
           "Dostupna na geotagger-omega.vercel.app, s Lighthouse ocjenama 91 za performanse, 98 za pristupačnost, 96 za najbolje prakse i 92 za SEO.",
@@ -393,11 +401,11 @@ export const projects: Project[] = [
       de: {
         kind: "Webspiel zum Erraten von Orten",
         summary:
-          "Spieler laden ein Foto hoch und markieren, wo es aufgenommen wurde. Andere erraten den Ort auf einer Karte und sehen, wie weit sie danebenlagen.",
+          "Spieler markieren einen Ort auf der Karte und erhalten ein echtes Straßenfoto davon. Andere erraten, wo es aufgenommen wurde, und sehen, wie weit sie danebenlagen.",
         role: "Frontend und Backend, nach einem vorgegebenen Design",
-        idea: "Ein Geografiespiel, bei dem jede Runde ein echtes Foto eines anderen Spielers ist. Sie markieren, wo es Ihrer Meinung nach aufgenommen wurde, und sehen, wie weit Sie danebenlagen.",
+        idea: "Ein Geografiespiel, bei dem jede Runde ein echtes Straßenfoto eines Ortes ist, den ein anderer Spieler ausgewählt hat. Sie markieren, wo es Ihrer Meinung nach aufgenommen wurde, und sehen, wie weit Sie danebenlagen.",
         highlights: [
-          "Registrierung und Anmeldung, Foto-Uploads und Raten auf der Karte mit Punkten nach Entfernung",
+          "Konten mit Passwort-Reset per E-Mail, Aufgaben auf der Karte mit Straßenfotos von Mapillary und Punkte nach Entfernung",
           "React-Frontend und Hono-API auf Drizzle ORM mit Turso",
           "Pixelgenau nach einem vorgegebenen Design umgesetzt",
         ],
@@ -409,6 +417,10 @@ export const projects: Project[] = [
           {
             title: "Getrenntes Frontend und API",
             body: "Die React-App auf Vercel spricht mit einer Hono-API auf Render, die Daten liegen über Drizzle ORM in Turso.",
+          },
+          {
+            title: "Antworten bleiben auf dem Server",
+            body: "Die Koordinaten eines Ortes werden erst nach dem Raten gesendet, die Entfernung wird auf dem Server berechnet, und jeder Spieler hat einen Versuch pro Ort, damit sich Ergebnisse weder fälschen noch sammeln lassen.",
           },
         ],
         result:
@@ -530,9 +542,9 @@ export const projects: Project[] = [
     lighthouse: { performance: 94, accessibility: 100, bestPractices: 100, seo: 100, source: "local" },
     copy: {
       en: {
-        kind: "Furniture e-commerce front-end",
+        kind: "Practice build · furniture store front-end",
         summary: "Hand-coded in SCSS from a Figma design, responsive down to small phones.",
-        role: "Front-end from a Figma design",
+        role: "Practice project, from a Figma Community design",
         idea: "A furniture store front-end, coded by hand to practise turning a detailed Figma design into clean, responsive SCSS.",
         highlights: [
           "Hand-written HTML and SCSS, no framework",
@@ -545,9 +557,9 @@ export const projects: Project[] = [
         imageAlt: "Furniro home page with a “Discover Our New Collection” banner",
       },
       bs: {
-        kind: "Frontend web trgovine namještaja",
+        kind: "Vježbovni projekat · frontend web trgovine namještaja",
         summary: "Ručno napisan u SCSS-u prema Figma dizajnu, responzivan sve do malih telefona.",
-        role: "Frontend prema Figma dizajnu",
+        role: "Vježbovni projekat, prema dizajnu iz Figma Communityja",
         idea: "Frontend trgovine namještaja, ručno kodiran kako bih vježbao pretvaranje detaljnog Figma dizajna u čist, responzivan SCSS.",
         highlights: [
           "Ručno pisan HTML i SCSS, bez frameworka",
@@ -560,10 +572,10 @@ export const projects: Project[] = [
         imageAlt: "Početna stranica Furnira s banerom „Discover Our New Collection“",
       },
       de: {
-        kind: "Frontend für einen Möbel-Onlineshop",
+        kind: "Übungsprojekt · Frontend für einen Möbel-Onlineshop",
         summary:
           "Von Hand in SCSS nach einem Figma-Design geschrieben, responsiv bis zu kleinen Smartphones.",
-        role: "Frontend nach einem Figma-Design",
+        role: "Übungsprojekt nach einem Design aus der Figma Community",
         idea: "Das Frontend eines Möbelshops, von Hand programmiert, um zu üben, ein detailliertes Figma-Design in sauberes, responsives SCSS zu übersetzen.",
         highlights: [
           "Handgeschriebenes HTML und SCSS, ohne Framework",
@@ -722,9 +734,9 @@ export const projects: Project[] = [
     lighthouse: { performance: 92, accessibility: 96, bestPractices: 100, seo: 100, source: "local" },
     copy: {
       en: {
-        kind: "Hiking guide landing page",
+        kind: "Practice build · hiking guide landing page",
         summary: "Plain CSS from a Figma design, with optimized assets and semantic HTML.",
-        role: "Front-end from a Figma design",
+        role: "Practice project, from a Figma Community design",
         idea: "A hiking guide landing page written in plain CSS, to keep layout fundamentals sharp without a framework or preprocessor.",
         highlights: [
           "Plain HTML and CSS, no framework or preprocessor",
@@ -737,9 +749,9 @@ export const projects: Project[] = [
         imageAlt: "MNTN landing page: “Be Prepared For The Mountains And Beyond!” over a mountain range",
       },
       bs: {
-        kind: "Landing stranica vodiča za planinarenje",
+        kind: "Vježbovni projekat · landing stranica vodiča za planinarenje",
         summary: "Čisti CSS prema Figma dizajnu, s optimizovanim resursima i semantičkim HTML-om.",
-        role: "Frontend prema Figma dizajnu",
+        role: "Vježbovni projekat, prema dizajnu iz Figma Communityja",
         idea: "Landing stranica vodiča za planinarenje napisana u čistom CSS-u, da osnove rasporeda ostanu oštre bez frameworka i preprocesora.",
         highlights: [
           "Čisti HTML i CSS, bez frameworka i preprocesora",
@@ -752,9 +764,9 @@ export const projects: Project[] = [
         imageAlt: "Landing stranica MNTN: „Be Prepared For The Mountains And Beyond!“ preko planinskog lanca",
       },
       de: {
-        kind: "Landingpage für einen Wanderführer",
+        kind: "Übungsprojekt · Landingpage für einen Wanderführer",
         summary: "Reines CSS nach einem Figma-Design, mit optimierten Assets und semantischem HTML.",
-        role: "Frontend nach einem Figma-Design",
+        role: "Übungsprojekt nach einem Design aus der Figma Community",
         idea: "Eine Landingpage für einen Wanderführer in reinem CSS, um die Grundlagen von Layouts ohne Framework oder Präprozessor zu trainieren.",
         highlights: [
           "Reines HTML und CSS, ohne Framework oder Präprozessor",

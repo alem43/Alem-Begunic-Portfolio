@@ -49,8 +49,8 @@ Every page except the 404 exists in **English**, **Bosnian** (`/bs`) and **Germa
 | [Fillwright](https://fillwright.vercel.app) (pre-launch) | Form-filling browser extension    | TypeScript, Chrome Manifest V3, Playwright      |
 | [Geotagger](https://geotagger-omega.vercel.app)          | Location-guessing web game        | React, Hono, Drizzle ORM, Turso                 |
 | [Hunch](https://hunch-rho-puce.vercel.app)               | Daily estimation game             | React, TypeScript, Vite                         |
-| [Furniro](https://furniro2-eight.vercel.app)             | Furniture e-commerce front-end    | HTML, SCSS, JavaScript                          |
-| [MNTN](https://mntn-woad-three.vercel.app)               | Hiking guide landing page         | HTML, CSS                                       |
+| [Furniro](https://furniro2-eight.vercel.app)             | Practice build: furniture store   | HTML, SCSS, JavaScript                          |
+| [MNTN](https://mntn-woad-three.vercel.app)               | Practice build: hiking landing    | HTML, CSS                                       |
 
 ## Lighthouse
 
