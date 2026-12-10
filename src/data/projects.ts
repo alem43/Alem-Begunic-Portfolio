@@ -6,6 +6,7 @@ import furniro from "../assets/projects/furniro.webp";
 import mntn from "../assets/projects/mntn.webp";
 import pola from "../assets/projects/pola.webp";
 import fillwright from "../assets/projects/fillwright.webp";
+import hunch from "../assets/projects/hunch.webp";
 
 export interface Lighthouse {
   performance: number;
@@ -414,6 +415,108 @@ export const projects: Project[] = [
           "Online auf geotagger-omega.vercel.app, mit Lighthouse-Werten von 91 für Performance, 98 für Barrierefreiheit, 96 für Best Practices und 92 für SEO.",
         imageAlt:
           "Geotagger-Startseite mit der Überschrift „Explore the world with Geotagger!“ über einer Weltkarte",
+      },
+    },
+  },
+  {
+    slug: "hunch",
+    name: "Hunch",
+    onCv: false,
+    stack: ["React", "TypeScript", "Vite", "CSS"],
+    hosting: ["Vercel"],
+    live: "https://hunch-rho-puce.vercel.app",
+    source: "https://github.com/alem43/hunch",
+    image: hunch,
+    copy: {
+      en: {
+        kind: "Daily estimation game",
+        summary:
+          "Instead of one exact answer, you drag two handles to bet on a range. The tighter the range, the more you score, but a miss scores nothing.",
+        role: "Concept, design and development",
+        idea: "Most trivia games only ask whether you know the answer. Hunch asks how sure you are: every question is a bet on a range, and over time the game shows whether your confident guesses actually land.",
+        highlights: [
+          "Daily, endless, speed, duel and topic-pack modes, with streaks and Wordle-style shareable results",
+          "Thousands of questions generated from open datasets and hand-checked facts, in one 44 KB file",
+          "Keyboard play, dark mode, reduced motion, and no backend or accounts",
+        ],
+        decisions: [
+          {
+            title: "Same questions on every device",
+            body: "A seeded random generator picks the Daily and Duel questions, so everyone plays the same seven without a server.",
+          },
+          {
+            title: "Logarithmic scoring",
+            body: "Large numbers sit on a log scale, so being off by 2× costs the same at 1,000 km as at 10,000 km.",
+          },
+          {
+            title: "Answers can't be read off the slider",
+            body: "Each slider is placed so the answer lands anywhere between 12% and 88% of its length, and the untouched default range scores about one point.",
+          },
+        ],
+        result:
+          "Live at hunch-rho-puce.vercel.app as a static site, with unit tests for the scoring and question generation.",
+        imageAlt:
+          "Hunch home screen: a cream panel with the Hunch wordmark beside a blue panel reading “Guess a range, not a number.” and the game modes",
+      },
+      bs: {
+        kind: "Dnevna igra procjene",
+        summary:
+          "Umjesto jednog tačnog odgovora, povlačiš dvije ručice i kladiš se na raspon. Što je raspon uži, više bodova, ali promašaj ne donosi ništa.",
+        role: "Ideja, dizajn i razvoj",
+        idea: "Većina kviz igara pita samo znaš li odgovor. Hunch pita koliko si siguran: svako pitanje je opklada na raspon, a igra s vremenom pokaže pogađaš li kad si siguran.",
+        highlights: [
+          "Dnevni, beskonačni, brzi, duel i tematski načini igre, s nizovima dana i rezultatima za dijeljenje u stilu Wordlea",
+          "Hiljade pitanja iz otvorenih skupova podataka i ručno provjerenih činjenica, u jednom fajlu od 44 KB",
+          "Igranje tastaturom, tamni način, smanjena animacija, bez backenda i bez naloga",
+        ],
+        decisions: [
+          {
+            title: "Ista pitanja na svakom uređaju",
+            body: "Generator slučajnih brojeva sa sjemenom bira pitanja za dnevnu igru i duel, pa svi igraju istih sedam bez servera.",
+          },
+          {
+            title: "Logaritamsko bodovanje",
+            body: "Veliki brojevi su na logaritamskoj skali, pa greška od 2× košta isto na 1.000 km kao i na 10.000 km.",
+          },
+          {
+            title: "Odgovor se ne vidi sa skale",
+            body: "Svaka skala je postavljena tako da odgovor padne bilo gdje između 12% i 88% njene dužine, a netaknuti početni raspon donosi oko jedan bod.",
+          },
+        ],
+        result:
+          "Dostupna na hunch-rho-puce.vercel.app kao statična stranica, s unit testovima za bodovanje i generisanje pitanja.",
+        imageAlt:
+          "Početni ekran Hunch: krem panel s logotipom Hunch pored plavog panela s natpisom „Guess a range, not a number.“ i načinima igre",
+      },
+      de: {
+        kind: "Tägliches Schätzspiel",
+        summary:
+          "Statt einer exakten Antwort ziehen Sie zwei Regler und setzen auf einen Bereich. Je enger der Bereich, desto mehr Punkte, aber ein Fehlschlag bringt nichts.",
+        role: "Konzept, Design und Entwicklung",
+        idea: "Die meisten Quizspiele fragen nur, ob Sie die Antwort wissen. Hunch fragt, wie sicher Sie sind: Jede Frage ist eine Wette auf einen Bereich, und mit der Zeit zeigt das Spiel, ob Ihre sicheren Tipps auch treffen.",
+        highlights: [
+          "Tages-, Endlos-, Schnell-, Duell- und Themenmodus, mit Serien und teilbaren Ergebnissen im Wordle-Stil",
+          "Tausende Fragen aus offenen Datensätzen und handgeprüften Fakten, in einer 44 KB großen Datei",
+          "Tastatursteuerung, Dark Mode, reduzierte Bewegung, ohne Backend und ohne Konten",
+        ],
+        decisions: [
+          {
+            title: "Gleiche Fragen auf jedem Gerät",
+            body: "Ein Zufallsgenerator mit festem Startwert wählt die Tages- und Duellfragen, sodass alle dieselben sieben spielen, ganz ohne Server.",
+          },
+          {
+            title: "Logarithmische Wertung",
+            body: "Große Zahlen liegen auf einer logarithmischen Skala, daher kostet eine Abweichung um den Faktor 2 bei 1.000 km genauso viel wie bei 10.000 km.",
+          },
+          {
+            title: "Die Antwort steht nicht auf der Skala",
+            body: "Jede Skala ist so gelegt, dass die Antwort irgendwo zwischen 12 % und 88 % ihrer Länge liegt, und der unveränderte Startbereich bringt etwa einen Punkt.",
+          },
+        ],
+        result:
+          "Online auf hunch-rho-puce.vercel.app als statische Website, mit Unit-Tests für Wertung und Fragengenerierung.",
+        imageAlt:
+          "Hunch-Startbildschirm: ein cremefarbenes Feld mit dem Hunch-Schriftzug neben einem blauen Feld mit „Guess a range, not a number.“ und den Spielmodi",
       },
     },
   },

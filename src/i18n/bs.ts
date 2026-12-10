@@ -33,7 +33,7 @@ export const bs: UI = {
     label: "Ukratko",
     values: [
       { value: "99", label: "Lighthouse ocjena performansi za Kaloru, izmjerena na živoj stranici" },
-      { value: "5", label: "Projekti objavljeni i dostupni na webu" },
+      { value: "6", label: "Projekti objavljeni i dostupni na webu" },
       { value: "5.0", label: "Ocjena klijenata na Upworku" },
       { value: "3", label: "Full-stack aplikacije u produkciji, od frontenda do baze podataka" },
     ],

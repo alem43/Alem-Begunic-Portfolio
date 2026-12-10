@@ -32,7 +32,7 @@ export const en: UI = {
     label: "At a glance",
     values: [
       { value: "99", label: "Lighthouse performance score of Kalora, measured on the live site" },
-      { value: "5", label: "Projects shipped and live on the web" },
+      { value: "6", label: "Projects shipped and live on the web" },
       { value: "5.0", label: "Client rating on Upwork" },
       { value: "3", label: "Full-stack apps in production, frontend to database" },
     ],
