@@ -63,7 +63,7 @@ const contacts = [
                 <li class="item">
                   <div class="item__top">
                     <h3>
-                      {p.name} <span class="item__kind">— {c.kind}</span>
+                      {p.name} <span class="item__kind">- {c.kind}</span>
                     </h3>
                     {p.live ? (
                       <a href={p.live}>{host(p.live)}</a>
@@ -92,7 +92,7 @@ const contacts = [
             <li class="item">
               <div class="item__top">
                 <h3>
-                  {e.what} <span class="item__kind">— {e.where}</span>
+                  {e.what} <span class="item__kind">- {e.where}</span>
                 </h3>
                 <span class="item__when">{e.when}</span>
               </div>

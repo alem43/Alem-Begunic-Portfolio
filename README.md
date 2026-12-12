@@ -1,6 +1,6 @@
 <div align="center">
 
-# Alem Begunić — Portfolio
+# Alem Begunić - Portfolio
 
 **Full-stack web developer. Fast, accessible, search-ready websites and web apps.**
 
