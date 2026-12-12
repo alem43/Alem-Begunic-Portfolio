@@ -2,7 +2,7 @@ import type { UI } from "./types";
 
 export const de: UI = {
   meta: {
-    title: "Alem Begunić - Full-Stack-Webentwickler · React, TypeScript, Node.js",
+    title: "Alem Begunić | Full-Stack-Webentwickler · React, TypeScript, Node.js",
     description:
       "Full-Stack-Webentwickler aus Bosnien und Herzegowina. Ich entwickle schnelle, barrierefreie und suchmaschinenfreundliche Websites und Web-Apps mit React, TypeScript und Node.js.",
     locale: "de_AT",
