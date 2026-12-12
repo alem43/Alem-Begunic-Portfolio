@@ -138,13 +138,13 @@ export const bs: UI = {
     timelineTitle: "Iskustvo i obrazovanje",
     timeline: [
       {
-        when: "2026 —",
+        when: "2026 -",
         what: "Freelance web developer i QA tester",
         where: "Upwork, na daljinu",
         note: "Ugovor za ručno testiranje web aplikacije: testiranje interfejsa od početka do kraja i strukturiran izvještaj o greškama. Ocjena 5.0.",
       },
       {
-        when: "2026 —",
+        when: "2026 -",
         what: "Softversko inženjerstvo, prvi ciklus",
         where: "Fakultet informacijskih tehnologija, Univerzitet „Džemal Bijedić“ u Mostaru",
         note: "Četverogodišnji studij, učenje na daljinu. Očekivani završetak 2030.",
@@ -156,7 +156,7 @@ export const bs: UI = {
         note: "Responzivne Webflow stranice po Figma dizajnu do piksela, s CMS kolekcijama i prilagođenim interakcijama.",
       },
       {
-        when: "2022 — 2026",
+        when: "2022 - 2026",
         what: "Tehničar računarstva",
         where: "Mješovita srednja škola Tešanj",
         note: "",
@@ -250,7 +250,7 @@ export const bs: UI = {
     statuses: { building: "U izradi", prelaunch: "Pred objavu" },
   },
   cv: {
-    title: "CV — Alem Begunić",
+    title: "CV - Alem Begunić",
     description:
       "CV Alema Begunića, full-stack web developera, na jednoj stranici: iskustvo, obrazovanje, projekti i vještine.",
     print: "Sačuvaj kao PDF",

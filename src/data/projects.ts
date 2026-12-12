@@ -36,12 +36,9 @@ export interface Project {
   hosting?: string[];
   live?: string;
   source?: string;
-  /** Omitted once the project is fully launched. */
   status?: ProjectStatus;
-  /** Defaults to true. The CV is one A4 page, so only the strongest projects go on it. */
   onCv?: boolean;
   image: ImageMetadata;
-  /** Only published when measured on a deployed build. */
   lighthouse?: Lighthouse;
   copy: Record<Lang, ProjectCopy>;
 }
