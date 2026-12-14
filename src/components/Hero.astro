@@ -28,14 +28,18 @@ const t = ui[Astro.props.lang].hero;
 
       <div class="hero__cta">
         <div class="hero__buttons">
-          <a class="btn btn--solid" href="#work" data-magnetic>
-            <span data-magnetic-label>
-              {t.work}
-              <Arrow direction="down" />
+          <a class="btn3d btn3d--solid" href="#work" data-magnetic>
+            <span class="btn3d__top">
+              <span data-magnetic-label>
+                {t.work}
+                <Arrow direction="down" />
+              </span>
             </span>
           </a>
-          <a class="btn" href="#contact" data-magnetic>
-            <span data-magnetic-label>{t.contact}</span>
+          <a class="btn3d" href="#contact" data-magnetic>
+            <span class="btn3d__top">
+              <span data-magnetic-label>{t.contact}</span>
+            </span>
           </a>
         </div>
       </div>
@@ -170,6 +174,91 @@ const t = ui[Astro.props.lang].hero;
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
+  }
+
+  .btn3d {
+    --h: 3rem;
+    --depth: 0.6rem;
+    --bw: 2px;
+    --face: var(--bg);
+    --face-ink: var(--ink);
+    --side: var(--surface);
+    --line: var(--ink);
+    position: relative;
+    display: inline-block;
+    padding-bottom: var(--depth);
+    border-radius: 999px;
+    color: var(--face-ink);
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn3d--solid {
+    --face: var(--ink);
+    --face-ink: var(--bg);
+    --side: color-mix(in srgb, var(--ink) 68%, var(--bg));
+    --line: var(--bg);
+  }
+
+  .btn3d:hover {
+    --face: var(--ink);
+    --face-ink: var(--bg);
+  }
+
+  .btn3d--solid:hover {
+    --face: var(--accent);
+    --face-ink: var(--accent-ink);
+    --side: color-mix(in srgb, var(--accent) 62%, #000);
+  }
+
+  .btn3d::before {
+    content: "";
+    position: absolute;
+    inset: var(--depth) 0 0;
+    border: var(--bw) solid var(--line);
+    border-radius: inherit;
+    background: var(--side);
+    transition: background-color 0.25s ease;
+  }
+
+  .btn3d__top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    height: var(--h);
+    padding: 0 1.6rem;
+    border: var(--bw) solid var(--line);
+    border-radius: inherit;
+    background: var(--face);
+    color: var(--face-ink);
+    transition:
+      transform 0.45s var(--ease-spring),
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .btn3d:hover .btn3d__top {
+    transform: translateY(-0.15rem);
+  }
+
+  .btn3d:active .btn3d__top {
+    transform: translateY(calc(var(--depth) - var(--bw)));
+    transition-duration: 0.08s;
+  }
+
+  .btn3d:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .btn3d :global(svg) {
+    width: 0.85em;
+    height: 0.85em;
   }
 
   @media (prefers-reduced-motion: no-preference) {

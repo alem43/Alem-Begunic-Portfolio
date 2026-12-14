@@ -69,7 +69,7 @@ export const projects: Project[] = [
         summary:
           "Built solo from idea to production. Kalora logs what you eat with its time, grams and calories so the food you enjoy still fits the goals you set.",
         role: "Solo: product, design, frontend, backend, deployment",
-        idea: "Most calorie trackers treat food as something to restrict. Kalora takes the opposite stance: enjoy the food you love, understand portions and intake, and make it fit your goals.",
+        idea: "Most trackers ask what you ate. Kalora also asks when. Your body handles food differently across the day, so Kalora tracks meal timing alongside calories and helps you eat in sync with your rhythm.",
         highlights: [
           "REST API, database schema, email and Google OAuth sign-in, responsive React frontend",
           "Personalized calorie targets and meal-timing insights over 30-day windows",
