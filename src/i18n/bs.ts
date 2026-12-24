@@ -38,7 +38,12 @@ export const bs: UI = {
       { value: "3", label: "Full-stack aplikacije u produkciji, od frontenda do baze podataka" },
     ],
   },
-  work: { title: "Odabrani radovi", rail: "Kolekcija", caseStudy: "Studija slučaja" },
+  work: {
+    titleBefore: "4 moje aplikacije",
+    titleEm: "online",
+    caseStudy: "Studija slučaja",
+    also: "Napravio sam i {fillwright}, ekstenziju za preglednik koja popunjava forme jednim klikom. Vježbovni projekti prema dizajnima iz Figma Communityja: {furniro}, trgovina namještaja, i {mntn}, vodič za planinarenje.",
+  },
   services: {
     title: "Čime se bavim",
     label: "Usluge",

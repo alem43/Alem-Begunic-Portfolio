@@ -1,6 +1,6 @@
-import { initCursor } from "./cursor";
 import { initIntro } from "./intro";
 import { initMagnetic } from "./magnetic";
+import { initReel } from "./reel";
 import { initSplitText } from "./split";
 
 const root = document.documentElement;
@@ -214,14 +214,13 @@ function initParticles() {
   );
 }
 
-function initDesktopMotion() {
+function initDesktopMotion(onScroll?: () => void) {
   const desktop = matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (!desktop || reducedMotion.matches) return;
 
-  initCursor();
   initMagnetic();
   import("./smooth-scroll")
-    .then(({ initSmoothScroll }) => initSmoothScroll())
+    .then(({ initSmoothScroll }) => initSmoothScroll(onScroll))
     .catch(() => {
       /* native scrolling stays in place */
     });
@@ -231,8 +230,9 @@ initIntro();
 initTheme();
 initHeader();
 initReveal();
+const updateReel = initReel();
 initCopy();
 initContactForm();
 initOfferLinks();
 initParticles();
-initDesktopMotion();
+initDesktopMotion(updateReel);

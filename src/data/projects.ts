@@ -25,6 +25,8 @@ export interface ProjectCopy {
   decisions: { title: string; body: string }[];
   result: string;
   imageAlt: string;
+  /** Short line next to the project on the home page, with a number only if it reads well alone. */
+  proof?: { value?: string; label: string };
 }
 
 export type ProjectStatus = "building" | "prelaunch";
@@ -38,6 +40,8 @@ export interface Project {
   source?: string;
   status?: ProjectStatus;
   onCv?: boolean;
+  /** Shown large in the home page row. The rest go into the "Also built" line. */
+  featured?: boolean;
   image: ImageMetadata;
   lighthouse?: Lighthouse;
   copy: Record<Lang, ProjectCopy>;
@@ -46,6 +50,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "kalora",
+    featured: true,
     name: "Kalora",
     stack: [
       "React",
@@ -100,6 +105,7 @@ export const projects: Project[] = [
         ],
         result:
           "Live in production at kalora.vercel.app, scoring 99 for performance and 100 for SEO in Lighthouse on the live site.",
+        proof: { value: "99", label: "for performance in Lighthouse, measured on the live site" },
         imageAlt:
           "Kalora landing page: the headline “Enjoy your food. Understand it. Make it fit your goals.” beside a burger",
       },
@@ -139,6 +145,7 @@ export const projects: Project[] = [
         ],
         result:
           "U produkciji na kalora.vercel.app, s Lighthouse ocjenom 99 za performanse i 100 za SEO na živoj stranici.",
+        proof: { value: "99", label: "za performanse u Lighthouseu, mjereno na live stranici" },
         imageAlt:
           "Početna stranica Kalore: naslov „Enjoy your food. Understand it. Make it fit your goals.“ pored burgera",
       },
@@ -178,6 +185,7 @@ export const projects: Project[] = [
         ],
         result:
           "Im Produktivbetrieb auf kalora.vercel.app, mit 99 Punkten für Performance und 100 für SEO in Lighthouse auf der Live-Website.",
+        proof: { value: "99", label: "für Performance in Lighthouse, gemessen auf der Live-Website" },
         imageAlt:
           "Kalora-Startseite: die Überschrift „Enjoy your food. Understand it. Make it fit your goals.“ neben einem Burger",
       },
@@ -185,6 +193,7 @@ export const projects: Project[] = [
   },
   {
     slug: "pola",
+    featured: true,
     name: "Pola",
     stack: [
       "Next.js",
@@ -240,6 +249,7 @@ export const projects: Project[] = [
         ],
         result:
           "Live at pola-split.netlify.app, running on Netlify with a Neon Postgres database, both on free plans.",
+        proof: { label: "One link for the whole group. No app to install, no accounts." },
         imageAlt:
           "Pola landing page: the headline “Split it. Settle it. Pola-pola.” beside a sample group showing who owes what",
       },
@@ -280,6 +290,7 @@ export const projects: Project[] = [
         ],
         result:
           "Dostupna na pola-split.netlify.app, na Netlifyju s Neon Postgres bazom, oboje na besplatnim planovima.",
+        proof: { label: "Jedan link za cijelu grupu. Bez instalacije i bez registracije." },
         imageAlt:
           "Početna stranica Pole: naslov „Split it. Settle it. Pola-pola.“ pored primjera grupe koji pokazuje ko koliko duguje",
       },
@@ -320,6 +331,7 @@ export const projects: Project[] = [
         ],
         result:
           "Online auf pola-split.netlify.app, betrieben auf Netlify mit einer Neon-Postgres-Datenbank, beides im kostenlosen Tarif.",
+        proof: { label: "Ein Link für die ganze Gruppe. Keine App, keine Konten." },
         imageAlt:
           "Pola-Startseite: die Überschrift „Split it. Settle it. Pola-pola.“ neben einer Beispielgruppe, die zeigt, wer wem was schuldet",
       },
@@ -327,6 +339,7 @@ export const projects: Project[] = [
   },
   {
     slug: "geotagger",
+    featured: true,
     name: "Geotagger",
     stack: ["React", "TypeScript", "Tailwind CSS", "Leaflet", "Hono", "Drizzle ORM", "Turso"],
     hosting: ["Vercel", "Render"],
@@ -362,6 +375,7 @@ export const projects: Project[] = [
         ],
         result:
           "Live at geotagger-omega.vercel.app, with Lighthouse scores of 91 for performance, 98 for accessibility, 96 for best practices and 92 for SEO.",
+        proof: { label: "See a real street photo, then pin where it was taken." },
         imageAlt:
           "Geotagger landing page with the headline “Explore the world with Geotagger!” over a world map",
       },
@@ -392,6 +406,7 @@ export const projects: Project[] = [
         ],
         result:
           "Dostupna na geotagger-omega.vercel.app, s Lighthouse ocjenama 91 za performanse, 98 za pristupačnost, 96 za najbolje prakse i 92 za SEO.",
+        proof: { label: "Pogledaj pravu uličnu fotografiju i označi gdje je snimljena." },
         imageAlt:
           "Početna stranica Geotaggera s naslovom „Explore the world with Geotagger!“ preko mape svijeta",
       },
@@ -422,6 +437,7 @@ export const projects: Project[] = [
         ],
         result:
           "Online auf geotagger-omega.vercel.app, mit Lighthouse-Werten von 91 für Performance, 98 für Barrierefreiheit, 96 für Best Practices und 92 für SEO.",
+        proof: { label: "Echtes Straßenfoto ansehen und den Aufnahmeort markieren." },
         imageAlt:
           "Geotagger-Startseite mit der Überschrift „Explore the world with Geotagger!“ über einer Weltkarte",
       },
@@ -429,6 +445,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hunch",
+    featured: true,
     name: "Hunch",
     onCv: false,
     stack: ["React", "TypeScript", "Vite", "CSS"],
@@ -464,6 +481,7 @@ export const projects: Project[] = [
         ],
         result:
           "Live at hunch-rho-puce.vercel.app as a static site, with unit tests for the scoring and question generation.",
+        proof: { label: "Bet on a range. The tighter it is, the more you score." },
         imageAlt:
           "Hunch home screen: a cream panel with the Hunch wordmark beside a blue panel reading “Guess a range, not a number.” and the game modes",
       },
@@ -494,6 +512,7 @@ export const projects: Project[] = [
         ],
         result:
           "Dostupna na hunch-rho-puce.vercel.app kao statična stranica, s unit testovima za bodovanje i generisanje pitanja.",
+        proof: { label: "Kladi se na raspon. Što je uži, to više bodova." },
         imageAlt:
           "Početni ekran Hunch: krem panel s logotipom Hunch pored plavog panela s natpisom „Guess a range, not a number.“ i načinima igre",
       },
@@ -524,6 +543,7 @@ export const projects: Project[] = [
         ],
         result:
           "Online auf hunch-rho-puce.vercel.app als statische Website, mit Unit-Tests für Wertung und Fragengenerierung.",
+        proof: { label: "Auf einen Bereich setzen. Je enger, desto mehr Punkte." },
         imageAlt:
           "Hunch-Startbildschirm: ein cremefarbenes Feld mit dem Hunch-Schriftzug neben einem blauen Feld mit „Guess a range, not a number.“ und den Spielmodi",
       },
@@ -593,7 +613,6 @@ export const projects: Project[] = [
     hosting: ["Vercel"],
     live: "https://fillwright.vercel.app",
     source: "https://github.com/alem43/fillwright",
-    status: "prelaunch",
     image: fillwright,
     copy: {
       en: {

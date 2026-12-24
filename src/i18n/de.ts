@@ -38,7 +38,12 @@ export const de: UI = {
       { value: "3", label: "Full-Stack-Apps im Produktivbetrieb, vom Frontend bis zur Datenbank" },
     ],
   },
-  work: { title: "Ausgewählte Arbeiten", rail: "Sammlung", caseStudy: "Fallstudie" },
+  work: {
+    titleBefore: "4 eigene Apps,",
+    titleEm: "alle live",
+    caseStudy: "Fallstudie",
+    also: "Außerdem gebaut: {fillwright}, eine Browser-Erweiterung, die Formulare mit einem Klick ausfüllt. Übungsprojekte nach Designs aus der Figma Community: {furniro}, ein Möbelshop, und {mntn}, ein Wanderführer.",
+  },
   services: {
     title: "Was ich mache",
     label: "Leistungen",

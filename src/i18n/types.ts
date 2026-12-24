@@ -40,7 +40,7 @@ export interface UI {
   };
   hero: { ledeBefore: string; ledeEm: string; ledeAfter: string; work: string; contact: string };
   facts: { label: string; values: { value: string; label: string }[] };
-  work: { title: string; rail: string; caseStudy: string };
+  work: { titleBefore: string; titleEm: string; caseStudy: string; also: string };
   services: {
     title: string;
     label: string;

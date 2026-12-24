@@ -238,6 +238,33 @@ p {
   transform: translate(2px, -2px);
 }
 
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 1.75rem;
+  border-bottom: 1px solid currentColor;
+  font-weight: 500;
+  text-decoration: none;
+  transition: box-shadow 0.2s ease;
+}
+
+.text-link:hover {
+  box-shadow: 0 2px 0 currentColor;
+}
+
+.text-link svg {
+  width: 0.75em;
+  height: 0.75em;
+  flex: none;
+}
+
+@media (pointer: coarse) {
+  .text-link {
+    min-height: 2.75rem;
+  }
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -323,43 +350,6 @@ html.lenis {
   transform: none;
 }
 
-.cursor-dot,
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 90;
-  pointer-events: none;
-  border-radius: 50%;
-  mix-blend-mode: difference;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.cursor-dot {
-  width: 6px;
-  height: 6px;
-  background: #fff;
-}
-
-.cursor-ring {
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid #fff;
-  transition:
-    opacity 0.3s ease,
-    background-color 0.3s ease;
-}
-
-.cursor-ring.is-active {
-  background: #fff;
-}
-
-.has-cursor .cursor-dot,
-.has-cursor .cursor-ring {
-  opacity: 1;
-}
-
 .js [data-split].is-split[data-reveal] {
   opacity: 1;
   transform: none;
@@ -389,6 +379,18 @@ html.lenis {
 
 .vt-kalora {
   view-transition-name: project-kalora;
+}
+
+.vt-pola {
+  view-transition-name: project-pola;
+}
+
+.vt-hunch {
+  view-transition-name: project-hunch;
+}
+
+.vt-fillwright {
+  view-transition-name: project-fillwright;
 }
 
 .vt-geotagger {
@@ -508,8 +510,6 @@ html.lenis {
   .footer,
   .skip-link,
   .intro,
-  .cursor-dot,
-  .cursor-ring,
   .rail {
     display: none !important;
   }

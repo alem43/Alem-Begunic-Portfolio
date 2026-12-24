@@ -37,7 +37,12 @@ export const en: UI = {
       { value: "3", label: "Full-stack apps in production, frontend to database" },
     ],
   },
-  work: { title: "Selected work", rail: "Collection", caseStudy: "Case study" },
+  work: {
+    titleBefore: "4 live apps",
+    titleEm: "of my own",
+    caseStudy: "Case study",
+    also: "Also built: {fillwright}, a browser extension that fills forms in one click. Practice builds from Figma Community designs: {furniro}, a furniture store, and {mntn}, a hiking guide.",
+  },
   services: {
     title: "What I do",
     label: "Services",

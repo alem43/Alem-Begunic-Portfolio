@@ -1,7 +1,6 @@
 ---
 import { Picture } from "astro:assets";
 import Arrow from "./Arrow.astro";
-import Rail from "./Rail.astro";
 import { projects } from "../data/projects";
 import { localize, ui, type Lang } from "../i18n/ui";
 
@@ -10,229 +9,414 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const t = { ...ui[lang].work, statuses: ui[lang].caseStudy.statuses };
+const t = { ...ui[lang].work, live: ui[lang].caseStudy.live, newTab: ui[lang].caseStudy.newTab };
+const featured = projects.filter((p) => p.featured);
+const also = t.also.split(/\{([a-z]+)\}/).map((part, i) => {
+  if (i % 2 === 0) return part;
+  const project = projects.find((p) => p.slug === part);
+  if (!project) throw new Error(`Unknown project in work.also: ${part}`);
+  return project;
+});
 ---
 
-<section class="railed" id="work" aria-labelledby="work-title" tabindex="-1">
-  <Rail label={t.rail} />
-  <div class="wrap">
-    <header class="section-head">
-      <h2 id="work-title" data-reveal data-split>
-        {t.title}
-      </h2>
-    </header>
+<section class="work" id="work" aria-labelledby="work-title" tabindex="-1">
+  <div class="wrap work__head">
+    <h2 id="work-title" class="work__title" data-reveal>
+      {t.titleBefore} <em>{t.titleEm}</em>
+    </h2>
+  </div>
 
-    <ul role="list" class="index">
-      {projects.map((p) => {
-        const c = p.copy[lang];
-        return (
-          <li class="row" data-reveal>
-            <a class="row__link" href={localize(lang, `/work/${p.slug}`)}>
-              <span class="row__media">
+  <div class="reel" data-reel>
+    <div class="reel__pin">
+      <ul role="list" class="reel__track" data-reel-track>
+        {featured.map((p) => {
+          const c = p.copy[lang];
+          const href = localize(lang, `/work/${p.slug}`);
+          return (
+            <li class="app" data-app={p.slug}>
+              <a class="app__shot" href={href} tabindex="-1">
                 <Picture
-                  class="row__thumb"
                   src={p.image}
-                  alt=""
+                  alt={c.imageAlt}
                   formats={["avif", "webp"]}
                   fallbackFormat="webp"
-                  widths={[480, 800, 1200]}
-                  sizes="(min-width: 900px) 18rem, 92vw"
+                  widths={[640, 960, 1280, 1440, 1904]}
+                  sizes="(min-width: 900px) min(72vw, 80rem), 160vw"
                 />
-              </span>
-              <span class:list={["row__name", `vt-${p.slug}`]}>{p.name}</span>
-              <span class="row__meta">
-                <span class="row__kind">
-                  {c.kind}
-                  {p.status && <span class="row__status">{t.statuses[p.status]}</span>}
-                </span>
-                <span class="row__stack">{p.stack.slice(0, 4).join(" / ")}</span>
-              </span>
-              <span class="row__cta">
-                {t.caseStudy}
-                <Arrow />
-              </span>
-            </a>
-          </li>
-        );
-      })}
-    </ul>
+              </a>
+              <div class="app__caption">
+                <h3 class:list={["app__name", `vt-${p.slug}`]}>{p.name}</h3>
+                <div class="app__info">
+                  <p class="app__kind">{c.kind}</p>
+                  <p class="app__links">
+                    <a class="text-link" href={href}>
+                      {t.caseStudy}
+                      <span class="visually-hidden">: {p.name}</span>
+                    </a>
+                    {p.live && (
+                      <a class="text-link" href={p.live} target="_blank">
+                        {t.live}
+                        <Arrow />
+                        <span class="visually-hidden">
+                          : {p.name} {t.newTab}
+                        </span>
+                      </a>
+                    )}
+                  </p>
+                </div>
+                {c.proof && (
+                  <p class="app__proof">
+                    {c.proof.value && <span class="app__value num">{c.proof.value}</span>}
+                    <span class="app__label">{c.proof.label}</span>
+                  </p>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap also">
+    <p class="also__text" data-reveal>
+      {also.map((part) =>
+        typeof part === "string" ? (
+          part
+        ) : (
+          <a class="also__link" href={localize(lang, `/work/${part.slug}`)}>
+            <Picture
+              class="also__thumb"
+              src={part.image}
+              alt=""
+              formats={["avif", "webp"]}
+              fallbackFormat="webp"
+              widths={[128, 256, 384]}
+              sizes="8rem"
+            />
+            <span class:list={["also__name", `vt-${part.slug}`]}>{part.name}</span>
+          </a>
+        ),
+      )}
+    </p>
   </div>
 </section>
 
 <style>
-  .row {
-    border-bottom: 1px solid var(--rule);
+  .work {
+    --gap: clamp(1rem, 5.5vw, 5rem);
+    --opsz: 11;
+    container: work / inline-size;
   }
 
-  .row__link {
+  .work__head {
+    padding-block: clamp(3rem, 5vw, 4.5rem) clamp(1.75rem, 2.5vw, 2.25rem);
+  }
+
+  .work__title {
+    --opsz: 18;
+    font-size: clamp(3.5rem, 10.1vw, 9.1rem);
+    letter-spacing: -0.035em;
+  }
+
+  .work__title:lang(bs) {
+    font-size: clamp(3rem, 8.5vw, 7.7rem);
+  }
+
+  .work__title:lang(de) {
+    font-size: clamp(3rem, 9vw, 8.1rem);
+  }
+
+  @media (max-width: 720px) {
+    .work__title {
+      font-size: 16vw;
+    }
+
+    .work__title:lang(bs) {
+      font-size: 11.2vw;
+    }
+
+    .work__title:lang(de) {
+      font-size: 13.2vw;
+    }
+
+    .work__title em {
+      display: block;
+      text-align: right;
+    }
+  }
+
+  /* Base layout: every project in a plain grid. Used without JavaScript and with reduced motion. */
+  .reel__track {
     display: grid;
-    grid-template-columns: clamp(12rem, 18vw, 18rem) minmax(max-content, 1fr) minmax(0, 18rem) auto;
-    align-items: center;
-    gap: 1rem clamp(1.5rem, 3vw, 3rem);
-    padding-block: clamp(1.5rem, 3vw, 2.5rem);
-    text-decoration: none;
-    transition: opacity 0.4s ease;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: clamp(3rem, 6vw, 5rem) var(--gap);
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--pad);
   }
 
-  .index:has(.row__link:hover) .row__link:not(:hover) {
-    opacity: 0.3;
+  .app {
+    container: app / inline-size;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
   }
 
-  .row__media {
+  .app__shot {
+    position: relative;
     display: block;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     background: var(--surface);
-    outline: 1px solid var(--rule);
-    outline-offset: -1px;
   }
 
-  .row__media :global(picture) {
+  .app__shot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--rule);
+  }
+
+  .app__shot :global(picture) {
     display: block;
     height: 100%;
   }
 
-  .row__media :global(.row__thumb) {
+  .app__shot :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: top;
-    transition: transform 0.8s var(--ease-out);
   }
 
-  .row__link:hover .row__media :global(.row__thumb) {
-    transform: scale(1.05);
+  .app__caption {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.125rem 1.5rem;
+    align-items: end;
   }
 
-  .row__name {
+  .app__name {
+    grid-row: 1;
+    grid-column: 1;
+    --opsz: 18;
+    font-size: clamp(3.25rem, 9.6cqw, 7rem);
+    line-height: 0.86;
+    letter-spacing: -0.035em;
+  }
+
+  .app:nth-child(even) .app__name {
+    font-style: italic;
+  }
+
+  .app__info {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .app__kind {
+    font-weight: 500;
+  }
+
+  .app__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.375rem;
+  }
+
+  .app__proof {
+    grid-row: 1;
+    grid-column: 2;
+    display: flex;
+    align-items: end;
+    gap: 1rem;
+  }
+
+  .app__value {
     font-family: var(--font-display);
     font-weight: 500;
-    font-size: clamp(3rem, 5vw, 6rem);
-    line-height: 0.95;
+    font-size: clamp(2.75rem, 7cqw, 4.75rem);
+    line-height: 0.86;
     letter-spacing: -0.03em;
     white-space: nowrap;
-    transition: transform 0.6s var(--ease-out);
   }
 
-  .row__link:hover .row__name {
-    transform: translateX(clamp(0.25rem, 1vw, 1rem));
-  }
-
-  .row__meta {
-    display: grid;
-    gap: 0.35rem;
-  }
-
-  .row__kind {
-    font-weight: 500;
-  }
-
-  .row__status {
-    display: block;
-    margin-top: 0.15rem;
-    color: var(--muted);
-    font-size: 0.8125rem;
-    font-weight: 400;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .row__status::before {
-    content: "";
-    display: inline-block;
-    width: 0.45em;
-    height: 0.45em;
-    margin-right: 0.5em;
-    background: var(--accent);
-    vertical-align: 0.1em;
-  }
-
-  .row__stack {
-    color: var(--muted);
+  .app__label {
+    max-width: 12.5rem;
     font-size: 0.9375rem;
+    line-height: 1.35;
+    text-wrap: balance;
   }
 
-  .row__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
+  .app__label:only-child {
+    max-width: 16rem;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+
+  @container app (max-width: 34rem) {
+    .app__caption {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .app__proof {
+      grid-row: 3;
+      grid-column: 1;
+      align-items: center;
+    }
+  }
+
+  @container app (min-width: 60rem) {
+    .app__caption {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 2.5rem;
+    }
+
+    .app__info {
+      grid-column: 2;
+      grid-row: 1;
+      display: grid;
+      justify-content: start;
+    }
+
+    .app__proof {
+      grid-column: 3;
+    }
+  }
+
+  /* Swipe row on phones and touch screens. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .reel__track {
+      display: flex;
+      gap: 1rem;
+      max-width: none;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--pad);
+      scrollbar-width: none;
+    }
+
+    :global(.js) .app {
+      flex: none;
+      width: min(80.5vw, 30rem);
+      scroll-snap-align: start;
+    }
+
+    :global(.js) .app__shot {
+      aspect-ratio: 8 / 9;
+    }
+
+    :global(.js) [data-app="kalora"] :global(img) {
+      object-position: 30.5% 0;
+    }
+
+    :global(.js) [data-app="pola"] :global(img) {
+      object-position: 37% 0;
+    }
+
+    :global(.js) [data-app="geotagger"] :global(img) {
+      object-position: 16% 0;
+    }
+
+    :global(.js) [data-app="hunch"] :global(img) {
+      object-position: 100% 0;
+    }
+  }
+
+  /* Pinned row: vertical scroll moves the track sideways 1:1 (src/scripts/reel.ts). Keep this query in sync. */
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 900px) and (min-height: 560px) {
+    :global(.js) .reel {
+      --stage: calc(100svh - var(--header-h));
+      --shot: min(72cqw, 80rem, (var(--stage) - 13rem) * 16 / 9);
+      --edge: max(var(--pad), (100cqw - var(--max)) / 2 + var(--pad));
+      --travel: max(0px, 4 * var(--shot) + 3 * var(--gap) + 2 * var(--edge) - 100cqw);
+      height: calc(var(--stage) + var(--travel));
+    }
+
+    :global(.js) .reel__pin {
+      position: sticky;
+      top: var(--header-h);
+      height: var(--stage);
+      overflow: clip;
+    }
+
+    :global(.js) .reel__track {
+      width: max-content;
+      height: 100%;
+      gap: var(--gap);
+      padding-inline: var(--edge);
+      overflow: visible;
+      scroll-snap-type: none;
+      will-change: transform;
+    }
+
+    :global(.js) .app {
+      width: var(--shot);
+      justify-content: center;
+      gap: 1.75rem;
+      scroll-snap-align: none;
+    }
+
+    :global(.js) .app:nth-child(even) .app__caption {
+      order: -1;
+    }
+
+    :global(.js) .app__shot {
+      aspect-ratio: 16 / 9;
+    }
+
+    :global(.js) .app[data-app] :global(img) {
+      object-position: top;
+    }
+  }
+
+  .also {
+    padding-block: clamp(4rem, 5vw, 4.5rem) clamp(5rem, 9vw, 8.5rem);
+  }
+
+  .also__text {
+    font-family: var(--font-display);
     font-weight: 500;
+    font-size: clamp(1.6875rem, 3.05vw, 2.75rem);
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+  }
+
+  .also__link {
+    text-decoration: none;
     white-space: nowrap;
   }
 
-  .row__cta :global(svg) {
-    width: 0.8em;
-    height: 0.8em;
-    transition: transform 0.35s var(--ease-out);
+  .also__link :global(picture) {
+    display: inline-block;
+    margin-right: 0.27em;
+    vertical-align: -0.32em;
   }
 
-  .row__link:hover .row__cta :global(svg) {
-    transform: translate(3px, -3px);
+  .also__link :global(.also__thumb) {
+    width: 2.55em;
+    height: 1.45em;
+    object-fit: cover;
+    object-position: top;
+    outline: 1px solid var(--rule);
+    outline-offset: -1px;
   }
 
-  @media (max-width: 1180px) {
-    .row__name {
-      font-size: clamp(3rem, 7vw, 6rem);
-    }
-
-    .row__link {
-      grid-template-columns: clamp(10rem, 22vw, 15rem) minmax(0, 1fr) auto;
-    }
-
-    .row__meta {
-      grid-column: 2;
-      grid-row: 2;
-    }
-
-    .row__media {
-      grid-row: 1 / span 2;
-    }
-
-    .row__cta {
-      grid-column: 3;
-      grid-row: 1 / span 2;
-    }
+  .also__name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.14em;
   }
 
-  @media (max-width: 720px) {
-    .row__name {
-      font-size: clamp(2.25rem, 13vw, 4rem);
-    }
-
-    .row__link {
-      grid-template-columns: minmax(0, 1fr) auto;
-    }
-
-    .row__media {
-      grid-column: 1 / -1;
-      grid-row: auto;
-    }
-
-    .row__name {
-      grid-column: 1 / -1;
-      grid-row: 2;
-    }
-
-    .row__meta {
-      grid-column: 1;
-      grid-row: 3;
-    }
-
-    .row__cta {
-      grid-column: 2;
-      grid-row: 3;
-      align-self: end;
-    }
-  }
-
-  @media (hover: none) {
-    .index:has(.row__link:hover) .row__link:not(:hover) {
-      opacity: 1;
-    }
-
-    .row__link:hover .row__name,
-    .row__link:hover .row__media :global(.row__thumb) {
-      transform: none;
-    }
+  .also__link:hover .also__name {
+    text-decoration-thickness: 3px;
   }
 </style>
