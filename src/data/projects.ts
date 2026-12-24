@@ -25,7 +25,6 @@ export interface ProjectCopy {
   decisions: { title: string; body: string }[];
   result: string;
   imageAlt: string;
-  /** Short line next to the project on the home page, with a number only if it reads well alone. */
   proof?: { value?: string; label: string };
 }
 
@@ -40,7 +39,6 @@ export interface Project {
   source?: string;
   status?: ProjectStatus;
   onCv?: boolean;
-  /** Shown large in the home page row. The rest go into the "Also built" line. */
   featured?: boolean;
   image: ImageMetadata;
   lighthouse?: Lighthouse;

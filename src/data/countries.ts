@@ -39,12 +39,10 @@ const PICKS: Record<string, string> = {
 };
 
 const SIZE = 320;
-/** Small countries use the detailed map; large ones the coarse map, which keeps the page light. */
 const MAX_DETAILED_PATH = 3500;
 
 type CountryFeature = Feature<Polygon | MultiPolygon, { name: string }>;
 
-/** Drops far-off territories (overseas islands) so the silhouette shows the recognisable mainland. */
 function mainland(f: CountryFeature): CountryFeature {
   if (f.geometry.type !== "MultiPolygon") return f;
   const polys = f.geometry.coordinates.map((coordinates) => {

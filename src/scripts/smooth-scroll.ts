@@ -27,7 +27,6 @@ export function initSmoothScroll(onScroll?: () => void) {
     history.pushState(null, "", hash);
   });
 
-  // Keyboard focus in the project row jumps the page; stop any momentum so it stays there.
   document.addEventListener("scroll-jump", (e) => {
     lenis.scrollTo((e as CustomEvent<number>).detail, { immediate: true, force: true });
   });

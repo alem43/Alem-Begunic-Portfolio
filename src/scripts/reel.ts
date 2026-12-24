@@ -1,11 +1,6 @@
-// Same conditions as the pinned layout in Work.astro.
 const PINNED =
   "(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 900px) and (min-height: 560px)";
 
-/**
- * Moves the project row sideways 1:1 with vertical scroll while the section is pinned.
- * Returns the update function so smooth scrolling can call it in the same frame it moves the page.
- */
 export function initReel(): (() => void) | undefined {
   const reel = document.querySelector<HTMLElement>("[data-reel]");
   const pin = reel?.querySelector<HTMLElement>(".reel__pin");
@@ -32,7 +27,6 @@ export function initReel(): (() => void) | undefined {
     update();
   };
 
-  // Mouse focus must not move the row, or the click would land on something else.
   track.addEventListener("focusin", (e) => {
     const target = e.target as HTMLElement;
     const item = target.closest<HTMLElement>("li");

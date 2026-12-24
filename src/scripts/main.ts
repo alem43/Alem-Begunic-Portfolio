@@ -51,9 +51,7 @@ function initTheme() {
           },
         ),
       )
-      .catch(() => {
-        /* transition skipped: the theme is already applied */
-      });
+      .catch(() => {});
     transition.finished.finally(() => root.classList.remove("theme-switching"));
   });
 
@@ -200,15 +198,10 @@ function initParticles() {
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   if (connection?.saveData) return;
 
-  // Load the WebGL field on the first mouse movement so it never competes with the initial render.
   window.addEventListener(
     "pointermove",
     () => {
-      import("./particles")
-        .then(({ mountParticles }) => mountParticles(host))
-        .catch(() => {
-          /* WebGL unavailable: the hero stays static */
-        });
+      import("./particles").then(({ mountParticles }) => mountParticles(host)).catch(() => {});
     },
     { once: true, passive: true },
   );
@@ -219,11 +212,7 @@ function initDesktopMotion(onScroll?: () => void) {
   if (!desktop || reducedMotion.matches) return;
 
   initMagnetic();
-  import("./smooth-scroll")
-    .then(({ initSmoothScroll }) => initSmoothScroll(onScroll))
-    .catch(() => {
-      /* native scrolling stays in place */
-    });
+  import("./smooth-scroll").then(({ initSmoothScroll }) => initSmoothScroll(onScroll)).catch(() => {});
 }
 
 initIntro();

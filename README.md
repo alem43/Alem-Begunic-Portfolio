@@ -172,7 +172,7 @@ Both are optional and public by design. Set them in `.env` locally and in Vercel
 │   ├── i18n/              # Text for English, Bosnian and German
 │   ├── layouts/           # <head>, meta tags, structured data, page shell
 │   ├── pages/             # Routes: /, /bs, /de, /work/*, /cv, /audit, /accessibility, 404
-│   ├── scripts/           # Intro, theme, smooth scroll, cursor, particles, audit, game
+│   ├── scripts/           # Intro, theme, smooth scroll, particles, audit, game
 │   ├── styles/global.css  # Design tokens, base styles, print styles
 │   └── views/             # Page templates shared by all three languages
 ├── astro.config.mjs       # Fonts, CSP, sitemap

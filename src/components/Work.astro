@@ -146,7 +146,6 @@ const also = t.also.split(/\{([a-z]+)\}/).map((part, i) => {
     }
   }
 
-  /* Base layout: every project in a plain grid. Used without JavaScript and with reduced motion. */
   .reel__track {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
@@ -291,7 +290,6 @@ const also = t.also.split(/\{([a-z]+)\}/).map((part, i) => {
     }
   }
 
-  /* Swipe row on phones and touch screens. */
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .reel__track {
       display: flex;
@@ -331,7 +329,6 @@ const also = t.also.split(/\{([a-z]+)\}/).map((part, i) => {
     }
   }
 
-  /* Pinned row: vertical scroll moves the track sideways 1:1 (src/scripts/reel.ts). Keep this query in sync. */
   @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 900px) and (min-height: 560px) {
     :global(.js) .reel {
       --stage: calc(100svh - var(--header-h));

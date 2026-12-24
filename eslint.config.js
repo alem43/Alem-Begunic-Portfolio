@@ -13,7 +13,6 @@ export default [
     languageOptions: { globals: { ...globals.browser, ...globals.node } },
   },
   {
-    // Safari drops list semantics when list-style is removed, so role="list" stays explicit.
     files: ["**/*.astro"],
     rules: {
       "astro/jsx-a11y/no-redundant-roles": ["error", { ul: ["list"], ol: ["list"] }],
