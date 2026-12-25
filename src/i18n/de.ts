@@ -349,9 +349,9 @@ export const de: UI = {
       {
         title: "Kontaktformular",
         items: [
-          "Wenn Sie eine Nachricht senden, gehen Ihr Name, Ihre E-Mail-Adresse und Ihre Nachricht an Web3Forms, den Dienst, der das Formular entgegennimmt und an mein E-Mail-Postfach weiterleitet. [TODO: bestätigen, an welches Postfach Web3Forms zustellt.]",
+          "Wenn Sie eine Nachricht senden, gehen Ihr Name, Ihre E-Mail-Adresse und Ihre Nachricht an Web3Forms, den Dienst, der das Formular entgegennimmt und an mein E-Mail-Postfach weiterleitet.",
           "Ich nutze diese Daten nur, um Ihnen zu antworten und über die angefragte Arbeit zu sprechen. Rechtsgrundlage sind vorvertragliche Maßnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO), andernfalls mein berechtigtes Interesse, Nachrichten zu beantworten (Art. 6 Abs. 1 lit. f DSGVO).",
-          "Web3Forms: [TODO: wo und wie lange Web3Forms Einsendungen speichert]. Nachrichten bewahre ich [TODO: wie lange Sie Nachrichten aufbewahren] auf.",
+          "Web3Forms wird von Web3Creative betrieben, einem Unternehmen in Kerala, Indien. Laut seinen FAQ speichert Web3Forms Einsendungen nicht, nachdem es sie weitergeleitet hat. Nachrichten bleiben in meinem Postfach, bis ich sie lösche; schreiben Sie mir, dann lösche ich Ihre.",
           "Das Formular enthält außerdem ein verstecktes Feld gegen Spam-Bots. Sonst wird nichts erhoben.",
         ],
       },
@@ -365,7 +365,7 @@ export const de: UI = {
       {
         title: "Hosting",
         items: [
-          "Die Website wird von Vercel gehostet. Vercel erhält beim Aufruf einer Seite Ihre IP-Adresse und Browserdaten und speichert sie in Server-Logs ([TODO: Speicherdauer der Vercel-Logs]). Rechtsgrundlage ist mein berechtigtes Interesse am sicheren Betrieb der Website (Art. 6 Abs. 1 lit. f DSGVO).",
+          "Die Website wird von Vercel gehostet. Vercel erhält beim Aufruf einer Seite Ihre IP-Adresse und Browserdaten und speichert sie in Server-Logs so lange, wie es die Datenschutzerklärung von Vercel beschreibt. Rechtsgrundlage ist mein berechtigtes Interesse am sicheren Betrieb der Website (Art. 6 Abs. 1 lit. f DSGVO).",
         ],
       },
       {
@@ -379,7 +379,7 @@ export const de: UI = {
       {
         title: "Übermittlung in Drittländer",
         items: [
-          "Vercel, Web3Forms und Google können Daten außerhalb von Bosnien und Herzegowina und der EU verarbeiten, auch in den USA. In diesem Fall stütze ich mich auf das EU-US Data Privacy Framework oder die Standardvertragsklauseln der Europäischen Kommission. [TODO: Schutzmaßnahme je Anbieter bestätigen.]",
+          "Vercel und Google sind nach dem EU-US Data Privacy Framework zertifiziert, das die Übermittlung Ihrer Daten an sie in die USA abdeckt. Web3Forms wird von Indien aus betrieben, für das die EU kein angemessenes Datenschutzniveau festgestellt hat; der Auftragsverarbeitungsvertrag von Web3Forms beschreibt, wie es mit den Daten umgeht.",
         ],
       },
       {

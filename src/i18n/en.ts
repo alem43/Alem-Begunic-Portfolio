@@ -343,9 +343,9 @@ export const en: UI = {
       {
         title: "Contact form",
         items: [
-          "When you send a message, your name, email address and message go to Web3Forms, the service that receives the form, which forwards them to my email inbox. [TODO: confirm which inbox Web3Forms delivers to.]",
+          "When you send a message, your name, email address and message go to Web3Forms, the service that receives the form, which forwards them to my email inbox.",
           "I use them only to reply to you and to talk about the work you ask about. The legal basis is steps you ask for before a possible contract (GDPR Art. 6(1)(b)), or otherwise my legitimate interest in answering messages (Art. 6(1)(f)).",
-          "Web3Forms: [TODO: where Web3Forms stores submissions and for how long]. I keep messages for [TODO: how long you keep messages].",
+          "Web3Forms is run by Web3Creative, a business in Kerala, India. Its FAQ says it does not keep form submissions once it has passed them on. Messages stay in my inbox until I delete them; email me and I will delete yours.",
           "The form also has a hidden field that catches spam bots. Nothing else is collected.",
         ],
       },
@@ -359,7 +359,7 @@ export const en: UI = {
       {
         title: "Hosting",
         items: [
-          "The site is hosted by Vercel, which receives your IP address and browser details when you open a page and keeps them in request logs ([TODO: Vercel log retention]). The legal basis is my legitimate interest in running and securing the site (Art. 6(1)(f)).",
+          "The site is hosted by Vercel, which receives your IP address and browser details when you open a page and keeps them in request logs for as long as Vercel's privacy notice describes. The legal basis is my legitimate interest in running and securing the site (Art. 6(1)(f)).",
         ],
       },
       {
@@ -373,7 +373,7 @@ export const en: UI = {
       {
         title: "Transfers",
         items: [
-          "Vercel, Web3Forms and Google may process data outside Bosnia and Herzegovina and the EU, including in the United States. Where that happens I rely on the EU-US Data Privacy Framework or the European Commission's standard contractual clauses. [TODO: confirm the safeguard each provider offers.]",
+          "Vercel and Google are certified under the EU-US Data Privacy Framework, which covers transfers of your data to them in the United States. Web3Forms is run from India, which the EU has not recognised as providing an adequate level of data protection; its data processing agreement sets out how it handles the data.",
         ],
       },
       {

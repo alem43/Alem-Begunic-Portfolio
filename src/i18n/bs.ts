@@ -354,9 +354,9 @@ export const bs: UI = {
       {
         title: "Kontakt forma",
         items: [
-          "Kada pošaljete poruku, vaše ime, e-mail adresa i poruka idu servisu Web3Forms, koji prima formu i prosljeđuje je u moj e-mail sandučić. [TODO: potvrditi u koji sandučić Web3Forms šalje poruke.]",
+          "Kada pošaljete poruku, vaše ime, e-mail adresa i poruka idu servisu Web3Forms, koji prima formu i prosljeđuje je u moj e-mail sandučić.",
           "Koristim ih samo da vam odgovorim i razgovaram o poslu za koji pitate. Pravni osnov su radnje koje tražite prije mogućeg ugovora (GDPR čl. 6(1)(b)), a inače moj legitimni interes da odgovaram na poruke (čl. 6(1)(f)).",
-          "Web3Forms: [TODO: gdje Web3Forms čuva poruke i koliko dugo]. Poruke čuvam [TODO: koliko dugo čuvate poruke].",
+          "Web3Forms vodi Web3Creative, firma iz Kerale u Indiji. Prema njihovim čestim pitanjima, ne čuvaju poruke nakon što ih proslijede. Poruke ostaju u mom sandučiću dok ih ne obrišem; pišite mi i obrisat ću vašu.",
           "Forma ima i skriveno polje koje hvata spam botove. Ništa drugo se ne prikuplja.",
         ],
       },
@@ -370,7 +370,7 @@ export const bs: UI = {
       {
         title: "Hosting",
         items: [
-          "Stranicu hostuje Vercel, koji prima vašu IP adresu i podatke o pregledniku kada otvorite stranicu i čuva ih u zapisima zahtjeva ([TODO: koliko dugo Vercel čuva zapise]). Pravni osnov je moj legitimni interes da stranica radi i bude sigurna (čl. 6(1)(f)).",
+          "Stranicu hostuje Vercel, koji prima vašu IP adresu i podatke o pregledniku kada otvorite stranicu i čuva ih u zapisima zahtjeva onoliko dugo koliko navodi Vercelova politika privatnosti. Pravni osnov je moj legitimni interes da stranica radi i bude sigurna (čl. 6(1)(f)).",
         ],
       },
       {
@@ -384,7 +384,7 @@ export const bs: UI = {
       {
         title: "Prijenos podataka",
         items: [
-          "Vercel, Web3Forms i Google mogu obrađivati podatke izvan Bosne i Hercegovine i EU, uključujući Sjedinjene Američke Države. Tada se oslanjam na Okvir za privatnost podataka EU-SAD ili standardne ugovorne klauzule Evropske komisije. [TODO: potvrditi zaštitne mjere svakog servisa.]",
+          "Vercel i Google su certificirani prema Okviru za privatnost podataka EU-SAD, koji pokriva prijenos vaših podataka njima u Sjedinjene Američke Države. Web3Forms radi iz Indije, za koju EU nije utvrdila odgovarajući nivo zaštite podataka; njihov ugovor o obradi podataka opisuje kako postupaju s podacima.",
         ],
       },
       {
