@@ -34,7 +34,7 @@ export const de: UI = {
     values: [
       { value: "99", label: "Lighthouse-Performance-Wert von Kalora, gemessen auf der Live-Website" },
       { value: "6", label: "Projekte veröffentlicht und online" },
-      { value: "5.0", label: "Kundenbewertung auf Upwork" },
+      { value: "5.0", label: "Kundenbewertung auf Upwork (1 Bewertung)" },
       { value: "3", label: "Full-Stack-Apps im Produktivbetrieb, vom Frontend bis zur Datenbank" },
     ],
   },

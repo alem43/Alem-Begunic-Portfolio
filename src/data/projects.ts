@@ -350,7 +350,7 @@ export const projects: Project[] = [
         kind: "Location-guessing web game",
         summary:
           "Players pin a place on a map and get a real street-level photo of it. Others guess where it was taken and see how far off they were.",
-        role: "Frontend and backend, built from a supplied design",
+        role: "Frontend and backend, built from a design by paroot.io",
         idea: "A geography game where every round is a real street-level photo of a place another player picked. You pin where you think it was taken and see how far off you were.",
         highlights: [
           "Accounts with password reset by email, map-based challenges using Mapillary street-level photos, and distance scoring",
@@ -381,7 +381,7 @@ export const projects: Project[] = [
         kind: "Web igra pogađanja lokacija",
         summary:
           "Igrači označe mjesto na mapi i dobiju pravu uličnu fotografiju tog mjesta. Drugi pogađaju gdje je snimljena i vide koliko su promašili.",
-        role: "Frontend i backend, prema zadanom dizajnu",
+        role: "Frontend i backend, prema dizajnu paroot.io",
         idea: "Geografska igra u kojoj je svaka runda prava ulična fotografija mjesta koje je odabrao drugi igrač. Označiš gdje misliš da je snimljena i vidiš koliko si promašio.",
         highlights: [
           "Nalozi s resetovanjem lozinke putem emaila, izazovi na mapi s uličnim fotografijama iz Mapillaryja i bodovanje po udaljenosti",
@@ -412,7 +412,7 @@ export const projects: Project[] = [
         kind: "Webspiel zum Erraten von Orten",
         summary:
           "Spieler markieren einen Ort auf der Karte und erhalten ein echtes Straßenfoto davon. Andere erraten, wo es aufgenommen wurde, und sehen, wie weit sie danebenlagen.",
-        role: "Frontend und Backend, nach einem vorgegebenen Design",
+        role: "Frontend und Backend, nach einem Design von paroot.io",
         idea: "Ein Geografiespiel, bei dem jede Runde ein echtes Straßenfoto eines Ortes ist, den ein anderer Spieler ausgewählt hat. Sie markieren, wo es Ihrer Meinung nach aufgenommen wurde, und sehen, wie weit Sie danebenlagen.",
         highlights: [
           "Konten mit Passwort-Reset per E-Mail, Aufgaben auf der Karte mit Straßenfotos von Mapillary und Punkte nach Entfernung",
