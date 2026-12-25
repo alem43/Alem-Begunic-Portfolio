@@ -221,6 +221,9 @@ export const bs: UI = {
       success: "Hvala, poruka je poslana. Odgovorit ću na email.",
       error: "Nešto nije u redu. Piši mi direktno na",
       subject: "Nova poruka s portfolija",
+      privacyNote:
+        "Vaše ime, e-mail i poruka šalju se putem servisa Web3Forms kako bih vam mogao odgovoriti.",
+      privacyLink: "Politika privatnosti",
     },
   },
   footer: {
@@ -230,6 +233,7 @@ export const bs: UI = {
     now: "Sada",
     accessibility: "Pristupačnost",
     audit: "Besplatna provjera brzine",
+    privacy: "Privatnost",
   },
   now: {
     updated: "decembar 2026.",
@@ -334,6 +338,67 @@ export const bs: UI = {
     contactBefore: "Ako ti nešto ne radi, piši mi na",
     contactAfter: "i popravit ću to čim prije mogu.",
     updated: "Posljednja provjera: decembar 2026.",
+  },
+  privacy: {
+    title: "Politika privatnosti",
+    description: "Koje lične podatke ova stranica obrađuje, zašto, ko ih prima i koja su vaša prava.",
+    intro:
+      "Ova politika se odnosi na alem-begunic-portfolio.vercel.app. Stranica nema korisničke račune, analitiku ni reklame i ne postavlja kolačiće.",
+    sections: [
+      {
+        title: "Ko je odgovoran",
+        items: [
+          "Kontrolor ličnih podataka koji se obrađuju putem ove stranice je Alem Begunić, Tešanj, Bosna i Hercegovina.",
+        ],
+      },
+      {
+        title: "Kontakt forma",
+        items: [
+          "Kada pošaljete poruku, vaše ime, e-mail adresa i poruka idu servisu Web3Forms, koji prima formu i prosljeđuje je u moj e-mail sandučić. [TODO: potvrditi u koji sandučić Web3Forms šalje poruke.]",
+          "Koristim ih samo da vam odgovorim i razgovaram o poslu za koji pitate. Pravni osnov su radnje koje tražite prije mogućeg ugovora (GDPR čl. 6(1)(b)), a inače moj legitimni interes da odgovaram na poruke (čl. 6(1)(f)).",
+          "Web3Forms: [TODO: gdje Web3Forms čuva poruke i koliko dugo]. Poruke čuvam [TODO: koliko dugo čuvate poruke].",
+          "Forma ima i skriveno polje koje hvata spam botove. Ništa drugo se ne prikuplja.",
+        ],
+      },
+      {
+        title: "Besplatna provjera brzine",
+        items: [
+          "Kada pokrenete provjeru, vaš preglednik šalje unesenu web adresu servisu Google PageSpeed Insights, koji testira tu stranicu i vraća rezultate. Google pritom prima i vašu IP adresu i podatke o pregledniku. Adresa se ne šalje meni niti je ova stranica čuva.",
+          "Molim vas da ne unosite adrese koje sadrže lične podatke.",
+        ],
+      },
+      {
+        title: "Hosting",
+        items: [
+          "Stranicu hostuje Vercel, koji prima vašu IP adresu i podatke o pregledniku kada otvorite stranicu i čuva ih u zapisima zahtjeva ([TODO: koliko dugo Vercel čuva zapise]). Pravni osnov je moj legitimni interes da stranica radi i bude sigurna (čl. 6(1)(f)).",
+        ],
+      },
+      {
+        title: "Spremljeno u vašem pregledniku",
+        items: [
+          "theme: vaš izbor svijetle ili tamne teme, ako ga promijenite.",
+          "country-best: vaš najbolji niz u igri s državama na stranici 404.",
+          "Oba podatka ostaju u lokalnoj memoriji (local storage) vašeg preglednika, nikad se ne šalju meni i možete ih obrisati u postavkama preglednika.",
+        ],
+      },
+      {
+        title: "Prijenos podataka",
+        items: [
+          "Vercel, Web3Forms i Google mogu obrađivati podatke izvan Bosne i Hercegovine i EU, uključujući Sjedinjene Američke Države. Tada se oslanjam na Okvir za privatnost podataka EU-SAD ili standardne ugovorne klauzule Evropske komisije. [TODO: potvrditi zaštitne mjere svakog servisa.]",
+        ],
+      },
+      {
+        title: "Vaša prava",
+        items: [
+          "Možete tražiti pristup svojim podacima, njihovu ispravku ili brisanje, ograničenje ili prestanak obrade, te kopiju u prenosivom formatu.",
+          "Možete podnijeti prigovor nadzornom tijelu: u Bosni i Hercegovini Agenciji za zaštitu ličnih podataka, a u EU tijelu u državi u kojoj živite ili radite.",
+        ],
+      },
+    ],
+    contactTitle: "Kontakt",
+    contactBefore: "Za svako pitanje ili zahtjev u vezi s privatnošću pišite mi na",
+    contactAfter: ". Odgovaram u roku od mjesec dana.",
+    updated: "Posljednja izmjena: 25. decembar 2026.",
   },
   scores: {
     performance: "Performanse",

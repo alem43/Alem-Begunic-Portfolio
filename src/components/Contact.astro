@@ -104,6 +104,9 @@ const links = [
           </button>
           <p class="form__status" role="status" data-form-status />
         </div>
+        <p class="form__privacy">
+          {t.form.privacyNote} <a href={localize(lang, "/privacy")}>{t.form.privacyLink}</a>
+        </p>
       </form>
     )}
   </div>
@@ -289,6 +292,12 @@ const links = [
   }
 
   .form__status {
+    color: var(--muted);
+  }
+
+  .form__privacy {
+    grid-column: 1 / -1;
+    font-size: 0.9375rem;
     color: var(--muted);
   }
 

@@ -218,6 +218,8 @@ export const de: UI = {
       success: "Danke, Ihre Nachricht ist unterwegs. Ich antworte per E-Mail.",
       error: "Etwas ist schiefgelaufen. Bitte schreiben Sie mir direkt an",
       subject: "Neue Nachricht über das Portfolio",
+      privacyNote: "Name, E-Mail und Nachricht werden über Web3Forms übermittelt, damit ich antworten kann.",
+      privacyLink: "Datenschutzerklärung",
     },
   },
   footer: {
@@ -227,6 +229,7 @@ export const de: UI = {
     now: "Aktuell",
     accessibility: "Barrierefreiheit",
     audit: "Kostenloser Performance-Check",
+    privacy: "Datenschutz",
   },
   now: {
     updated: "Dezember 2026",
@@ -329,6 +332,68 @@ export const de: UI = {
     contactBefore: "Wenn etwas für Sie nicht funktioniert, schreiben Sie mir an",
     contactAfter: "Ich behebe es so schnell wie möglich.",
     updated: "Zuletzt geprüft: Dezember 2026",
+  },
+  privacy: {
+    title: "Datenschutz\u00ADerklärung",
+    description:
+      "Welche personenbezogenen Daten diese Website verarbeitet, warum, wer sie erhält und welche Rechte Sie haben.",
+    intro:
+      "Diese Erklärung gilt für alem-begunic-portfolio.vercel.app. Die Website hat keine Benutzerkonten, keine Analyse und keine Werbung und setzt keine Cookies.",
+    sections: [
+      {
+        title: "Verantwortlicher",
+        items: [
+          "Verantwortlich für die Verarbeitung personenbezogener Daten über diese Website ist Alem Begunić, Tešanj, Bosnien und Herzegowina.",
+        ],
+      },
+      {
+        title: "Kontaktformular",
+        items: [
+          "Wenn Sie eine Nachricht senden, gehen Ihr Name, Ihre E-Mail-Adresse und Ihre Nachricht an Web3Forms, den Dienst, der das Formular entgegennimmt und an mein E-Mail-Postfach weiterleitet. [TODO: bestätigen, an welches Postfach Web3Forms zustellt.]",
+          "Ich nutze diese Daten nur, um Ihnen zu antworten und über die angefragte Arbeit zu sprechen. Rechtsgrundlage sind vorvertragliche Maßnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO), andernfalls mein berechtigtes Interesse, Nachrichten zu beantworten (Art. 6 Abs. 1 lit. f DSGVO).",
+          "Web3Forms: [TODO: wo und wie lange Web3Forms Einsendungen speichert]. Nachrichten bewahre ich [TODO: wie lange Sie Nachrichten aufbewahren] auf.",
+          "Das Formular enthält außerdem ein verstecktes Feld gegen Spam-Bots. Sonst wird nichts erhoben.",
+        ],
+      },
+      {
+        title: "Kostenloser Performance-Check",
+        items: [
+          "Wenn Sie den Check starten, sendet Ihr Browser die eingegebene Webadresse an Google PageSpeed Insights, das die Seite testet und die Ergebnisse zurückgibt. Google erhält dabei auch Ihre IP-Adresse und Browserdaten. Die Adresse wird weder an mich gesendet noch von dieser Website gespeichert.",
+          "Bitte geben Sie keine Adressen ein, die personenbezogene Daten enthalten.",
+        ],
+      },
+      {
+        title: "Hosting",
+        items: [
+          "Die Website wird von Vercel gehostet. Vercel erhält beim Aufruf einer Seite Ihre IP-Adresse und Browserdaten und speichert sie in Server-Logs ([TODO: Speicherdauer der Vercel-Logs]). Rechtsgrundlage ist mein berechtigtes Interesse am sicheren Betrieb der Website (Art. 6 Abs. 1 lit. f DSGVO).",
+        ],
+      },
+      {
+        title: "In Ihrem Browser gespeichert",
+        items: [
+          "theme: Ihre Wahl zwischen hellem und dunklem Design, falls Sie sie ändern.",
+          "country-best: Ihre beste Serie im Länderspiel auf der 404-Seite.",
+          "Beide Werte bleiben im lokalen Speicher (Local Storage) Ihres Browsers, werden nie an mich gesendet und lassen sich in den Browser-Einstellungen löschen.",
+        ],
+      },
+      {
+        title: "Übermittlung in Drittländer",
+        items: [
+          "Vercel, Web3Forms und Google können Daten außerhalb von Bosnien und Herzegowina und der EU verarbeiten, auch in den USA. In diesem Fall stütze ich mich auf das EU-US Data Privacy Framework oder die Standardvertragsklauseln der Europäischen Kommission. [TODO: Schutzmaßnahme je Anbieter bestätigen.]",
+        ],
+      },
+      {
+        title: "Ihre Rechte",
+        items: [
+          "Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, die Einschränkung der Verarbeitung verlangen oder ihr widersprechen und eine Kopie in einem übertragbaren Format erhalten.",
+          "Sie können sich außerdem bei einer Datenschutzaufsichtsbehörde beschweren: in Bosnien und Herzegowina bei der Agentur für den Schutz personenbezogener Daten, in der EU bei der Behörde des Landes, in dem Sie leben oder arbeiten.",
+        ],
+      },
+    ],
+    contactTitle: "Kontakt",
+    contactBefore: "Bei Fragen oder Anliegen zum Datenschutz schreiben Sie mir an",
+    contactAfter: ". Ich antworte innerhalb eines Monats.",
+    updated: "Zuletzt aktualisiert: 25. Dezember 2026",
   },
   scores: {
     performance: "Performance",

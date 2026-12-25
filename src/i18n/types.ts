@@ -89,6 +89,8 @@ export interface UI {
       success: string;
       error: string;
       subject: string;
+      privacyNote: string;
+      privacyLink: string;
     };
   };
   footer: {
@@ -98,6 +100,7 @@ export interface UI {
     now: string;
     accessibility: string;
     audit: string;
+    privacy: string;
   };
   now: { updated: string; text: string };
   caseStudy: {
@@ -153,6 +156,16 @@ export interface UI {
     screenshotAlt: string;
   };
   a11y: {
+    title: string;
+    description: string;
+    intro: string;
+    sections: { title: string; items: string[] }[];
+    contactTitle: string;
+    contactBefore: string;
+    contactAfter: string;
+    updated: string;
+  };
+  privacy: {
     title: string;
     description: string;
     intro: string;

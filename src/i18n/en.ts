@@ -211,6 +211,8 @@ export const en: UI = {
       success: "Thanks, your message is on its way. I'll reply by email.",
       error: "Something went wrong. Please email me directly at",
       subject: "New message from your portfolio",
+      privacyNote: "Your name, email and message are sent through Web3Forms so I can reply.",
+      privacyLink: "Privacy policy",
     },
   },
   footer: {
@@ -220,6 +222,7 @@ export const en: UI = {
     now: "Now",
     accessibility: "Accessibility",
     audit: "Free performance check",
+    privacy: "Privacy",
   },
   now: {
     updated: "December 2026",
@@ -324,6 +327,67 @@ export const en: UI = {
     contactBefore: "If something doesn't work for you, email me at",
     contactAfter: "and I'll fix it as soon as I can.",
     updated: "Last reviewed: December 2026",
+  },
+  privacy: {
+    title: "Privacy policy",
+    description: "What personal data this site processes, why, who receives it and what your rights are.",
+    intro:
+      "This policy covers alem-begunic-portfolio.vercel.app. The site has no accounts, no analytics and no advertising, and it sets no cookies.",
+    sections: [
+      {
+        title: "Who is responsible",
+        items: [
+          "Alem Begunić, Tešanj, Bosnia and Herzegovina, is the controller of the personal data processed through this site.",
+        ],
+      },
+      {
+        title: "Contact form",
+        items: [
+          "When you send a message, your name, email address and message go to Web3Forms, the service that receives the form, which forwards them to my email inbox. [TODO: confirm which inbox Web3Forms delivers to.]",
+          "I use them only to reply to you and to talk about the work you ask about. The legal basis is steps you ask for before a possible contract (GDPR Art. 6(1)(b)), or otherwise my legitimate interest in answering messages (Art. 6(1)(f)).",
+          "Web3Forms: [TODO: where Web3Forms stores submissions and for how long]. I keep messages for [TODO: how long you keep messages].",
+          "The form also has a hidden field that catches spam bots. Nothing else is collected.",
+        ],
+      },
+      {
+        title: "Free performance check",
+        items: [
+          "When you run the check, your browser sends the web address you entered to Google PageSpeed Insights, which tests that page and returns the results. Google also receives your IP address and browser details. The address is not sent to me or stored by this site.",
+          "Please don't enter addresses that contain personal information.",
+        ],
+      },
+      {
+        title: "Hosting",
+        items: [
+          "The site is hosted by Vercel, which receives your IP address and browser details when you open a page and keeps them in request logs ([TODO: Vercel log retention]). The legal basis is my legitimate interest in running and securing the site (Art. 6(1)(f)).",
+        ],
+      },
+      {
+        title: "Stored in your browser",
+        items: [
+          "theme: your light or dark choice, if you switch it.",
+          "country-best: your best streak in the country game on the 404 page.",
+          "Both stay in your browser's local storage, are never sent to me, and can be cleared in your browser settings.",
+        ],
+      },
+      {
+        title: "Transfers",
+        items: [
+          "Vercel, Web3Forms and Google may process data outside Bosnia and Herzegovina and the EU, including in the United States. Where that happens I rely on the EU-US Data Privacy Framework or the European Commission's standard contractual clauses. [TODO: confirm the safeguard each provider offers.]",
+        ],
+      },
+      {
+        title: "Your rights",
+        items: [
+          "You can ask for access to, correction or deletion of your data, ask me to restrict or stop processing it, and ask for a copy in a portable format.",
+          "You can also complain to a data protection authority: in Bosnia and Herzegovina, the Personal Data Protection Agency; in the EU, the authority in the country where you live or work.",
+        ],
+      },
+    ],
+    contactTitle: "Contact",
+    contactBefore: "For any privacy question or request, email me at",
+    contactAfter: ". I reply within one month.",
+    updated: "Last updated: 25 December 2026",
   },
   scores: {
     performance: "Performance",
